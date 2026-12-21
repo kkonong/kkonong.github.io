@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16453A">
+<title>꼬마농부네 하우스 — 나에게 맞는 식물 찾기</title>
+<meta name="description" content="햇빛·통풍·물 주기·반려동물 안전·크기·목적·경험·공간까지 8가지 질문으로 우리 집에 맞는 식물 TOP 3를 추천해 드려요. 125종 식물 도감 무료.">
+<meta http-equiv="refresh" content="0; url=/plant-match/">
+<meta property="og:title" content="나에게 맞는 식물 찾기">
+<meta property="og:description" content="8가지 질문으로 우리 집에 맞는 식물 TOP 3 추천 · 125종 식물 도감">
+<style>
+  :root{--ground:#D9EBE1;--paper:#FFFDF6;--ink:#143D33;--ink2:#3D6055;--leaf:#2E7D5B;--leafD:#1F6146;--leafL:#E1F0E7}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(160deg,var(--ground) 0%,#EAF4EE 60%,var(--paper) 100%);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}
+  main{width:100%;max-width:440px;background:var(--paper);border:1px solid #C7E0D3;border-radius:28px;padding:36px 28px 30px;text-align:center;box-shadow:0 18px 40px rgba(22,69,58,.14)}
+  .badge{display:inline-block;background:var(--leafL);color:var(--leafD);font-weight:700;font-size:13px;letter-spacing:-.01em;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:28px;line-height:1.3;letter-spacing:-.03em;margin:0 0 12px}
+  h1 span{display:block;font-size:15px;font-weight:600;color:var(--leaf);margin-top:8px;letter-spacing:0}
+  p{font-size:15px;line-height:1.65;color:var(--ink2);margin:0 0 24px;letter-spacing:-.01em}
+  a.go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;background:var(--leaf);color:#fff;font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none;border-radius:16px;box-shadow:0 6px 0 var(--leafD)}
+  a.go:active{transform:translateY(2px);box-shadow:0 4px 0 var(--leafD)}
+  .hint{margin:16px 0 0;font-size:12px;color:#6B867C}
+  footer{margin-top:22px;padding-top:16px;border-top:1px dashed #C7E0D3;font-size:12px;color:#6B867C;letter-spacing:-.01em}
+  noscript a{color:var(--leafD);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <div class="badge">꼬마농부네 하우스 · 무료 웹앱</div>
+  <h1>나에게 맞는 식물 찾기<span>우리 집 환경에 딱 맞는 식물 TOP 3</span></h1>
+  <p>햇빛·통풍·물 주기 습관·반려동물 안전·크기·목적·식물 경험·놓을 공간까지 8가지 질문으로 125종 도감에서 맞춤 식물을 추천해 드려요. 회원가입도, 개인정보 입력도 필요 없어요.</p>
+  <a class="go" href="/plant-match/" id="go">나에게 맞는 식물 찾기 시작하기 →</a>
+  <p class="hint" id="hint">잠시 후 자동으로 이동해요…</p>
+  <noscript><p><a href="/plant-match/">여기를 눌러 이동하기</a></p></noscript>
+  <footer>© 꼬마농부네 하우스 · 원예강사 김혜린</footer>
+</main>
+<script>
+(function(){
+  try{ setTimeout(function(){ location.replace('/plant-match/'); }, 350); }
+  catch(e){ location.replace('/plant-match/'); }
+})();
+</script>
+</body>
+</html>

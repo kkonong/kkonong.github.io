@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="나에게 맞는 식물 찾기">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#16453A">
-<meta name="description" content="나에게 맞는 식물 찾기 - 햇빛·통풍·물 주기 습관·반려동물 안전·크기·목적·식물 경험·놓을 공간·흙 민감도까지 8가지 질문으로 우리 집에 맞는 식물 TOP 3를 처방해 드려요. 관엽·다육·공중식물·란·이끼·꽃·허브·유실수 125종 도감과 꼬마농부네 하우스의 원예 꿀팁을 무료로. 개인정보 수집·외부 전송 없음.">
+<meta name="description" content="나에게 맞는 식물 찾기 - 햇빛·통풍·물 주기 습관·반려동물 안전·크기·목적·식물 경험·놓을 공간·흙 민감도까지 8가지 질문으로 우리 집에 맞는 식물 TOP 3를 처방해 드려요. 관엽·다육·공중식물·란·이끼·꽃·허브·유실수 135종 도감과 꼬마농부네 하우스의 원예 꿀팁을 무료로. 개인정보 수집·외부 전송 없음.">
 <title>나에게 맞는 식물 찾기</title>
 <style>
 /* ============================================================
@@ -44,6 +44,23 @@
   --illBg:#E7F2EA;
   --glowA:rgba(255,255,255,.55); --glowB:rgba(110,180,150,.25);
   --shadow:0 10px 26px rgba(18,60,48,.13); --shadow2:0 20px 48px rgba(10,40,32,.22);
+  /* 공간별 플랜테리어 무드 일러스트 팔레트 */
+  --m-wall:#F2E6D2; --m-wall2:#E8D6BB; --m-floor:#D9B68E; --m-floor2:#BE9468;
+  --m-frame:#FFFDF6; --m-curtain:#FBF3E6; --m-curtainD:#D9C6A9;
+  --m-sky1:#BDE5EC; --m-sky2:#F0FAF1; --m-sky2a:#CDE9E8; --m-sky2b:#F7FBF2;
+  --m-night1:#5E6E9E; --m-night2:#AEACD3;
+  --m-rug:#EBDAC7; --m-rug2:#D4B9A1;
+  --m-wood:#C49465; --m-woodD:#9B6F49; --m-knob:#E8C98E;
+  --m-sofa:#C9B49C; --m-sofaD:#A88F77; --m-cushion:#D9896A; --m-cushion2:#E7C48B;
+  --m-artBg:#DCEBE2; --m-book:#C96A5A; --m-book2:#5E8C80;
+  --m-bed:#F4EEE0; --m-pillow:#E6D9C4; --m-blanket:#C58E86; --m-blanketD:#A76F68;
+  --m-lampShade:#E9B85C; --m-lampGlow:rgba(255,205,120,.75);
+  --m-tile:#E8F2EA; --m-tileL:#D2E5DA; --m-cab:#D7E5DB; --m-cabLine:#B9CFC2;
+  --m-sink:#C9DAD5; --m-sinkIn:#B2C8C2; --m-faucet:#7E9A94; --m-towel:#E7A88F; --m-towelD:#C98670;
+  --m-jar:#F4EBD3; --m-jar2:#CBE0D2; --m-mug:#D98C6A;
+  --m-deck:#D3A878; --m-deckL:#DFB98B; --m-deckD:#B0855A;
+  --m-rattan:#DDB57C; --m-rattanL:#EBCB98; --m-rattanD:#B58B56;
+  --m-pot:#D98B5F; --m-potL:#E8A075; --m-can:#8FB09E; --m-shadow:rgba(20,61,51,.16);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -60,6 +77,23 @@
     --illBg:#102620;
     --glowA:rgba(90,170,140,.16); --glowB:rgba(40,110,90,.25);
     --shadow:0 10px 26px rgba(0,0,0,.45); --shadow2:0 20px 48px rgba(0,0,0,.6);
+    /* 공간별 플랜테리어 무드 일러스트 팔레트 (다크) */
+    --m-wall:#1C372F; --m-wall2:#244238; --m-floor:#2C3B33; --m-floor2:#1F2C26;
+    --m-frame:#34554B; --m-curtain:#3B554B; --m-curtainD:#587268;
+    --m-sky1:#2B5060; --m-sky2:#3F6B6D; --m-sky2a:#2F5A64; --m-sky2b:#467069;
+    --m-night1:#1B2B45; --m-night2:#334B6B;
+    --m-rug:#33483F; --m-rug2:#476052;
+    --m-wood:#7E5F42; --m-woodD:#5C452F; --m-knob:#C9A26A;
+    --m-sofa:#56695F; --m-sofaD:#42534B; --m-cushion:#B0684F; --m-cushion2:#B89860;
+    --m-artBg:#2D4B42; --m-book:#9C4C40; --m-book2:#3F6259;
+    --m-bed:#9A9C8E; --m-pillow:#82867A; --m-blanket:#8E5F5A; --m-blanketD:#6F4641;
+    --m-lampShade:#C99A45; --m-lampGlow:rgba(255,196,100,.55);
+    --m-tile:#1B3A32; --m-tileL:#2B4F45; --m-cab:#22423A; --m-cabLine:#3A5B50;
+    --m-sink:#3C5751; --m-sinkIn:#2E4742; --m-faucet:#8FA9A3; --m-towel:#9C624E; --m-towelD:#7E4B3A;
+    --m-jar:#4A5A4A; --m-jar2:#3A574C; --m-mug:#B0684F;
+    --m-deck:#4E4033; --m-deckL:#5A4A3B; --m-deckD:#3A2F25;
+    --m-rattan:#7E6545; --m-rattanL:#947A56; --m-rattanD:#5C4830;
+    --m-pot:#9C6444; --m-potL:#B0744F; --m-can:#567A6B; --m-shadow:rgba(0,0,0,.4);
   }
 }
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%; overflow-x:hidden; overflow-x:clip}
@@ -225,6 +259,32 @@ svg{display:block}
 }
 .noteBox svg{flex:0 0 18px; width:18px; height:18px; margin-top:1px; color:var(--stampD)}
 
+/* ── 공간별 플랜테리어 무드 미리보기 ────────────────── */
+.moodCard{
+  margin-top:14px; background:var(--paper); border:1px solid var(--line); border-radius:24px;
+  box-shadow:var(--shadow); padding:13px 13px 12px; overflow:hidden;
+}
+.moodHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:0 2px}
+.moodKicker{font-size:11.5px; font-weight:800; color:var(--stampD); letter-spacing:.3px; margin:0}
+.moodSpot{
+  margin-left:auto; font-family:'Jua','Pretendard',sans-serif; font-size:12px; color:var(--ink);
+  background:var(--leafL); border:1px solid var(--leaf); border-radius:99px; padding:2px 10px 3px; line-height:1.35;
+}
+.moodTitle{
+  width:100%; font-family:'Jua','Pretendard','Malgun Gothic',sans-serif; font-size:18px; font-weight:400;
+  letter-spacing:-.2px; line-height:1.25; margin:2px 0 0; color:var(--ink); word-break:keep-all;
+}
+.moodScene{
+  margin-top:9px; border-radius:18px; overflow:hidden; line-height:0;
+  background:var(--m-wall); box-shadow:inset 0 0 0 1px var(--line);
+}
+.moodScene svg{display:block; width:100%; height:auto}
+.moodNote{
+  display:flex; gap:7px; align-items:flex-start; margin:10px 2px 0; font-size:13px;
+  font-weight:600; line-height:1.5; color:var(--ink2); word-break:keep-all;
+}
+.moodNote svg{flex:0 0 16px; width:16px; height:16px; margin-top:2px; color:var(--leafD)}
+
 .heroCard{
   position:relative; margin-top:14px; background:var(--paper); border:1px solid var(--line);
   border-radius:26px; box-shadow:var(--shadow); overflow:hidden;
@@ -246,7 +306,7 @@ svg{display:block}
 }
 @media (prefers-color-scheme:dark){ .rankBadge{color:#1B0E0A} }
 .heroInfo{flex:1; min-width:0}
-.heroName{font-family:'Jua','Pretendard','Malgun Gothic',sans-serif; font-size:24px; line-height:1.2; letter-spacing:-.3px; margin:0; font-weight:400}
+.heroName{font-family:'Jua','Pretendard','Malgun Gothic',sans-serif; font-size:24px; line-height:1.2; letter-spacing:-.3px; margin:0; font-weight:400; word-break:keep-all}
 .heroSci{font-size:11.5px; font-style:italic; color:var(--ink3); margin-top:2px}
 .heroDesc{font-size:13px; color:var(--ink2); line-height:1.5; margin:6px 0 0}
 .scoreLine{display:flex; align-items:center; gap:10px; margin-top:9px}
@@ -606,7 +666,7 @@ svg{display:block}
     </div>
     <nav class="tabs" role="tablist" aria-label="화면 전환">
       <button class="tab" id="tabDiagnose" type="button" role="tab" aria-selected="true" aria-controls="viewDiagnose">🌱 처방 받기</button>
-      <button class="tab" id="tabLibrary" type="button" role="tab" aria-selected="false" aria-controls="viewLibrary">📖 식물 도감 <span class="tabCount" id="tabLibCount">125</span></button>
+      <button class="tab" id="tabLibrary" type="button" role="tab" aria-selected="false" aria-controls="viewLibrary">📖 식물 도감 <span class="tabCount" id="tabLibCount">135</span></button>
     </nav>
   </header>
 
@@ -634,7 +694,7 @@ svg{display:block}
     <section id="viewLibrary" class="view" role="tabpanel" aria-labelledby="tabLibrary" hidden>
       <div class="libHead">
         <h2 class="secTitle">식물 도감</h2>
-        <p class="secSub" id="libCount">125종</p>
+        <p class="secSub" id="libCount">135종</p>
       </div>
       <div class="searchBox">
         <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
@@ -664,7 +724,7 @@ svg{display:block}
 
 <script>
 /* ============================================================
-   나에게 맞는 식물 찾기 — 식물 데이터 125종 · 진단 선택지
+   나에게 맞는 식물 찾기 — 식물 데이터 135종 · 진단 선택지
    독성 분류: ASPCA 독성·비독성 식물 목록(개·고양이) 기준.
    ASPCA에 등재가 없거나 자료가 엇갈리는 식물은
    "반려동물·어린아이 가정" 필터에서 보수적으로 제외한다.
@@ -805,16 +865,18 @@ var STEPS = [
 /* 식물 분류 8종 (도감 분류 필터·배지) */
 var GROUPS = ['관엽', '다육·선인장', '공중식물', '란', '고사리', '이끼', '꽃·구근', '허브·채소', '유실수'];
 
-/* 식물 125종
+/* 식물 135종
    sun / air / care / sizeFit / goalFit / spot : 조건별 궁합 점수(0~100)
    difficulty : 0 아주 쉬움 · 1 보통 · 2 식집사
    hydro : 물(수경·물꽂이·물 담금)로 키울 수 있음 / noSoil : 흙 자체가 필요 없음(에어플랜트)
    group : 식물 분류(위 GROUPS 9종 중 하나)
-   safe : true = 무독성(반려동물·어린아이 가정 추천 가능) */
+   safe : true = 무독성(반려동물·어린아이 가정 추천 가능)
+   mood : 'trendy' = 요즘 플랜테리어 감성 식물(감성 목적 +5) · 'classic' = 오래된 국민 화분(감성 목적 -4) */
 var PLANTS = [
   /* ── 감성·인테리어 ─────────────────────────────── */
   {
     id: 'skindapsus',
+    mood: 'classic',
     group: '관엽', name: '스킨답서스', sci: 'Epipremnum aureum', alias: '골든 포토스',
     goal: 'deco', size: 'mini', difficulty: 0, hydro: true, noSoil: false,
     safe: false, toxNote: 'ASPCA 독성(개·고양이) — 잎·줄기의 칼슘옥살산염이 입을 자극해요',
@@ -847,6 +909,7 @@ var PLANTS = [
   },
   {
     id: 'sansevieria',
+    mood: 'classic',
     group: '관엽', name: '산세베리아', sci: 'Dracaena trifasciata', alias: '스네이크 플랜트',
     goal: 'deco', size: 'mid', difficulty: 0, hydro: true, noSoil: false,
     safe: false, toxNote: 'ASPCA 독성(개·고양이) — 사포닌이 있어 먹으면 구토·설사를 해요',
@@ -863,6 +926,7 @@ var PLANTS = [
   },
   {
     id: 'tablepal',
+    mood: 'classic',
     group: '관엽', name: '테이블야자', sci: 'Chamaedorea elegans', alias: '파를러 팜',
     goal: 'deco', size: 'mini', difficulty: 0, hydro: false, noSoil: false,
     safe: true, toxNote: 'ASPCA 무독성(개·고양이)',
@@ -895,6 +959,7 @@ var PLANTS = [
   },
   {
     id: 'bostonfern',
+    mood: 'trendy',
     group: '고사리', name: '보스턴고사리', sci: 'Nephrolepis exaltata', alias: '보스턴 펀',
     goal: 'deco', size: 'mid', difficulty: 1, hydro: false, noSoil: false,
     safe: true, toxNote: 'ASPCA 무독성(개·고양이)',
@@ -911,6 +976,7 @@ var PLANTS = [
   },
   {
     id: 'calathea',
+    mood: 'trendy',
     group: '관엽', name: '칼라테아', sci: 'Goeppertia orbifolia', alias: '기도하는 식물',
     goal: 'deco', size: 'mid', difficulty: 2, hydro: false, noSoil: false,
     safe: true, toxNote: 'ASPCA 무독성(개·고양이)',
@@ -959,6 +1025,7 @@ var PLANTS = [
   },
   {
     id: 'areca',
+    mood: 'classic',
     group: '관엽', name: '아레카야자', sci: 'Dypsis lutescens', alias: '황금야자',
     goal: 'deco', size: 'large', difficulty: 1, hydro: false, noSoil: false,
     safe: true, toxNote: 'ASPCA 무독성(개·고양이)',
@@ -975,6 +1042,7 @@ var PLANTS = [
   },
   {
     id: 'olive',
+    mood: 'trendy',
     group: '유실수', name: '올리브나무', sci: 'Olea europaea', alias: '유럽 올리브',
     goal: 'deco', size: 'large', difficulty: 1, hydro: false, noSoil: false,
     safe: true, toxNote: 'NC주립대 등 무독성 분류 (ASPCA 정식 등재 없음, 알려진 독성 없음)',
@@ -1039,6 +1107,7 @@ var PLANTS = [
   },
   {
     id: 'pachira',
+    mood: 'classic',
     group: '관엽', name: '파키라', sci: 'Pachira aquatica', alias: '머니 트리',
     goal: 'deco', size: 'mid', difficulty: 0, hydro: true, noSoil: false,
     safe: true, toxNote: 'ASPCA 무독성(개·고양이·말)',
@@ -1071,6 +1140,7 @@ var PLANTS = [
   },
   {
     id: 'luckybamboo',
+    mood: 'classic',
     group: '관엽', name: '개운죽', sci: 'Dracaena sanderiana', alias: '러키 대나무',
     goal: 'deco', size: 'mini', difficulty: 0, hydro: true, noSoil: false,
     safe: false, toxNote: 'ASPCA·Dracaena 계열 독성(개·고양이) — 사포닌',
@@ -1087,6 +1157,7 @@ var PLANTS = [
   },
   {
     id: 'zzplant',
+    mood: 'classic',
     group: '관엽', name: '금전수', sci: 'Zamioculcas zamiifolia', alias: 'ZZ 플랜트',
     goal: 'deco', size: 'mid', difficulty: 0, hydro: true, noSoil: false,
     safe: false, toxNote: 'ASPCA 독성(개·고양이) — 옥살산염이 있어요',
@@ -1135,6 +1206,7 @@ var PLANTS = [
   },
   {
     id: 'spiderplant',
+    mood: 'classic',
     group: '관엽', name: '접란', sci: 'Chlorophytum comosum', alias: '거미식물',
     goal: 'deco', size: 'mini', difficulty: 0, hydro: true, noSoil: false,
     safe: true, toxNote: 'ASPCA 무독성(개·고양이)',
@@ -1433,6 +1505,7 @@ var PLANTS = [
   },
   {
     id: 'maranta',
+    mood: 'trendy',
     name: '마란타',
     sci: 'Maranta leuconeura',
     alias: '기도하는 식물·레드베인',
@@ -1563,6 +1636,7 @@ var PLANTS = [
   },
   {
     id: 'fiddle',
+    mood: 'trendy',
     name: '떡갈고무나무',
     sci: 'Ficus lyrata',
     alias: '피들리프·바이올린잎 고무나무',
@@ -1589,6 +1663,7 @@ var PLANTS = [
   },
   {
     id: 'bengal',
+    mood: 'trendy',
     name: '벵갈고무나무',
     sci: 'Ficus benghalensis',
     alias: '인도고무나무·반얀',
@@ -1693,6 +1768,7 @@ var PLANTS = [
   },
   {
     id: 'massangeana',
+    mood: 'classic',
     name: '드라세나 맛상게아나',
     sci: 'Dracaena fragrans \'Massangeana\'',
     alias: '행운목·옥수수나무',
@@ -1797,6 +1873,7 @@ var PLANTS = [
   },
   {
     id: 'yucca',
+    mood: 'classic',
     name: '유카',
     sci: 'Yucca elephantipes',
     alias: '실내유카·행운유카',
@@ -1901,6 +1978,7 @@ var PLANTS = [
   },
   {
     id: 'phoenix',
+    mood: 'classic',
     name: '피닉스야자',
     sci: 'Phoenix roebelenii',
     alias: '로벨리니야자·미니어처 데이트야자',
@@ -2005,6 +2083,7 @@ var PLANTS = [
   },
   {
     id: 'happybamboo',
+    mood: 'classic',
     name: '행운목',
     sci: 'Dracaena fragrans',
     alias: '드라세나 프라그란스·옥수수나무',
@@ -2317,6 +2396,7 @@ var PLANTS = [
   },
   {
     id: 'spanishmoss',
+    mood: 'trendy',
     name: '수염틸란드시아',
     sci: 'Tillandsia usneoides',
     alias: '우즈네오이데스·스페인 이끼',
@@ -2343,6 +2423,7 @@ var PLANTS = [
   },
   {
     id: 'xerographica',
+    mood: 'trendy',
     name: '세로그래피카',
     sci: 'Tillandsia xerographica',
     alias: '틸란드시아 세로그래피카·킹 에어플랜트',
@@ -2525,6 +2606,7 @@ var PLANTS = [
   },
   {
     id: 'asparagusfern',
+    mood: 'trendy',
     name: '아스파라거스 나누스',
     sci: 'Asparagus setaceus',
     alias: '아스파라거스 플루모수스·깃털고사리',
@@ -2551,6 +2633,7 @@ var PLANTS = [
   },
   {
     id: 'adiantum',
+    mood: 'trendy',
     name: '아디안텀',
     sci: 'Adiantum raddianum',
     alias: '사방고사리·소녀머리 고사리',
@@ -2603,6 +2686,7 @@ var PLANTS = [
   },
   {
     id: 'staghorn',
+    mood: 'trendy',
     name: '박쥐란',
     sci: 'Platycerium bifurcatum',
     alias: '플라티세리움·사슴뿔고사리',
@@ -3744,6 +3828,178 @@ var PLANTS = [
     spot: { living: 35, bed: 5, kitchen: 10, balcony: 100 },
     tip: '새 순이 1m쯤 자라면 지주에 묶어 주세요. 열매가 붉게 익으면 살살 잡아당겨 따면 속이 비어 있어요.',
     caution: '더위에 약해 한여름엔 그늘로 옮겨 주세요. 열매가 맺히는 동안 물을 말리지 마세요.'
+  },
+
+  /* ── 요즘 플랜테리어 감성 식물 10종 (135종) ───────────── */
+  {
+    id: 'adansonii',
+    mood: 'trendy',
+    group: '관엽', name: '몬스테라 아단소니', sci: 'Monstera adansonii', alias: '스위스 치즈 바인',
+    goal: 'deco', size: 'mid', difficulty: 1, hydro: true, noSoil: false,
+    safe: false, toxNote: 'ASPCA 독성(Monstera 속, 개·고양이) — 옥살산염이 입·목을 자극해요(아단소니는 종별 미등재)',
+    desc: '잎마다 구멍이 송송 뚫린 작은 몬스테라, 줄줄이 늘어나는 플랜테리어 인기 스타',
+    water: '겉흙이 마르면 듬뿍 · 여름 7~10일 / 겨울 2주',
+    lightTxt: '밝은 간접광(반양지)',
+    airTxt: '통풍 좋음~보통',
+    sun: { 0: 30, 1: 100, 2: 55 }, air: { good: 100, mid: 85, weak: 55 },
+    care: { diligent: 90, normal: 100, busy: 70 },
+    sizeFit: { mini: 45, mid: 100, large: 60 }, goalFit: { deco: 100, edible: 45 },
+    spot: { living: 95, bed: 80, kitchen: 80, balcony: 50 },
+    tip: '수태봉에 붙여 주면 잎이 커지고 구멍도 더 잘 뚫려요. 잎이 작아지면 물꽂이로 잘라 새로 키워 보세요.',
+    caution: '옥살산염 독성이 있어 반려동물·아이 가정에는 독성이에요. 덩굴이 길게 늘어나니 높은 선반이나 행잉에 걸어 주세요.'
+  },
+  {
+    id: 'pinkprincess',
+    mood: 'trendy',
+    group: '관엽', name: '필로덴드론 핑크프린세스', sci: "Philodendron 'Pink Princess'", alias: '핑크 프린세스',
+    goal: 'deco', size: 'mid', difficulty: 2, hydro: true, noSoil: false,
+    safe: false, toxNote: 'ASPCA 독성(Philodendron 속, 개·고양이) — 옥살산염이 입을 자극해요',
+    desc: '검붉은 다크 잎에 핑크빛 무늬가 번지는, 컬렉터들이 찾는 희귀 감성 식물',
+    water: '겉흙이 마르면 · 여름 7~10일 / 겨울 2주',
+    lightTxt: '밝은 간접광 + 약한 아침 햇살',
+    airTxt: '통풍 좋음~보통',
+    sun: { 0: 20, 1: 95, 2: 65 }, air: { good: 100, mid: 85, weak: 55 },
+    care: { diligent: 95, normal: 85, busy: 45 },
+    sizeFit: { mini: 35, mid: 100, large: 55 }, goalFit: { deco: 100, edible: 40 },
+    spot: { living: 95, bed: 75, kitchen: 75, balcony: 35 },
+    tip: '핑크 무늬를 진하게 보려면 밝은 간접광을 충분히 주세요. 물꽂이로 번식할 때는 핑크가 든 마디를 고르면 좋아요.',
+    caution: '옥살산염 독성이 있어 반려동물·아이 가정에는 독성이에요. 습도가 낮으면 잎끝이 마르고, 빛이 부족하면 무늬가 사라져요.'
+  },
+  {
+    id: 'birkin',
+    mood: 'trendy',
+    group: '관엽', name: '필로덴드론 버킨', sci: "Philodendron 'Birkin'", alias: '버킨 필로덴드론',
+    goal: 'deco', size: 'mid', difficulty: 1, hydro: true, noSoil: false,
+    safe: false, toxNote: 'ASPCA 독성(Philodendron 속, 개·고양이) — 옥살산염이 입을 자극해요',
+    desc: '짙은 초록 잎에 하얀 핀스트라이프 무늬가 선명한, 줄무늬 필로덴드론',
+    water: '겉흙이 마르면 · 여름 7~10일 / 겨울 2주',
+    lightTxt: '밝은 간접광(반양지)',
+    airTxt: '통풍 좋음~보통',
+    sun: { 0: 25, 1: 100, 2: 75 }, air: { good: 100, mid: 90, weak: 60 },
+    care: { diligent: 90, normal: 100, busy: 65 },
+    sizeFit: { mini: 50, mid: 100, large: 55 }, goalFit: { deco: 100, edible: 40 },
+    spot: { living: 95, bed: 80, kitchen: 80, balcony: 40 },
+    tip: '빛이 부족하면 하얀 줄무늬가 사라지고 초록으로 돌아가요. 잎이 커지면 화분을 조금씩 넓혀 주세요.',
+    caution: '옥살산염 독성이 있어 반려동물·아이 가정에는 독성이에요. 잎이 갈라지거나 무늬가 사라지면 빛을 더 쬐어 주세요.'
+  },
+  {
+    id: 'sophora',
+    mood: 'trendy',
+    group: '관엽', name: '마오리 소포라', sci: "Sophora prostrata 'Little Baby'", alias: '소포라 리틀베이비',
+    goal: 'deco', size: 'mid', difficulty: 2, hydro: false, noSoil: false,
+    safe: false, toxNote: 'ASPCA 미등재 — Sophora 속 씨앗의 시티신 알칼로이드 독성 보고, RHS는 섭취 시 유해(개)로 분류해 보수적 제외',
+    desc: '가느다란 지그재그 가지에 동그란 잔잎이 달리는, 미니멀 플랜테리어의 대표 식물',
+    water: '겉흙이 마르면 듬뿍 · 여름 3~5일 / 겨울 7~10일',
+    lightTxt: '직사광선~밝은 간접광',
+    airTxt: '통풍 좋아야 함',
+    sun: { 0: 85, 1: 90, 2: 40 }, air: { good: 100, mid: 85, weak: 45 },
+    care: { diligent: 90, normal: 95, busy: 70 },
+    sizeFit: { mini: 65, mid: 100, large: 45 }, goalFit: { deco: 100, edible: 45 },
+    spot: { living: 90, bed: 65, kitchen: 55, balcony: 75 },
+    tip: '가지를 자주 넘겨 주면 지그재그 모양이 고르게 자라요. 과습에 약하니 흙이 바짝 마르면 듬뿍 주세요.',
+    caution: 'RHS는 섭취 시 유해(개)로 분류해요. Sophora 속 씨앗에는 알칼로이드가 보고돼 반려동물·아이 가정에서는 보수적으로 피해 주세요.'
+  },
+  {
+    id: 'eucalyptus',
+    mood: 'trendy',
+    group: '관엽', name: '유칼립투스 폴리안', sci: 'Eucalyptus pulverulenta', alias: '실버 달러 유칼립투스',
+    goal: 'deco', size: 'large', difficulty: 2, hydro: false, noSoil: false,
+    safe: false, toxNote: 'ASPCA 독성(Eucalyptus 속, 개·고양이) — 유칼립톨 정유가 침 흘림·구토를 유발해요',
+    desc: '은청색 둥근 잎이 포근하게 겹겹이 달리는, 플로리스트가 사랑하는 그레이 감성 식물',
+    water: '겉흙이 마르면 듬뿍 · 여름 3~5일 / 겨울 7~10일',
+    lightTxt: '직사광선 (햇빛 가득)',
+    airTxt: '통풍 좋아야 함',
+    sun: { 0: 100, 1: 70, 2: 15 }, air: { good: 100, mid: 75, weak: 35 },
+    care: { diligent: 90, normal: 95, busy: 65 },
+    sizeFit: { mini: 20, mid: 60, large: 100 }, goalFit: { deco: 100, edible: 40 },
+    spot: { living: 85, bed: 45, kitchen: 35, balcony: 100 },
+    tip: '햇빛이 부족하면 잎이 푸르게 변하고 아래로 늘어져요. 허브처럼 물 주기 전 흙 냄새를 맡아 보면 상태를 알 수 있어요.',
+    caution: '유칼립톨 정유가 있어 반려동물·아이 가정에는 독성이에요. 환기가 잘 되는 밝은 창가·베란다에서 키우세요.'
+  },
+  {
+    id: 'corokia',
+    mood: 'trendy',
+    group: '관엽', name: '마오리 코로키아', sci: 'Corokia cotoneaster', alias: '와이어 네팅 부시',
+    goal: 'deco', size: 'mid', difficulty: 1, hydro: false, noSoil: false,
+    safe: false, toxNote: 'ASPCA 미등재 — 알려진 독성은 없지만 RHS는 열매를 먹지 말라고 안내, 자료 엇갈려 보수적 제외',
+    desc: '은회색 잔가지가 지그재그로 뻗어 조각품 같은 실루엣을 만드는 미니멀 식물',
+    water: '겉흙이 마르면 듬뿍 · 여름 3~5일 / 겨울 7~10일',
+    lightTxt: '밝은 간접광~직사광선',
+    airTxt: '통풍 좋아야 함',
+    sun: { 0: 80, 1: 95, 2: 50 }, air: { good: 100, mid: 85, weak: 45 },
+    care: { diligent: 85, normal: 95, busy: 80 },
+    sizeFit: { mini: 55, mid: 100, large: 65 }, goalFit: { deco: 100, edible: 40 },
+    spot: { living: 95, bed: 65, kitchen: 55, balcony: 75 },
+    tip: '서늘하고 통풍 좋은 곳을 좋아해요. 봄에 맺히는 노란 꽃과 빨간 열매가 작은 포인트가 돼요.',
+    caution: 'ASPCA 미등재 식물이라 안전성 자료가 엇갈려요. 열매는 먹지 말고(영국왕립원예협회) 반려동물·아이 손이 닿지 않는 곳에 두세요.'
+  },
+  {
+    id: 'orbifolia',
+    mood: 'trendy',
+    group: '관엽', name: '칼라테아 오르비폴리아', sci: 'Goeppertia orbifolia', alias: '칼라테아 오르비폴리아',
+    goal: 'deco', size: 'mid', difficulty: 2, hydro: false, noSoil: false,
+    safe: true, toxNote: 'ASPCA 무독성(Calathea 속, 개·고양이) — NC주립대도 Goeppertia orbifolia를 무독성으로 표기',
+    desc: '얼굴만 한 둥근 잎에 은빛 줄무늬가 물결처럼 흐르는, 플랜테리어 인기 식물',
+    water: '흙 표면이 살짝 마르면 · 여름 3~5일 / 겨울 7~10일',
+    lightTxt: '반양지~반음지 (직사광선 금지)',
+    airTxt: '통풍 좋음~보통',
+    sun: { 0: 15, 1: 95, 2: 85 }, air: { good: 100, mid: 90, weak: 65 },
+    care: { diligent: 100, normal: 85, busy: 25 },
+    sizeFit: { mini: 40, mid: 100, large: 75 }, goalFit: { deco: 100, edible: 40 },
+    spot: { living: 95, bed: 85, kitchen: 100, balcony: 20 },
+    tip: '잎이 크고 얇아 습도 50~60%에서 가장 예뻐요. 하루 받아 둔 물을 주고 잎을 자주 닦아 주세요.',
+    caution: '잎끝이 마르기 쉬워 처음 키우는 분께는 조금 어려울 수 있어요. 직사광선을 피해 주세요.'
+  },
+  {
+    id: 'fishbone',
+    mood: 'trendy',
+    group: '다육·선인장', name: '피쉬본 선인장', sci: 'Disocactus anguliger', alias: '리락·지그재그 선인장',
+    goal: 'deco', size: 'mid', difficulty: 0, hydro: false, noSoil: false,
+    safe: true, toxNote: 'ASPCA 무독성(Epiphyllum/Orchid Cactus, 개·고양이) — Disocactus anguliger는 종별 미등재, 근연종 기준 통상 무독성(작은 가시 주의)',
+    desc: '생선 뼈처럼 물결치는 줄기가 길게 늘어나는, 행잉 플랜테리어용 선인장',
+    water: '흙이 완전히 마르면 · 여름 10~14일 / 겨울 3~4주',
+    lightTxt: '밝은 간접광(반양지)',
+    airTxt: '통풍 좋음~보통',
+    sun: { 0: 45, 1: 95, 2: 55 }, air: { good: 100, mid: 90, weak: 55 },
+    care: { diligent: 80, normal: 95, busy: 100 },
+    sizeFit: { mini: 70, mid: 100, large: 45 }, goalFit: { deco: 100, edible: 35 },
+    spot: { living: 90, bed: 90, kitchen: 85, balcony: 70 },
+    tip: '화분이 작아도 줄기가 길게 잘 자라요. 꽃이 핀 뒤에는 물을 줄이고 서늘하게 관리해요.',
+    caution: '줄기 마디에 아주 작은 가시가 있어요. 과습하면 줄기가 물러지니 흙이 완전히 마르면 물을 주세요.'
+  },
+  {
+    id: 'myrtillocactus',
+    mood: 'trendy',
+    group: '다육·선인장', name: '용신목', sci: 'Myrtillocactus geometrizans', alias: '블루 캔들 선인장',
+    goal: 'deco', size: 'mid', difficulty: 0, hydro: false, noSoil: false,
+    safe: false, toxNote: 'ASPCA 미등재 — 독성 성분 보고는 없지만 가시가 있어 반려동물·아이 가정에서는 보수적 제외',
+    desc: '푸른 회색 기둥이 촛대처럼 곧게 자라는, 미니멀 인테리어에 잘 어울리는 선인장',
+    water: '흙이 완전히 마르면 · 여름 2~3주 / 겨울 3~4주',
+    lightTxt: '직사광선 (햇빛 가득)',
+    airTxt: '통풍 좋아야 함',
+    sun: { 0: 100, 1: 75, 2: 25 }, air: { good: 100, mid: 85, weak: 45 },
+    care: { diligent: 85, normal: 95, busy: 100 },
+    sizeFit: { mini: 55, mid: 100, large: 75 }, goalFit: { deco: 100, edible: 35 },
+    spot: { living: 85, bed: 75, kitchen: 65, balcony: 100 },
+    tip: '햇빛을 충분히 받으면 옆에서 기둥 같은 새순이 올라와요. 겨울에는 물을 거의 끊고 서늘하게 겨울나기를 해요.',
+    caution: '가시가 있어 반려동물·아이가 다칠 수 있어요. ASPCA 독성 등재는 없지만 안전을 위해 보수적으로 분류했어요.'
+  },
+  {
+    id: 'frydek',
+    mood: 'trendy',
+    group: '관엽', name: '알로카시아 프라이덱', sci: "Alocasia micholitziana 'Frydek'", alias: '알로카시아 프라이덱',
+    goal: 'deco', size: 'mid', difficulty: 2, hydro: false, noSoil: false,
+    safe: false, toxNote: 'ASPCA 독성(Alocasia 속, 개·고양이) — 불용성 칼슘옥살산염이 입·목을 자극해요',
+    desc: '벨벳 같은 짙은 초록 잎에 흰 잎맥이 또렷한, 화살촉 모양의 플랜테리어 인기 식물',
+    water: '겉흙이 살짝 마르면 · 여름 4~6일 / 겨울 10~14일',
+    lightTxt: '밝은 간접광(반양지)',
+    airTxt: '통풍 좋음~보통',
+    sun: { 0: 20, 1: 100, 2: 70 }, air: { good: 100, mid: 85, weak: 50 },
+    care: { diligent: 100, normal: 85, busy: 35 },
+    sizeFit: { mini: 35, mid: 100, large: 65 }, goalFit: { deco: 100, edible: 40 },
+    spot: { living: 95, bed: 75, kitchen: 90, balcony: 30 },
+    tip: '공중습도와 통풍이 모두 중요해요. 잎이 하나씩 말라도 새잎이 나오니 흙이 과하게 젖지 않게만 관리해 주세요.',
+    caution: '칼슘옥살산염 독성이 있어 반려동물·아이 가정에는 독성이에요. 잎에 먼지가 쌓이지 않게 가끔 닦아 주세요.'
   }
 ];
 
@@ -3758,7 +4014,7 @@ var GNAT_TIPS = [
 </script>
 <script>
 /* ============================================================
-   나에게 맞는 식물 찾기 — 자체 제작 인라인 SVG 일러스트 125종
+   나에게 맞는 식물 찾기 — 자체 제작 인라인 SVG 일러스트 135종 + 공간별 플랜테리어 무드 4종
    외부 이미지 없이 100% 코드로 그린 색연필 도감 스타일
    ============================================================ */
 
@@ -3824,6 +4080,26 @@ function P_monsteraLeaf(fill, vein) {
   var holes = 'M-22 -16Q-17 -21 -9 -20Q-17 -15 -22 -16ZM-24 -29Q-17 -33 -10 -31Q-17 -27 -24 -29ZM22 -16Q17 -21 9 -20Q17 -15 22 -16ZM24 -29Q17 -33 10 -31Q17 -27 24 -29ZM-4 -6Q0 -11 4 -6Q0 -2 -4 -6Z';
   return '<g fill="' + fill + '" fill-rule="evenodd"><path d="' + outer + holes + '"/></g>'
     + '<path d="M0 2V-44M0 -30L-11 -23M0 -30L11 -23M0 -18L-15 -11M0 -18L15 -11" fill="none" stroke="' + vein + '" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>';
+}
+
+/* 몬스테라 아단소니 잎 : 작은 타원 잎에 구멍 송송 */
+function P_swissLeaf(fill, vein) {
+  var outer = 'M0 3C-11 1 -21 -9 -21 -24C-21 -39 -11 -47 0 -47C11 -47 21 -39 21 -24C21 -9 11 1 0 3Z';
+  var holes = 'M-14 -16a4.2 3 0 1 0 8.4 0a4.2 3 0 1 0 -8.4 0ZM6 -16a4.2 3 0 1 0 8.4 0a4.2 3 0 1 0 -8.4 0ZM-15 -29a4.2 3 0 1 0 8.4 0a4.2 3 0 1 0 -8.4 0ZM5 -30a4.2 3 0 1 0 8.4 0a4.2 3 0 1 0 -8.4 0Z';
+  return '<g fill="' + fill + '" fill-rule="evenodd"><path d="' + outer + holes + '"/></g>'
+    + '<path d="M0 2V-44M0 -24L-9 -19M0 -24L9 -19M0 -12L-11 -7M0 -12L11 -7" fill="none" stroke="' + vein + '" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>';
+}
+
+/* 핑크프린세스 잎 : 다크 잎 위에 핑크 무늬 얼룩 */
+function P_princessLeaf(x, y, rot, sc, base, pink) {
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + sc + ')">'
+    + '<path d="' + P_LEAF.ov + '" fill="' + base + '"/>'
+    + '<ellipse cx="-4.2" cy="-17" rx="2.9" ry="7.6" fill="' + pink + '" opacity=".92"/>'
+    + '<ellipse cx="4.4" cy="-25" rx="2" ry="5.2" fill="' + pink + '" opacity=".85"/>'
+    + '<ellipse cx="4.6" cy="-9" rx="1.9" ry="3.2" fill="' + pink + '" opacity=".9"/>'
+    + '<path d="M0 -2V-31" stroke="#F6C6D8" stroke-width="1" opacity=".45"/>'
+    + '<path d="M-4 -13l2 -3M4 -21l1 -3" stroke="#7A2A4A" stroke-width=".9" opacity=".5"/>'
+    + '</g>';
 }
 
 /* 별 모양 꽃 (호야·딸기·파프리카) */
@@ -4283,7 +4559,7 @@ var ART = {
 };
 
 /* ============================================================
-   확장 보태니컬 렌더러 — 신규 93종 (총 125종)
+   확장 보태니컬 렌더러 — 신규 103종 (총 135종)
    화분/유리병/행잉, 잎 22종, 무늬, 꽃·열매·이끼·란 등을
    종별 파라미터로 자체 인라인 SVG 로 그린다. 외부 이미지 0.
    ============================================================ */
@@ -4307,6 +4583,7 @@ P_LEAF.tulip = 'M-5 0C-8 -8 -10 -22 -6 -32C-3 -28 -1 -24 0 -18C1 -24 3 -28 6 -32
 P_LEAF.u = 'M-3.4 0L-3.6 -30Q-2 -40 0 -42Q2 -40 3.6 -30L3.4 0Z';
 P_LEAF.serrate = 'M0 0C-10 -6 -12 -22 0 -34C12 -22 10 -6 0 0Z';
 P_LEAF.teardrop = 'M0 0C-11 -8 -12 -24 0 -36C12 -24 11 -8 0 0Z';
+P_LEAF.orb = 'M0 0C-16 -4 -26 -18 -26 -33C-26 -49 -14 -59 0 -59C14 -59 26 -49 26 -33C26 -18 16 -4 0 0Z';
 
 function P_leafDeco(shape, pat, c2) {
   if (pat === 'ribs') return '<path d="M0 -3V-30M0 -11L-6 -16M0 -11L6 -16M0 -20L-5 -24M0 -20L5 -24" fill="none" stroke="' + c2 + '" stroke-width="1.3" stroke-linecap="round" opacity=".62"/>';
@@ -4316,7 +4593,23 @@ function P_leafDeco(shape, pat, c2) {
   if (pat === 'blush') return '<ellipse cx="0" cy="-16" rx="5.4" ry="11" fill="' + c2 + '" opacity=".78"/><path d="M0 -3V-32" stroke="#FFFFFF" stroke-width="1" opacity=".35"/>';
   if (pat === 'zebra') return '<path d="M-8 -8L-2 -12M8 -8L2 -12M-9 -16L-2 -20M9 -16L2 -20M-8 -25L-2 -29M8 -25L2 -29" stroke="' + c2 + '" stroke-width="2.2" stroke-linecap="round" opacity=".7" fill="none"/>';
   if (pat === 'teeth') return '<path d="M-4 -6l-2 1M4 -6l2 1M-5 -13l-2 1M5 -13l2 1M-5 -20l-2 1M5 -20l2 1M-4 -27l-1.6 1M4 -27l1.6 1" stroke="' + c2 + '" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>';
+  if (pat === 'orbstripes') return '<path d="M0 -5V-55" fill="none" stroke="' + c2 + '" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M0 -13Q-9 -17 -17 -25M0 -13Q9 -17 17 -25M0 -26Q-11 -30 -20 -39M0 -26Q11 -30 20 -39M0 -40Q-7 -44 -11 -49M0 -40Q7 -44 11 -49" fill="none" stroke="' + c2 + '" stroke-width="4.6" stroke-linecap="round" opacity=".78"/>';
+  if (pat === 'veins') return '<path d="M0 -3V-40M0 -10C-4 -14 -8 -19 -11 -24M0 -10C4 -14 8 -19 11 -24M0 -20C-4 -24 -7 -30 -5 -36M0 -20C4 -24 7 -30 5 -36" fill="none" stroke="' + c2 + '" stroke-width="1.7" stroke-linecap="round" opacity=".9"/>';
   return '';
+}
+
+/* 지그재그 잔가지 (소포라·코로키아) : 꺾이는 마디마다 잎을 번갈아 단다 */
+function P_zig(x0, y0, pts, o) {
+  var d = 'M' + x0 + ' ' + y0, px = x0, py = y0, s = '';
+  pts.forEach(function (p) { d += 'L' + p[0] + ' ' + p[1]; });
+  s += '<path d="' + d + '" fill="none" stroke="' + o.stem + '" stroke-width="' + (o.sw || 1.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach(function (p, i) {
+    var ang = Math.atan2(p[1] - py, p[0] - px) * 180 / Math.PI; px = p[0]; py = p[1];
+    var side = i % 2 ? 1 : -1;
+    var L = (i % 3 === 0 && o.L2) ? o.L2 : o.L;
+    s += P_leafG(L, p[0], p[1], ang + 90 + side * (o.ang || 62), o.sc || 0.4);
+  });
+  return s;
 }
 
 function P_leafG(L, x, y, rot, sc) {
@@ -5178,6 +5471,97 @@ var XART = {
     });
     s += P_flower5(56, 40, 4, '#FBF8EC', '#F2C94C') + P_flower5(78, 46, 3.8, '#FBF8EC', '#F2C94C');
     return s;
+  },
+
+  /* ── 요즘 플랜테리어 감성 식물 10종 ──── */
+  adansonii: function () {
+    var s = P_pot(60, 44, 'cream', true);
+    s += '<path d="M56 82C44 68 30 66 22 76C16 84 18 96 24 104M64 82C78 70 94 72 100 86C102 96 98 104 92 110M60 82C56 62 54 46 58 32" fill="none" stroke="#3F8A58" stroke-width="2" stroke-linecap="round"/>';
+    var L = [[22, 76, -42, .66], [17, 90, -14, .6], [24, 104, 10, .54], [38, 64, -26, .7], [58, 30, 0, .8],
+      [80, 68, 28, .72], [97, 80, 50, .68], [101, 96, 14, .6], [92, 110, -10, .52], [52, 54, -8, .68]];
+    L.forEach(function (l, i) {
+      s += '<g transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ') scale(' + l[3] + ')">' + P_swissLeaf(i % 2 ? '#2F7D54' : '#3B8F63', '#9ADDB4') + '</g>';
+    });
+    return s;
+  },
+  pinkprincess: function () {
+    var s = P_pot(60, 46, 'charcoal', true);
+    [[60, 82, 58, 52, 50, 32], [62, 82, 70, 56, 76, 36], [58, 82, 42, 62, 28, 50], [66, 82, 84, 66, 96, 56], [60, 82, 60, 60, 62, 46]].forEach(function (v) {
+      s += '<path d="M' + v[0] + ' ' + v[1] + 'Q' + v[2] + ' ' + v[3] + ' ' + v[4] + ' ' + v[5] + '" fill="none" stroke="#8A4F62" stroke-width="2" stroke-linecap="round"/>';
+    });
+    var L = [[50, 32, -18, .96, '#2A3A2B', '#E86A9A'], [76, 36, 20, .94, '#2E3F2C', '#F08CB2'], [28, 50, -42, .84, '#2A3A2B', '#D95A8A'], [96, 56, 48, .8, '#2E3F2C', '#E87FA6'], [62, 46, 4, .88, '#243326', '#F29EBF'], [42, 66, -26, .64, '#2A3A2B', '#D95A8A'], [80, 70, 30, .6, '#2E3F2C', '#F08CB2']];
+    L.forEach(function (l) { s += P_princessLeaf(l[0], l[1], l[2], l[3], l[4], l[5]); });
+    return s;
+  },
+  birkin: function () {
+    var s = P_pot(60, 46, 'slate', true);
+    s += '<path d="M60 84V44" fill="none" stroke="#4E8A5C" stroke-width="2.4" stroke-linecap="round"/>';
+    var L = [[60, 42, 0, 1.0, '#2E6B4A'], [46, 56, -42, .86, '#377A56'], [74, 56, 42, .86, '#377A56'], [38, 72, -64, .76, '#2E6B4A'], [82, 72, 64, .76, '#2E6B4A'], [52, 66, -14, .8, '#3A8260'], [68, 68, 16, .76, '#3A8260']];
+    L.forEach(function (l) { s += P_leafG({ s: 'ov', c: l[4], c2: '#F2F4E6', p: 'stripe' }, l[0], l[1], l[2], l[3]); });
+    return s;
+  },
+  sophora: function () {
+    var s = P_pot(60, 40, 'slate', true);
+    var o = { stem: '#7A6250', L: { s: 'coin', c: '#4E9E6A', c2: '#BFE3C8', p: 'ribs' }, L2: { s: 'coin', c: '#66B07C', c2: '#CFEBD4', p: 'ribs' }, sc: 0.42, ang: 62 };
+    s += P_zig(56, 82, [[48, 72], [55, 63], [46, 54], [53, 45], [45, 36], [51, 28], [47, 22]], o);
+    s += P_zig(64, 82, [[72, 72], [65, 63], [74, 54], [67, 45], [75, 36], [69, 28], [73, 22]], o);
+    s += P_zig(60, 82, [[58, 70], [62, 60], [56, 50], [61, 40], [57, 30], [60, 16]], o);
+    s += P_zig(52, 82, [[42, 74], [46, 66], [38, 58], [42, 50], [36, 42]], o);
+    s += P_zig(68, 82, [[78, 74], [74, 66], [82, 58], [78, 50], [84, 42]], o);
+    return s;
+  },
+  eucalyptus: function () {
+    return P_bush({ pot: 'white', potW: 46, n: 4, h: 50, spread: 26, stem: '#8A7A66', L: { s: 'coin', c: '#93B2B0', c2: '#E3EDE8', p: 'ribs' }, Ltop: { s: 'coin', c: '#A6C3C0', c2: '#F0F5F1', p: 'ribs' }, per: 4, leafSc: 0.76, leafAng: 62, sw: 2, topSc: 1.0 });
+  },
+  corokia: function () {
+    var s = P_pot(60, 42, 'charcoal', true);
+    var o = { stem: '#9AA09C', sw: 1.4, L: { s: 'lance', c: '#4F6F62', c2: '#B9CDBE', p: 'ribs' }, L2: { s: 'lance', c: '#6B8A78', c2: '#C9D9CC', p: 'ribs' }, sc: 0.34, ang: 68 };
+    s += P_zig(54, 82, [[44, 74], [50, 66], [38, 58], [46, 50], [34, 42], [40, 34], [30, 28]], o);
+    s += P_zig(62, 82, [[70, 74], [62, 66], [74, 58], [66, 50], [76, 42], [70, 34], [80, 28]], o);
+    s += P_zig(58, 82, [[56, 70], [60, 60], [54, 50], [58, 40], [56, 26], [60, 14]], o);
+    s += P_zig(52, 82, [[40, 78], [46, 72], [36, 68], [40, 62]], o);
+    s += P_zig(68, 82, [[80, 78], [74, 72], [84, 68], [80, 62]], o);
+    [[30, 28], [80, 28], [56, 26]].forEach(function (p) { s += P_star(p[0], p[1], 3.2, 5, '#F2D24C', '#D9A53A', -90); });
+    [[36, 64], [82, 52], [62, 40]].forEach(function (p) { s += P_berry(p[0], p[1], 2.2, '#D9483A', '#F7B0A4'); });
+    return s;
+  },
+  orbifolia: function () {
+    return P_rosette({ pot: 'slate', potW: 46, L: { s: 'orb', c: '#3E8E6C', c2: '#D6E8DF', p: 'orbstripes' }, L2: { s: 'orb', c: '#4E9E7C', c2: '#E2EFE8', p: 'orbstripes' }, n: 5, spread: 74, sc: 0.8, stalk: 14, layers: [[0, 1], [0.5, 0.72]], center: 4.5, centerCol: '#78B79C' });
+  },
+  fishbone: function () {
+    var s = P_hanger(60, 34, 38, 'cream');
+    function arm(pts, c1, c2) {
+      var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      for (var i = 1; i < pts.length; i++) d += 'L' + pts[i][0] + ' ' + pts[i][1];
+      return '<path d="' + d + '" fill="none" stroke="' + c1 + '" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>'
+        + '<path d="' + d + '" fill="none" stroke="' + c2 + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'
+        + '<path d="' + d + '" fill="none" stroke="#DFF3E2" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>';
+    }
+    s += arm([[52, 52], [40, 62], [50, 72], [36, 82], [46, 92], [34, 102], [40, 112]], '#3F8E62', '#58A874');
+    s += arm([[68, 52], [80, 62], [70, 72], [84, 82], [74, 92], [86, 102], [80, 112]], '#3F8E62', '#58A874');
+    s += arm([[58, 52], [54, 64], [64, 74], [52, 86], [62, 96], [54, 108]], '#4A9A6C', '#63B27E');
+    s += arm([[62, 52], [68, 62], [60, 74], [70, 84], [62, 96], [70, 106]], '#4A9A6C', '#63B27E');
+    [[40, 62], [50, 72], [36, 82], [46, 92], [80, 62], [70, 72], [84, 82], [74, 92]].forEach(function (p) {
+      s += '<path d="M' + (p[0] - 2) + ' ' + (p[1] + 4) + 'l-3 1M' + (p[0] + 2) + ' ' + (p[1] + 4) + 'l3 1" stroke="#C9B88A" stroke-width="1" stroke-linecap="round"/>';
+    });
+    return s;
+  },
+  myrtillocactus: function () {
+    var s = P_pot(60, 42, 'charcoal', true);
+    s += '<path d="M60 66C48 66 43 58 43 46" fill="none" stroke="#5F9A94" stroke-width="11" stroke-linecap="round"/>';
+    s += '<path d="M60 70C72 70 78 62 78 50" fill="none" stroke="#5F9A94" stroke-width="10" stroke-linecap="round"/>';
+    s += '<path d="M52 82V30C52 18 68 18 68 30V82Z" fill="#6BA6A0"/>';
+    s += '<path d="M56 80V26M60 80V22M64 80V26" fill="none" stroke="#46827C" stroke-width="1.3" opacity=".75"/>';
+    s += '<path d="M53.6 30V80" fill="none" stroke="#A9D0CA" stroke-width="1.4" opacity=".6"/>';
+    var y;
+    for (y = 32; y < 80; y += 9) {
+      s += '<circle cx="52" cy="' + y + '" r="1.2" fill="#E8E2C8"/><circle cx="68" cy="' + (y + 3) + '" r="1.2" fill="#E8E2C8"/>';
+    }
+    [[43, 52], [43, 60], [78, 56], [78, 64]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1" fill="#E8E2C8"/>'; });
+    return s;
+  },
+  frydek: function () {
+    return P_rosette({ pot: 'charcoal', potW: 46, L: { s: 'arrow', c: '#1F4A3C', c2: '#EEF4EA', p: 'veins' }, L2: { s: 'arrow', c: '#2A5E4C', c2: '#F4F8F0', p: 'veins' }, n: 5, spread: 58, sc: 1.08, stalk: 14, layers: [[0, 1], [0.46, 0.72]] });
   }
 };
 
@@ -5188,6 +5572,222 @@ function plantSVG(id) {
   var fn = ART[id];
   if (!fn) return '';
   return '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + fn() + '</svg>';
+}
+
+
+/* ============================================================
+   공간별 플랜테리어 무드 일러스트 (진단 결과 상단)
+   · 360x200 viewBox · 100% 인라인 SVG (외부 이미지 0)
+   · 사용자가 고른 공간(거실·침실·주방·베란다) 배경 안에
+     추천 1위 식물(ART[plantId])을 자연스럽게 배치한다
+   · 배경·가구 색은 CSS 변수(--m-*) → 라이트/다크 모드 대응
+   ============================================================ */
+var MOOD_SPOT = {
+  living: { name: '거실', note: '거실 소파 옆이나 창가 우드 스툴에 두면 공간이 확 살아나요.' },
+  bed: { name: '침실·안방', note: '침대 머리맡 원목 협탁에 스탠드 조명과 나란히 두면 포근한 안방이 완성돼요.' },
+  kitchen: { name: '주방·욕실', note: '싱크대 창가에 올려 두면 물 주기도 편하고 산뜻한 타일과 잘 어울려요.' },
+  balcony: { name: '베란다·테라스', note: '햇살 드는 베란다 데크의 라탄 스툴 위에 두면 작은 카페처럼 살아나요.' }
+};
+
+function moodDefs() {
+  return '<defs>'
+    + '<linearGradient id="mSkyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-sky1)"/><stop offset="1" style="stop-color:var(--m-sky2)"/></linearGradient>'
+    + '<linearGradient id="mSkyWide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-sky2a)"/><stop offset="1" style="stop-color:var(--m-sky2b)"/></linearGradient>'
+    + '<linearGradient id="mNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-night1)"/><stop offset="1" style="stop-color:var(--m-night2)"/></linearGradient>'
+    + '<radialGradient id="mGlow" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--m-lampGlow);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--m-lampGlow);stop-opacity:0"/></radialGradient>'
+    + '</defs>';
+}
+
+/* 추천 1위 식물을 (cx, baseY) 바닥선 위에 scale 로 배치 */
+function moodPlant(plantId, cx, baseY, sc) {
+  var fn = ART[plantId];
+  if (!fn) return '';
+  return '<g class="moodPlant" data-plant="' + plantId + '" transform="translate(' + r1(cx - 60 * sc) + ' ' + r1(baseY - 115 * sc) + ') scale(' + sc + ')">' + fn() + '</g>';
+}
+
+/* ── 거실 : 창가 · 패브릭 소파 · 우드 사이드테이블 · 러그 ── */
+function moodLiving(plantId) {
+  var s = '';
+  s += '<rect width="360" height="200" fill="var(--m-wall)"/>';
+  s += '<rect y="148" width="360" height="52" fill="var(--m-floor)"/>';
+  s += '<rect y="147" width="360" height="3" fill="var(--m-floor2)" opacity=".45"/>';
+  /* 창가 */
+  s += '<rect x="22" y="16" width="114" height="100" rx="10" fill="var(--m-frame)"/>';
+  s += '<rect x="30" y="24" width="98" height="84" rx="5" fill="url(#mSkyDay)"/>';
+  s += '<circle cx="52" cy="44" r="10" fill="#FFFFFF" opacity=".55"/><circle cx="63" cy="40" r="7.5" fill="#FFFFFF" opacity=".55"/>';
+  s += '<path d="M30 92Q56 76 80 89T128 84V108H30Z" fill="#8FBE9C" opacity=".55"/>';
+  s += '<path d="M30 102Q64 91 98 100T128 97V108H30Z" fill="#6FA883" opacity=".5"/>';
+  s += '<rect x="77" y="24" width="4" height="84" fill="var(--m-frame)"/><rect x="30" y="62" width="98" height="4" fill="var(--m-frame)"/>';
+  s += '<rect x="18" y="116" width="122" height="7" rx="3" fill="var(--m-frame)"/>';
+  /* 커튼 */
+  s += '<path d="M12 12H40C32 44 36 84 28 120H12Z" fill="var(--m-curtain)"/>';
+  s += '<path d="M148 12H124C132 44 128 84 134 120H148Z" fill="var(--m-curtain)"/>';
+  s += '<rect x="8" y="8" width="144" height="5" rx="2.5" fill="var(--m-curtainD)"/>';
+  /* 벽 액자 */
+  s += '<rect x="244" y="22" width="56" height="44" rx="4" fill="var(--m-frame)"/>';
+  s += '<rect x="249" y="27" width="46" height="34" rx="2" fill="var(--m-artBg)"/>';
+  s += '<path d="M253 58 L263 42 L270 50 L278 38 L291 58Z" fill="#8FB59C"/>';
+  s += '<circle cx="285" cy="35" r="3.4" fill="#EBC57E"/>';
+  /* 러그 */
+  s += '<ellipse cx="190" cy="184" rx="152" ry="14" fill="var(--m-rug)"/>';
+  s += '<ellipse cx="190" cy="184" rx="120" ry="9" fill="none" stroke="var(--m-rug2)" stroke-width="2" stroke-dasharray="7 6"/>';
+  /* 창가 햇살 */
+  s += '<path d="M58 150H166L148 200H28Z" fill="#FFFFFF" opacity=".15"/>';
+  /* 패브릭 소파 */
+  s += '<rect x="224" y="68" width="124" height="64" rx="16" fill="var(--m-sofaD)"/>';
+  s += '<rect x="232" y="76" width="108" height="46" rx="12" fill="var(--m-sofa)"/>';
+  s += '<rect x="212" y="100" width="146" height="34" rx="13" fill="var(--m-sofa)"/>';
+  s += '<rect x="206" y="90" width="22" height="48" rx="11" fill="var(--m-sofaD)"/>';
+  s += '<rect x="342" y="90" width="22" height="48" rx="11" fill="var(--m-sofaD)"/>';
+  s += '<rect x="234" y="82" width="30" height="27" rx="8" fill="var(--m-cushion)" transform="rotate(-7 249 95)"/>';
+  s += '<rect x="312" y="80" width="30" height="27" rx="8" fill="var(--m-cushion2)" transform="rotate(6 327 93)"/>';
+  s += '<rect x="220" y="134" width="7" height="10" rx="2" fill="var(--m-woodD)"/><rect x="334" y="134" width="7" height="10" rx="2" fill="var(--m-woodD)"/>';
+  /* 우드 사이드테이블 */
+  s += '<rect x="120" y="121" width="82" height="8" rx="3" fill="var(--m-wood)"/>';
+  s += '<rect x="126" y="129" width="6" height="48" rx="2" fill="var(--m-woodD)"/><rect x="190" y="129" width="6" height="48" rx="2" fill="var(--m-woodD)"/>';
+  s += '<rect x="132" y="146" width="58" height="4" rx="2" fill="var(--m-woodD)" opacity=".65"/>';
+  /* 작은 책 두 권 */
+  s += '<rect x="180" y="116" width="20" height="5" rx="1.5" fill="var(--m-book)"/><rect x="182" y="111" width="17" height="5" rx="1.5" fill="var(--m-book2)"/>';
+  /* 1위 식물 */
+  s += moodPlant(plantId, 160, 121, 0.88);
+  return s;
+}
+
+/* ── 침실·안방 : 아늑한 침대 · 원목 협탁 · 따뜻한 스탠드 조명 ── */
+function moodBed(plantId) {
+  var s = '';
+  s += '<rect width="360" height="200" fill="var(--m-wall)"/>';
+  s += '<rect y="152" width="360" height="48" fill="var(--m-floor)"/>';
+  /* 밤하늘 창 */
+  s += '<rect x="232" y="14" width="104" height="74" rx="9" fill="var(--m-frame)"/>';
+  s += '<rect x="240" y="22" width="88" height="58" rx="4" fill="url(#mNight)"/>';
+  s += '<path d="M294 34a11 11 0 1 0 9 17a9 9 0 1 1 -9 -17Z" fill="#F7E9B9"/>';
+  s += '<circle cx="258" cy="40" r="1.4" fill="#FFFFFF" opacity=".85"/><circle cx="270" cy="58" r="1.2" fill="#FFFFFF" opacity=".8"/><circle cx="316" cy="60" r="1.4" fill="#FFFFFF" opacity=".8"/><circle cx="252" cy="66" r="1.1" fill="#FFFFFF" opacity=".7"/><circle cx="302" cy="32" r="1.1" fill="#FFFFFF" opacity=".7"/>';
+  s += '<rect x="282" y="22" width="4" height="58" fill="var(--m-frame)"/>';
+  s += '<rect x="228" y="84" width="112" height="6" rx="3" fill="var(--m-frame)"/>';
+  s += '<path d="M224 8H250C244 36 246 66 240 92H224Z" fill="var(--m-curtain)"/>';
+  s += '<path d="M344 8H322C328 36 326 66 330 92H344Z" fill="var(--m-curtain)"/>';
+  /* 러그 */
+  s += '<ellipse cx="230" cy="186" rx="140" ry="13" fill="var(--m-rug)"/>';
+  /* 스탠드 조명 (아치 플로어 램프) */
+  s += '<circle cx="86" cy="50" r="52" fill="url(#mGlow)"/>';
+  s += '<ellipse cx="16" cy="178" rx="14" ry="4" fill="var(--m-woodD)"/>';
+  s += '<path d="M16 178V62Q16 22 54 18H86" fill="none" stroke="var(--m-woodD)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<path d="M86 18V26" stroke="var(--m-woodD)" stroke-width="3" stroke-linecap="round"/>';
+  s += '<path d="M72 26H100L108 48H64Z" fill="var(--m-lampShade)"/>';
+  s += '<ellipse cx="86" cy="49" rx="19" ry="4" fill="#FFF1C2" opacity=".95"/>';
+  /* 침대 (머리맡은 오른쪽) */
+  s += '<rect x="330" y="58" width="28" height="108" rx="9" fill="var(--m-woodD)"/>';
+  s += '<rect x="198" y="114" width="144" height="36" rx="9" fill="var(--m-bed)"/>';
+  s += '<rect x="204" y="146" width="132" height="18" rx="4" fill="var(--m-wood)"/>';
+  s += '<rect x="210" y="164" width="8" height="10" rx="2" fill="var(--m-woodD)"/><rect x="322" y="164" width="8" height="10" rx="2" fill="var(--m-woodD)"/>';
+  s += '<path d="M198 116H270C282 130 280 146 274 152H198Z" fill="var(--m-blanket)"/>';
+  s += '<path d="M270 116C280 130 278 146 274 152" fill="none" stroke="var(--m-blanketD)" stroke-width="2" opacity=".7"/>';
+  s += '<path d="M226 118V150M250 118V150" stroke="var(--m-blanketD)" stroke-width="1.4" opacity=".35"/>';
+  s += '<rect x="284" y="94" width="42" height="24" rx="11" fill="var(--m-frame)" transform="rotate(-5 305 106)"/>';
+  s += '<rect x="292" y="104" width="36" height="18" rx="9" fill="var(--m-pillow)" transform="rotate(-3 310 113)"/>';
+  /* 원목 협탁 */
+  s += '<rect x="102" y="129" width="82" height="7" rx="3" fill="var(--m-wood)"/>';
+  s += '<rect x="110" y="136" width="30" height="32" rx="3" fill="var(--m-woodD)"/>';
+  s += '<circle cx="125" cy="152" r="2.4" fill="var(--m-knob)"/>';
+  s += '<rect x="108" y="168" width="5" height="10" rx="2" fill="var(--m-woodD)"/><rect x="172" y="136" width="6" height="42" rx="2" fill="var(--m-woodD)"/>';
+  /* 1위 식물 (원목 협탁 위) */
+  s += moodPlant(plantId, 144, 129, 0.86);
+  return s;
+}
+
+/* ── 주방·욕실 : 산뜻한 타일 · 원목 선반 · 싱크 창가 ── */
+function moodKitchen(plantId) {
+  var s = '', g = '', x, y;
+  s += '<rect width="360" height="200" fill="var(--m-tile)"/>';
+  for (x = 0; x <= 360; x += 24) g += 'M' + x + ' 0V136';
+  for (y = 0; y <= 136; y += 24) g += 'M0 ' + y + 'H360';
+  s += '<path d="' + g + '" fill="none" stroke="var(--m-tileL)" stroke-width="1.2" opacity=".9"/>';
+  /* 창 */
+  s += '<rect x="20" y="12" width="116" height="90" rx="9" fill="var(--m-frame)"/>';
+  s += '<rect x="28" y="20" width="100" height="74" rx="4" fill="url(#mSkyDay)"/>';
+  s += '<circle cx="52" cy="40" r="9" fill="#FFFFFF" opacity=".6"/><circle cx="62" cy="37" r="7" fill="#FFFFFF" opacity=".6"/>';
+  s += '<path d="M28 82Q56 66 82 78T128 74V94H28Z" fill="#8FBE9C" opacity=".5"/>';
+  s += '<rect x="76" y="20" width="4" height="74" fill="var(--m-frame)"/><rect x="28" y="56" width="100" height="4" fill="var(--m-frame)"/>';
+  s += '<rect x="16" y="102" width="124" height="6" rx="3" fill="var(--m-frame)"/>';
+  s += '<path d="M12 8H34C28 38 30 74 24 108H12Z" fill="var(--m-curtain)"/>';
+  s += '<path d="M146 8H126C132 38 130 74 134 108H146Z" fill="var(--m-curtain)"/>';
+  /* 카운터 + 아래 장 */
+  s += '<rect x="0" y="132" width="360" height="9" fill="var(--m-wood)"/>';
+  s += '<rect x="0" y="141" width="360" height="59" fill="var(--m-cab)"/>';
+  s += '<rect x="12" y="149" width="96" height="44" rx="4" fill="none" stroke="var(--m-cabLine)" stroke-width="1.5"/>';
+  s += '<rect x="120" y="149" width="96" height="44" rx="4" fill="none" stroke="var(--m-cabLine)" stroke-width="1.5"/>';
+  s += '<rect x="228" y="149" width="120" height="44" rx="4" fill="none" stroke="var(--m-cabLine)" stroke-width="1.5"/>';
+  s += '<circle cx="100" cy="160" r="2.8" fill="var(--m-knob)"/><circle cx="128" cy="160" r="2.8" fill="var(--m-knob)"/><circle cx="318" cy="160" r="2.8" fill="var(--m-knob)"/>';
+  /* 싱크대 + 수전 */
+  s += '<rect x="40" y="122" width="76" height="12" rx="4" fill="var(--m-sink)"/>';
+  s += '<rect x="46" y="125" width="64" height="6" rx="3" fill="var(--m-sinkIn)"/>';
+  s += '<path d="M78 122V102Q78 92 90 92H98V102" fill="none" stroke="var(--m-faucet)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<rect x="69" y="114" width="14" height="5" rx="2.5" fill="var(--m-faucet)"/>';
+  /* 행주 */
+  s += '<rect x="178" y="143" width="18" height="24" rx="2" fill="var(--m-towel)"/><rect x="178" y="143" width="18" height="4" rx="2" fill="var(--m-towelD)"/>';
+  /* 원목 선반 (오른쪽) */
+  s += '<rect x="262" y="62" width="90" height="7" rx="2.5" fill="var(--m-wood)"/>';
+  s += '<path d="M272 69L272 82H286ZM342 69L342 82H328Z" fill="var(--m-woodD)" opacity=".8"/>';
+  s += '<rect x="274" y="40" width="16" height="22" rx="3" fill="var(--m-jar)"/><rect x="272" y="36" width="20" height="5" rx="2" fill="var(--m-woodD)"/>';
+  s += '<rect x="296" y="46" width="14" height="16" rx="2" fill="var(--m-jar2)"/><rect x="294" y="42" width="18" height="5" rx="2" fill="var(--m-woodD)"/>';
+  s += '<path d="M318 48H333V55Q333 61 325.5 61Q318 61 318 55Z" fill="var(--m-mug)"/><path d="M333 50Q340 50 340 55Q340 59 333 59" fill="none" stroke="var(--m-mug)" stroke-width="2.4"/>';
+  /* 작은 펜던트 조명 */
+  s += '<path d="M332 0V12" stroke="var(--m-woodD)" stroke-width="2"/><path d="M320 26Q332 10 344 26Z" fill="var(--m-lampShade)"/>';
+  /* 1위 식물 (카운터 창가 곁) */
+  s += moodPlant(plantId, 206, 132, 0.9);
+  return s;
+}
+
+/* ── 베란다·테라스 : 햇살 창 · 우드 데크 · 라탄 스툴 ── */
+function moodBalcony(plantId) {
+  var s = '', i;
+  s += '<rect width="360" height="200" fill="var(--m-deck)"/>';
+  /* 통유리 햇살 창 */
+  s += '<rect width="360" height="112" fill="url(#mSkyWide)"/>';
+  s += '<circle cx="296" cy="32" r="32" fill="#FBE6A6" opacity=".28"/><circle cx="296" cy="32" r="17" fill="#FBE6A6"/>';
+  s += '<path d="M40 44a13 13 0 0 1 19 -8a11 11 0 0 1 21 4a10 10 0 0 1 2 19h-42a8.5 8.5 0 0 1 0 -15Z" fill="#FFFFFF" opacity=".72"/>';
+  s += '<path d="M0 100Q40 80 86 95T170 90T258 97T360 86V112H0Z" fill="#8FBE9C" opacity=".65"/>';
+  s += '<path d="M0 108Q60 98 120 106T240 104T360 101V112H0Z" fill="#6FA883" opacity=".6"/>';
+  s += '<rect x="4" y="4" width="352" height="108" rx="10" fill="none" stroke="var(--m-frame)" stroke-width="8"/>';
+  s += '<rect x="120" y="6" width="5" height="104" fill="var(--m-frame)"/><rect x="236" y="6" width="5" height="104" fill="var(--m-frame)"/>';
+  s += '<rect x="0" y="110" width="360" height="7" fill="var(--m-frame)"/>';
+  /* 우드 데크 */
+  s += '<rect x="0" y="117" width="360" height="83" fill="var(--m-deck)"/>';
+  for (i = 134; i < 200; i += 22) s += '<rect x="0" y="' + i + '" width="360" height="2" fill="var(--m-deckD)" opacity=".55"/>';
+  for (i = 0; i < 6; i++) {
+    var sx = 20 + i * 64;
+    s += '<rect x="' + sx + '" y="117" width="2" height="17" fill="var(--m-deckD)" opacity=".45"/>';
+    s += '<rect x="' + (sx + 32) + '" y="136" width="2" height="20" fill="var(--m-deckD)" opacity=".4"/>';
+    s += '<rect x="' + (sx + 10) + '" y="158" width="2" height="20" fill="var(--m-deckD)" opacity=".4"/>';
+    s += '<rect x="' + (sx + 42) + '" y="180" width="2" height="20" fill="var(--m-deckD)" opacity=".4"/>';
+  }
+  /* 왼쪽 작은 화분 */
+  s += '<path d="M30 178H62L58 198H34Z" fill="var(--m-pot)"/>';
+  s += '<rect x="27" y="173" width="38" height="6" rx="2" fill="var(--m-potL)"/>';
+  s += P_rosette({ cx: 46, base: 176, L: { s: 'lance', c: '#4F9E62', c2: '#A9DDBB', p: 'ribs' }, L2: { s: 'lance', c: '#63B274', c2: '#BFE3C8', p: 'ribs' }, n: 6, spread: 72, sc: 0.72, layers: [[0, 1], [0.5, 0.66]] });
+  /* 물뿌리개 */
+  s += '<path d="M272 158H302V182Q286 190 272 182Z" fill="var(--m-can)"/>';
+  s += '<path d="M272 166L250 152L255 146L275 160Z" fill="var(--m-can)"/>';
+  s += '<ellipse cx="250" cy="149" rx="8" ry="5" fill="var(--m-can)" transform="rotate(-32 250 149)"/>';
+  s += '<path d="M302 164Q320 164 320 174Q320 184 302 182" fill="none" stroke="var(--m-can)" stroke-width="5" stroke-linecap="round"/>';
+  s += '<path d="M276 164H298" stroke="#FFFFFF" stroke-width="2" opacity=".25"/>';
+  /* 라탄 스툴 */
+  s += '<ellipse cx="162" cy="184" rx="60" ry="9" fill="var(--m-shadow)"/>';
+  s += '<path d="M110 138C110 168 128 184 162 184C198 184 216 168 216 138Z" fill="var(--m-rattan)"/>';
+  s += '<path d="M116 152C136 160 190 160 210 152M120 164C138 172 188 172 206 164M132 175C148 181 178 181 194 175" fill="none" stroke="var(--m-rattanD)" stroke-width="1.6" opacity=".75"/>';
+  s += '<path d="M132 142C128 154 130 168 140 178M162 146V181M192 142C196 154 194 168 186 178" fill="none" stroke="var(--m-rattanD)" stroke-width="1.4" opacity=".6"/>';
+  s += '<ellipse cx="162" cy="138" rx="52" ry="12" fill="var(--m-rattanL)" stroke="var(--m-rattanD)" stroke-width="2"/>';
+  s += '<ellipse cx="162" cy="138" rx="40" ry="8" fill="none" stroke="var(--m-rattanD)" stroke-width="1.2" opacity=".6"/>';
+  /* 1위 식물 (라탄 스툴 위) */
+  s += moodPlant(plantId, 162, 136, 0.88);
+  return s;
+}
+
+function moodScene(spot, plantId) {
+  var fn = spot === 'living' ? moodLiving : spot === 'bed' ? moodBed : spot === 'kitchen' ? moodKitchen : moodBalcony;
+  var label = (MOOD_SPOT[spot] || MOOD_SPOT.living).name;
+  return '<svg viewBox="0 0 360 200" role="img" aria-label="' + label + ' 플랜테리어 무드 일러스트" focusable="false">' + moodDefs() + fn(plantId) + '</svg>';
 }
 
 </script>
@@ -5272,6 +5872,11 @@ function plantSVG(id) {
   var WEIGHTS = { sun: 22, air: 9, care: 15, size: 12, goal: 10, exp: 12, spot: 12, soil: 8 };
   var EXP_FIT = { new: { 0: 100, 1: 36, 2: 6 }, some: { 0: 96, 1: 100, 2: 32 }, pro: { 0: 82, 1: 96, 2: 100 } };
   var DROP_ORDER = ['size', 'soil', 'spot', 'sun', 'exp'];
+  /* 감성·인테리어 목적일 때만 더하는 스타일 가점(환경 적합도·안전 필터는 그대로)
+     · mood: 'trendy'  → 요즘 플랜테리어·인스타 감성 식물 +5
+     · mood: 'classic' → 오래된 국민 화분(접란·테이블야자·행운목 등) -4 */
+  var DECO_TRENDY_BONUS = 5;
+  var DECO_CLASSIC_ADJ = -4;
 
   function fitOf(p, a) {
     var goalFit = a.goal === 'any' ? 88 : p.goalFit[a.goal];
@@ -5291,7 +5896,14 @@ function plantSVG(id) {
   function scorePlant(p, a) {
     var f = fitOf(p, a), sum = 0, k;
     for (k in WEIGHTS) { if (Object.prototype.hasOwnProperty.call(WEIGHTS, k)) sum += WEIGHTS[k] * f[k]; }
-    return { score: Math.round(sum / 100), fit: f };
+    var score = Math.round(sum / 100);
+    if (a.goal === 'deco') {
+      if (p.mood === 'trendy') score += DECO_TRENDY_BONUS;
+      else if (p.mood === 'classic') score += DECO_CLASSIC_ADJ;
+      if (score > 100) score = 100;
+      if (score < 0) score = 0;
+    }
+    return { score: score, fit: f };
   }
 
   function bestSpots(p) {
@@ -5330,6 +5942,7 @@ function plantSVG(id) {
     if (a.goal === 'edible' && p.goal === 'edible') R.push('직접 키워서 요리·차·열매로 수확하는 재미가 있어요');
     else if (a.goal === 'deco' && p.goal === 'deco') R.push('보는 것만으로 공간 분위기가 살아나는 감성 식물이에요');
     else if (a.goal === 'any') R.push(p.goal === 'edible' ? '키워서 먹는 재미까지 챙길 수 있어요' : '예쁜 잎으로 공간을 채워 줘요');
+    if (a.goal === 'deco' && p.mood === 'trendy') R.push('요즘 플랜테리어·인스타 감성으로 사랑받는 식물이에요');
 
     if (f.air >= 95) R.push(a.air === 'weak' ? '환기가 어려운 공간에서도 잘 견뎌요' : '우리 집 통풍 환경과 잘 맞아요');
     if (f.size >= 95) R.push(SIZE_SHORT[a.size] + ' 크기에 꼭 맞아요');
@@ -5635,6 +6248,9 @@ function plantSVG(id) {
       html += '<div class="noteBox">' + IC.info + '<div><b>감성 식물 중 조건에 맞는 후보가 적었어요.</b> 활용 식물 위주로 골랐어요. 잎 예쁜 식물을 원하시면 빛이나 크기 조건을 조금 넓혀 다시 진단해 보세요.</div></div>';
     }
 
+    /* 공간별 플랜테리어 무드 (사용자가 고른 공간 + 1위 식물) */
+    html += moodCardHTML(a, p);
+
     /* 1위 히어로 카드 */
     html += '<article class="heroCard">'
       + '<div class="heroTop">'
@@ -5691,6 +6307,20 @@ function plantSVG(id) {
     html += '<p class="privacy">' + IC.lock + '<span>진단 결과는 이 기기의 브라우저(localStorage)에만 저장돼요. 개인정보 수집·외부 전송은 전혀 없어요.</span></p>';
 
     holder.innerHTML = html;
+  }
+
+  function moodCardHTML(a, p) {
+    if (typeof MOOD_SPOT === 'undefined' || typeof moodScene !== 'function' || !MOOD_SPOT[a.spot]) return '';
+    var ms = MOOD_SPOT[a.spot];
+    return '<section class="moodCard" data-spot="' + a.spot + '" aria-label="' + ms.name + ' 플랜테리어 무드 미리보기">'
+      + '<div class="moodHead">'
+      + '<p class="moodKicker">우리 집 공간 미리보기</p>'
+      + '<span class="moodSpot">' + ms.name + '</span>'
+      + '<h3 class="moodTitle">추천 1위 ' + p.name + ' · ' + ms.name + ' 플랜테리어</h3>'
+      + '</div>'
+      + '<div class="moodScene">' + moodScene(a.spot, p.id) + '</div>'
+      + '<p class="moodNote">' + IC.tip + '<span>' + ms.note + '</span></p>'
+      + '</section>';
   }
 
   function copySummaryText() {

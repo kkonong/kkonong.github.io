@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="1년 텃밭 처방">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1F4632">
+<meta name="description" content="1년 텃밭 작물 처방 &amp; 배치도 — 같이하는 사람·햇빛·물 주기·토질·좋아하는 작물·평수·남쪽 방향까지 7가지 질문으로 봄·여름과 가을·겨울 1년 텃밭 작물을 추천하고, 평수별 수량과 동서남북 배치도까지 그려 드려요. 작물 30종 도감 포함. 개인정보 수집·외부 전송 없음.">
+<title>1년 텃밭 작물 처방 &amp; 배치도</title>
+<style>
+/* ============================================================
+   1년 텃밭 작물 처방 & 배치도 — 스타일
+   [오브제] 꼬마농부의 텃밭 수첩 · 씨앗 봉투 라벨 · 흙색 배치도
+   · 바탕: 연둣빛 크림 #EDF2DF / 종이 #FFFCF2
+   · 간판: 깊은 텃밭 초록 #1F4632 / 처방 스탬프: 호박 테라코타 #D8622A
+   · 해 노랑 #F3C64B / 잎 초록 #4E9B5E / 흙 갈색 #C9A06B
+   ============================================================ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{
+  --ground:#EDF2DF; --ground2:#DDE8CB;
+  --paper:#FFFCF2; --paper2:#F5F0E0;
+  --ink:#22382A; --ink2:#4A6352; --ink3:#6E8374;
+  --line:rgba(34,56,42,.14); --line2:rgba(34,56,42,.28);
+  --deep:#1F4632; --deepInk:#FBF6E5; --tabBg:#FFF8E4; --tabInk:#1F4632;
+  --selBg:#1F4632; --selInk:#FFF8E6;
+  --leaf:#3F8B56; --leafD:#2C6B41; --leafL:#E3F1DA;
+  --stamp:#D8622A; --stampD:#A8471B; --accent:#E07A1F;
+  --sunBg:#FBE6A8; --sunInk:#5B3A08; --sunLine:#E5B84E;
+  --labelBg:#FBEDBE; --labelInk:#584410;
+  --warnBg:#FAE3DA; --warnInk:#8A3520;
+  --ok:#1F6A4A; --okBg:#DDEFE4;
+  --glowA:rgba(255,246,200,.75); --glowB:rgba(150,200,140,.28);
+  --shadow:0 10px 26px rgba(28,56,38,.13); --shadow2:0 20px 48px rgba(14,36,24,.25);
+  --fontD:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --fontB:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0E1E17; --ground2:#152B21;
+    --paper:#172D24; --paper2:#1E382E;
+    --ink:#EAF4EA; --ink2:#BAD3C3; --ink3:#93B1A1;
+    --line:rgba(234,244,234,.13); --line2:rgba(234,244,234,.26);
+    --deep:#0A1B15; --deepInk:#F1F6EA; --tabBg:#FFF8E4; --tabInk:#1F4632;
+    --selBg:#2B6A4A; --selInk:#F4FBEF;
+    --leaf:#6CC79B; --leafD:#8FDDB6; --leafL:#1A3A2E;
+    --stamp:#EE8266; --stampD:#FFA88F; --accent:#F09A4C;
+    --sunBg:#4A3A15; --sunInk:#FFE6A6; --sunLine:#7A5E1E;
+    --labelBg:#3B3418; --labelInk:#F3E4AE;
+    --warnBg:#3C241D; --warnInk:#FFBBA6;
+    --ok:#8AD3AF; --okBg:#1A3A2E;
+    --glowA:rgba(110,160,110,.12); --glowB:rgba(40,100,75,.22);
+    --shadow:0 10px 26px rgba(0,0,0,.45); --shadow2:0 20px 48px rgba(0,0,0,.6);
+  }
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-x:clip;
+  font-family:var(--fontB); color:var(--ink); line-height:1.5; font-size:15px;
+  background:
+    radial-gradient(1000px 420px at 88% -8%, var(--glowA), transparent 62%),
+    radial-gradient(820px 380px at -12% 108%, var(--glowB), transparent 62%),
+    var(--ground);
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+svg{display:block}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px;border-radius:10px}
+#app{width:100%;max-width:1040px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 0 8px}
+
+/* ── 마스트헤드 ─────────────────────────────────────── */
+.masthead{
+  position:relative; background:linear-gradient(135deg,#1F4632 0%,#2A5A3F 62%,#356B49 100%); color:var(--deepInk);
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px;
+  border-radius:0 0 28px 28px; box-shadow:0 10px 26px rgba(14,40,26,.24); overflow:hidden;
+}
+.masthead:before{content:"";position:absolute;right:-46px;top:-56px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(255,225,130,.26), transparent 68%);pointer-events:none}
+.masthead:after{content:"";position:absolute;left:-40px;bottom:-70px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle at 60% 40%, rgba(150,220,170,.18), transparent 70%);pointer-events:none}
+.mastTop{position:relative;display:flex;align-items:center;gap:12px;max-width:1008px;margin:0 auto}
+.brandMark{
+  flex:0 0 46px;width:46px;height:46px;border-radius:15px;background:#FFF8E4;display:grid;place-items:center;
+  transform:rotate(-4deg);box-shadow:inset 0 -3px 0 rgba(31,70,50,.14), 0 4px 10px rgba(0,0,0,.2);
+}
+.brandMark svg{width:34px;height:34px}
+.mastText{flex:1;min-width:0}
+.mastTitle{font-family:var(--fontD);font-size:21px;letter-spacing:-.4px;line-height:1.18;margin:0;font-weight:800;word-break:keep-all}
+.mastSub{font-size:11.5px;color:rgba(251,246,229,.8);letter-spacing:.2px;margin:3px 0 0}
+.mastSprig{flex:0 0 52px;width:52px;height:44px;opacity:.9}
+.tabs{
+  position:relative;display:flex;gap:6px;margin:12px auto 0;max-width:1008px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:4px;
+}
+.tab{
+  flex:1 1 0;min-width:0;min-height:44px;border-radius:12px;padding:0 8px;
+  display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  font-family:var(--fontD);font-size:15px;letter-spacing:-.1px;font-weight:800;
+  color:#EFEAD6;transition:background .18s, color .18s, transform .12s;
+}
+.tab:active{transform:scale(.975)}
+.tab[aria-selected="true"]{background:var(--tabBg);color:var(--tabInk);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tab[aria-selected="true"]:focus-visible{outline-color:#FFF8E4}
+.tabCount{
+  font-family:var(--fontB);font-size:11px;font-weight:800;line-height:1;
+  background:rgba(255,255,255,.2);color:#FFF8E4;border-radius:999px;padding:3px 7px;
+}
+.tab[aria-selected="true"] .tabCount{background:#DDEFE4;color:#1F4632}
+
+/* ── 버튼 ───────────────────────────────────────────── */
+.btn{
+  min-height:50px;border-radius:15px;padding:0 16px;
+  font-family:var(--fontD);font-size:15.5px;letter-spacing:-.2px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s, background .16s, opacity .16s, box-shadow .16s;
+}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn:active{transform:scale(.975)}
+.btnPrimary{flex:1;background:var(--deep);color:#FFF8E6;box-shadow:0 4px 0 rgba(6,26,20,.38)}
+.btnPrimary:disabled{opacity:.35;box-shadow:none;cursor:default}
+.btnGhost{background:transparent;color:var(--ink2);border:1.6px solid var(--line2);padding:0 13px}
+.btnSoft{background:var(--leafL);color:var(--ink);border:1.6px solid var(--leaf)}
+
+/* ── 진단 마법사 ─────────────────────────────────────── */
+.wizard{max-width:620px;margin:0 auto;padding:16px 16px 0}
+.progWrap{margin-bottom:12px}
+.progTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.progLabel{font-family:var(--fontD);font-size:14px;color:var(--ink2);letter-spacing:-.1px;font-weight:800}
+.progCount{font-size:12px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+.progBar{display:flex;gap:4px;margin-top:8px}
+.progSeg{flex:1;height:7px;border-radius:99px;background:rgba(34,56,42,.13);transition:background .25s, transform .25s}
+@media (prefers-color-scheme:dark){ .progSeg{background:rgba(234,244,234,.14)} }
+.progSeg.done{background:var(--leaf)}
+.progSeg.now{background:var(--stamp)}
+
+.stepCard{
+  position:relative;background:var(--paper);border:1px solid var(--line);
+  border-radius:24px;padding:18px 16px 16px;box-shadow:var(--shadow);
+  animation:stepIn .28s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stepHead{border-bottom:1.5px dashed var(--line2);padding-bottom:12px;margin-bottom:14px}
+.stepTagRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stepQ{
+  display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 10px;
+  background:var(--stamp);color:#FFF8F2;border-radius:99px;font-family:var(--fontD);font-size:12.5px;letter-spacing:.3px;font-weight:800;
+}
+@media (prefers-color-scheme:dark){ .stepQ{color:#1B0E0A} }
+.stepTag{font-size:12px;font-weight:800;color:var(--stampD);letter-spacing:.2px}
+.stepTitle{font-family:var(--fontD);font-size:22px;line-height:1.3;letter-spacing:-.3px;margin:9px 0 0;font-weight:800;word-break:keep-all}
+.stepSub{font-size:13px;color:var(--ink2);line-height:1.55;margin:6px 0 0;word-break:keep-all}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:11px;width:100%;min-height:66px;text-align:left;
+  padding:9px 12px 9px 10px;border-radius:16px;border:1.6px solid var(--line2);background:var(--paper);
+  color:var(--ink);transition:border-color .16s, background .16s, box-shadow .16s, transform .12s;
+}
+.opt:active{transform:scale(.985)}
+.optIcon{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;color:var(--ink2);transition:color .16s}
+.optIcon svg{width:36px;height:36px}
+.optText{flex:1;min-width:0}
+.optT{display:block;font-weight:800;font-size:15.5px;letter-spacing:-.2px;line-height:1.3;word-break:keep-all}
+.optD{display:block;font-size:12.5px;color:var(--ink2);line-height:1.42;margin-top:2px;word-break:keep-all}
+.optCheck{
+  flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1.6px solid var(--line2);
+  display:grid;place-items:center;color:transparent;transition:all .16s;
+}
+.optCheck svg{width:15px;height:15px}
+.opt[aria-pressed="true"]{border-color:var(--leaf);background:var(--leafL);box-shadow:0 0 0 1.5px var(--leaf) inset}
+.opt[aria-pressed="true"] .optIcon{color:var(--leafD)}
+.opt[aria-pressed="true"] .optCheck{background:var(--leaf);border-color:var(--leaf);color:#fff}
+@media (hover:hover){ .opt:hover{border-color:var(--leaf)} }
+.stepHint{font-size:12px;color:var(--ink3);margin:10px 2px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.45}
+.stepHint svg{flex:0 0 15px;width:15px;height:15px;margin-top:1px;color:var(--ink3)}
+
+.navRow{display:flex;gap:10px;margin-top:14px}
+.wizardNote{font-size:11.5px;color:var(--ink3);text-align:center;line-height:1.5;margin:12px 0 0}
+
+/* ── Q5 좋아하는 작물 ───────────────────────────────── */
+.favTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.favCount{
+  display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;
+  background:var(--stamp);color:#FFF8F2;font-family:var(--fontD);font-size:12.5px;font-weight:800;
+}
+@media (prefers-color-scheme:dark){ .favCount{color:#1B0E0A} }
+.favHint{font-size:11.5px;color:var(--ink3);font-weight:700}
+.favGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.favBtn{
+  position:relative;min-height:74px;border-radius:14px;border:1.6px solid var(--line2);
+  background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:6px 2px 5px;transition:border-color .16s, background .16s, transform .12s, box-shadow .16s;
+}
+.favBtn:active{transform:scale(.97)}
+.favArt{width:34px;height:34px;display:grid;place-items:center}
+.favArt svg{width:34px;height:34px}
+.favName{font-size:11.5px;font-weight:800;letter-spacing:-.3px;line-height:1.15;white-space:nowrap}
+.favCheck{
+  position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;
+  border:1.4px solid var(--line2);display:grid;place-items:center;color:transparent;background:var(--paper);transition:all .16s;
+}
+.favCheck svg{width:11px;height:11px}
+.favBtn[aria-pressed="true"]{
+  border-color:var(--stamp);box-shadow:0 0 0 1.5px var(--stamp) inset;
+  background:color-mix(in srgb, var(--tc,#6FB86B) 18%, var(--paper));
+}
+.favBtn[aria-pressed="true"] .favCheck{background:var(--stamp);border-color:var(--stamp);color:#fff}
+@media (prefers-color-scheme:dark){ .favBtn[aria-pressed="true"] .favCheck{color:#1B0E0A} }
+
+/* ── Q7 나침반 선택 ─────────────────────────────────── */
+.compassPick{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto auto;
+  grid-template-areas:". top ." "left dial right" ". bottom .";
+  gap:8px;align-items:center;justify-items:center;margin:4px 0 2px;
+}
+.cTop{grid-area:top}.cBottom{grid-area:bottom}.cLeft{grid-area:left}.cRight{grid-area:right}
+.compassDial{grid-area:dial;width:136px;max-width:100%;display:grid;place-items:center}
+.compassDial svg{width:100%;height:auto}
+.compassOpt{
+  min-height:50px;min-width:76px;padding:6px 8px;border-radius:14px;border:1.6px solid var(--line2);
+  background:var(--paper);display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:border-color .16s, background .16s, transform .12s, box-shadow .16s;
+}
+.compassOpt:active{transform:scale(.97)}
+.cTop,.cBottom{min-width:132px}
+.cLeft,.cRight{flex-direction:column;gap:0;min-width:62px;padding:6px 4px}
+.cArr{font-size:20px;font-weight:900;line-height:1;color:var(--stamp)}
+.cTxt{display:flex;flex-direction:column;align-items:center;line-height:1.18}
+.cTxt b{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.cTxt span{font-size:10.5px;color:var(--ink2);font-weight:700}
+.compassOpt[aria-pressed="true"]{border-color:var(--stamp);background:var(--sunBg);box-shadow:0 0 0 1.5px var(--stamp) inset}
+.compassOpt[aria-pressed="true"] .cTxt span{color:var(--sunInk)}
+@media (hover:hover){ .compassOpt:hover{border-color:var(--stamp)} }
+
+/* ── 결과 화면 ──────────────────────────────────────── */
+.result{max-width:760px;margin:0 auto;padding:16px 16px 0}
+.rxHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rxHeadTxt{flex:1;min-width:0}
+.rxKicker{font-size:12px;font-weight:800;color:var(--stampD);letter-spacing:.3px;margin:0}
+.rxTitle{font-family:var(--fontD);font-size:25px;letter-spacing:-.4px;line-height:1.25;margin:4px 0 0;font-weight:800;word-break:keep-all}
+.rxDate{font-size:12px;color:var(--ink2);margin:4px 0 0}
+.stamp{flex:0 0 82px;width:82px;height:82px;color:var(--stamp);margin-top:-4px;animation:stampIn .5s cubic-bezier(.2,.9,.3,1.15) .1s both}
+.stamp svg{width:82px;height:82px;overflow:visible}
+@keyframes stampIn{from{opacity:0;transform:scale(1.5) rotate(-10deg)}to{opacity:1;transform:none}}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;background:var(--paper);border:1px solid var(--line2);
+  border-radius:999px;padding:5px 11px 5px 10px;font-size:12px;line-height:1.35;box-shadow:0 2px 0 rgba(34,56,42,.06);
+}
+.chip b{font-weight:800;color:var(--ink3);font-size:11px;white-space:nowrap}
+.chip span{font-weight:700;color:var(--ink)}
+.chipFav{border-color:var(--stamp);background:color-mix(in srgb, var(--stamp) 10%, var(--paper))}
+
+.rxActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rxActions .btn{flex:1 1 auto}
+.rxActions .btnPrimary{flex:1 1 130px}
+.summaryPanel{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;box-shadow:var(--shadow)}
+.sumLabel{display:block;font-size:11.5px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.summaryText{
+  width:100%;min-height:180px;resize:vertical;border-radius:12px;border:1.5px solid var(--line2);
+  background:var(--paper2);color:var(--ink);padding:10px;font-family:var(--fontB);font-size:12.5px;line-height:1.55;
+}
+
+.seasonTabs{display:flex;gap:6px;margin:14px 0 12px;background:var(--paper2);padding:4px;border-radius:18px;border:1px solid var(--line)}
+.seasonTab{
+  flex:1 1 0;min-width:0;min-height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:4px 6px;transition:background .18s, color .18s, transform .12s, box-shadow .18s;
+}
+.seasonTab:active{transform:scale(.98)}
+.stIco{font-size:19px;line-height:1}
+.stTxt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;min-width:0}
+.stTxt b{font-family:var(--fontD);font-size:15px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.stTxt span{font-size:10.5px;font-weight:700;opacity:.8;white-space:nowrap}
+.seasonTab[aria-selected="true"]{background:var(--selBg);color:var(--selInk);box-shadow:0 3px 10px rgba(10,40,25,.2)}
+.seasonTab[aria-selected="false"]{color:var(--ink2)}
+.seasonTab[aria-selected="false"]:hover{background:color-mix(in srgb, var(--paper) 55%, transparent)}
+
+.seasonBody{animation:stepIn .24s ease both}
+.seasonNote{
+  display:flex;gap:8px;align-items:flex-start;background:var(--labelBg);color:var(--labelInk);border-radius:14px;
+  padding:9px 11px;font-size:12.3px;line-height:1.5;font-weight:600;margin-bottom:10px;word-break:keep-all;
+}
+.seasonNote svg{flex:0 0 16px;width:16px;height:16px;margin-top:2px}
+.seasonNote b{font-weight:900}
+
+.seasonSummary{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:13px 14px;box-shadow:var(--shadow)}
+.ssTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ssBadge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:var(--leafL);color:var(--leafD);font-size:11.5px;font-weight:800;border:1px solid color-mix(in srgb, var(--leaf) 45%, transparent)}
+.ssTitle{font-family:var(--fontD);font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.ssCount{font-family:var(--fontB);font-size:12.5px;font-weight:800;color:var(--stampD);margin-left:2px}
+.ssLead{font-size:12.8px;color:var(--ink2);line-height:1.6;margin:7px 0 0;word-break:keep-all}
+.ssMeta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.ssMeta span{display:inline-flex;align-items:center;gap:4px}
+.ssMeta svg{width:14px;height:14px;color:var(--leafD)}
+
+/* ── 배치도 ─────────────────────────────────────────── */
+.plotCard{
+  max-width:540px;margin:14px auto 0;background:var(--paper);border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);padding:13px 10px 12px;overflow:hidden;
+}
+.plotHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}
+.plotHeadTxt{flex:1;min-width:0}
+.plotKicker{font-size:11.5px;font-weight:800;color:var(--stampD);letter-spacing:.3px;margin:0}
+.plotTitle{font-family:var(--fontD);font-size:18px;letter-spacing:-.3px;line-height:1.3;margin:2px 0 0;font-weight:800;word-break:keep-all}
+.plotTitle .hl{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:color-mix(in srgb, var(--accent) 40%, transparent);text-underline-offset:3px}
+.compassSvg{flex:0 0 54px;width:54px;height:54px}
+
+.plotStage{
+  display:grid;grid-template-columns:20px minmax(0,1fr) 20px;
+  grid-template-rows:28px auto 28px;grid-template-areas:"top top top" "left center right" "bottom bottom bottom";
+  gap:4px;margin-top:10px;align-items:stretch;
+}
+.plotCenter{grid-area:center;min-width:0;display:flex;align-items:center;justify-content:center}
+.plotGrid{display:grid;gap:3px;width:100%}
+@media (prefers-color-scheme:dark){ .plotStage{--edgeBg:var(--paper2)} }
+
+.edge{
+  display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;
+  border-radius:10px;border:1px solid var(--line);background:var(--paper2);color:var(--ink2);
+  font-size:11px;line-height:1.15;font-weight:700;
+}
+.edge-top{grid-area:top;flex-direction:row;gap:5px;padding:2px 6px}
+.edge-bottom{grid-area:bottom;flex-direction:row;gap:5px;padding:2px 6px}
+.edge-left{grid-area:left;flex-direction:column;gap:2px;padding:4px 1px}
+.edge-right{grid-area:right;flex-direction:column;gap:2px;padding:4px 1px}
+.eTxt{display:flex;flex-direction:column;align-items:center;min-width:0}
+.eName{font-weight:900;font-size:11.5px;color:var(--ink);white-space:nowrap}
+.eName i{font-style:normal;font-size:9.5px;opacity:.6;font-weight:800;margin-left:1px}
+.eHint{font-size:10px;font-weight:700;opacity:.85;white-space:nowrap}
+.eIco{display:grid;place-items:center;flex:0 0 auto}
+.eIco svg{width:16px;height:16px}
+.eArrow{font-size:16px;font-weight:900;line-height:1;color:var(--stamp)}
+.edge-left .eName,.edge-right .eName{writing-mode:vertical-rl;letter-spacing:1px;font-size:11px}
+.edge-left .eHint,.edge-right .eHint{writing-mode:vertical-rl;letter-spacing:.6px;font-size:9.5px}
+.edge-top .eHintSide,.edge-bottom .eHintSide{display:none}
+.edge-left .eHintLong,.edge-right .eHintLong{display:none}
+.edge-left .eArrow,.edge-right .eArrow{font-size:15px}
+.edgeSouth{background:linear-gradient(90deg,var(--sunBg),color-mix(in srgb, var(--sunBg) 72%, #F3C64B));border-color:var(--sunLine);color:var(--sunInk)}
+.edgeSouth .eName{color:var(--sunInk)}
+.edgeSouth .eIco{color:#D98A12}
+.edgeNorth{background:var(--leafL);border-color:color-mix(in srgb, var(--leaf) 45%, transparent)}
+.edgeNorth .eIco{color:var(--leafD)}
+.edgeEW{background:var(--paper2)}
+
+.tile{
+  position:relative;width:100%;aspect-ratio:1/1;min-height:44px;border-radius:12px;padding:0;overflow:hidden;
+  display:grid;place-items:center;
+  border:1.8px solid color-mix(in srgb, var(--tc,#6FB86B) 58%, var(--line));
+  background:color-mix(in srgb, var(--tc,#6FB86B) 22%, var(--paper));
+  transition:transform .12s, box-shadow .16s, border-color .16s;
+}
+.tile:active{transform:scale(.96)}
+.tile.isOn{border-color:var(--stamp);box-shadow:0 0 0 3px color-mix(in srgb, var(--stamp) 40%, transparent);transform:scale(1.05);z-index:2}
+.tileNum{
+  position:absolute;top:3px;left:3px;font-size:10.5px;font-weight:900;line-height:1;padding:2px 4px;
+  border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15);
+}
+.tileArt{width:66%;max-width:44px;display:block;pointer-events:none}
+.tileArt svg{width:100%;height:auto;display:block}
+
+.plotExplain{font-size:12px;color:var(--ink2);line-height:1.55;margin:10px 3px 0;font-weight:600;word-break:keep-all}
+.plotExplain .exS{display:inline-block;background:var(--sunBg);color:var(--sunInk);border-radius:6px;padding:1px 5px;font-weight:800}
+.plotExplain .exN{display:inline-block;background:var(--leafL);color:var(--leafD);border-radius:6px;padding:1px 5px;font-weight:800}
+
+.plotLegend{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.legRow{display:flex;align-items:flex-start;gap:6px;border-radius:12px;padding:6px 9px;font-size:11.5px;line-height:1.45}
+.legK{flex:0 0 auto;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.legK svg{width:13px;height:13px}
+.legV{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.legPair{font-weight:700}
+.legRow.good{background:var(--okBg);color:var(--ok)}
+.legRow.bad{background:var(--warnBg);color:var(--warnInk)}
+.legRow.warn{background:var(--labelBg);color:var(--labelInk)}
+.legRow.neutral{background:var(--paper2);color:var(--ink2)}
+
+.plotChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.legChip{
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 10px 0 5px;border-radius:12px;
+  border:1.4px solid var(--line2);background:var(--paper);font-size:12px;font-weight:800;transition:all .14s;
+}
+.legChip:active{transform:scale(.97)}
+.legChip.isOn{border-color:var(--stamp);box-shadow:0 0 0 1.5px var(--stamp) inset;background:var(--paper2)}
+.legNum{
+  width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;font-weight:900;
+  background:color-mix(in srgb, var(--tc,#6FB86B) 26%, var(--paper));color:var(--ink);
+  border:1.2px solid color-mix(in srgb, var(--tc,#6FB86B) 55%, var(--line));
+}
+.legName{letter-spacing:-.2px}
+.legQty{font-size:10.5px;color:var(--ink3);font-weight:700}
+
+/* ── 추천 작물 카드 ─────────────────────────────────── */
+.cardsHead{margin:18px 2px 8px}
+.cardsTitle{font-family:var(--fontD);font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
+.cardsTitle span{display:block;font-family:var(--fontB);font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:2px;letter-spacing:0}
+.cropList{display:flex;flex-direction:column;gap:11px}
+.cropCard{
+  position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:13px 13px 13px 17px;overflow:hidden;transition:box-shadow .2s, outline-color .2s;
+  scroll-margin-top:16px;
+}
+.cropCard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tc,#6FB86B);opacity:.8}
+.cropCard.isFocus{box-shadow:0 0 0 3px var(--stamp), var(--shadow)}
+.ccTop{display:flex;align-items:center;gap:10px}
+.ccNum{
+  flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:var(--stamp);color:#FFF8F2;font-size:13px;font-weight:900;line-height:1;
+}
+@media (prefers-color-scheme:dark){ .ccNum{color:#1B0E0A} }
+.ccArt{
+  flex:0 0 54px;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:color-mix(in srgb, var(--tc,#6FB86B) 20%, var(--paper));border:1px solid color-mix(in srgb, var(--tc,#6FB86B) 35%, var(--line));
+}
+.ccArt svg{width:44px;height:44px}
+.ccTitleWrap{flex:1;min-width:0}
+.ccName{font-family:var(--fontD);font-size:19px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.2px}
+.ccFamily{font-family:var(--fontB);font-size:10.5px;font-weight:800;color:var(--ink3);background:var(--paper2);border-radius:99px;padding:2px 7px;vertical-align:middle;margin-left:2px}
+.ccTags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{display:inline-flex;align-items:center;font-size:10.8px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--paper2);color:var(--ink2);line-height:1.4;border:1px solid transparent}
+.tagTier.tier-tall{background:#FBE3D6;color:#8A3A16;border-color:rgba(216,98,42,.25)}
+.tagTier.tier-mid{background:var(--labelBg);color:var(--labelInk);border-color:rgba(180,150,60,.28)}
+.tagTier.tier-short{background:var(--leafL);color:var(--leafD);border-color:rgba(63,139,86,.28)}
+@media (prefers-color-scheme:dark){
+  .tagTier.tier-tall{background:#4A2A1D;color:#FFC2A6;border-color:#7A4630}
+  .tagTier.tier-mid{background:#3B3418;color:#F3E4AE;border-color:#6A5A28}
+  .tagTier.tier-short{background:#1A3A2E;color:#9FE0BC;border-color:#2F5C4A}
+}
+.tagFav{background:color-mix(in srgb, var(--stamp) 14%, var(--paper));color:var(--stampD);border-color:color-mix(in srgb, var(--stamp) 35%, transparent)}
+
+.ccQtyRow{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;
+  background:var(--paper2);border-radius:14px;padding:8px 11px;
+}
+.ccQty{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.qtyK{font-size:11px;font-weight:800;color:var(--ink3)}
+.qtyV{font-family:var(--fontD);font-size:20px;font-weight:800;color:var(--stampD);line-height:1.1;letter-spacing:-.2px}
+.qtyNote{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.qtyArea{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--ink2);background:var(--paper);border:1px solid var(--line2);border-radius:99px;padding:2px 8px;white-space:nowrap}
+
+.ccH4{font-size:12px;font-weight:900;letter-spacing:.1px;color:var(--ink2);margin:11px 0 4px}
+.ccWhyWrap .ccH4{margin-top:10px}
+.whyList,.warnList{list-style:none;margin:0;padding:0}
+.whyList li{position:relative;padding-left:14px;font-size:12.8px;line-height:1.55;color:var(--ink);margin-bottom:2px;word-break:keep-all}
+.whyList li:before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--leaf)}
+
+.ccTiming{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.tm{background:var(--leafL);border-radius:12px;padding:7px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tm span{font-size:10.5px;font-weight:800;color:var(--leafD)}
+.tm b{font-size:12.3px;font-weight:800;line-height:1.4;word-break:keep-all}
+
+.ccTip{display:flex;gap:7px;align-items:flex-start;background:var(--labelBg);color:var(--labelInk);border-radius:13px;padding:8px 10px;font-size:12.3px;line-height:1.55;margin:9px 0 0;word-break:keep-all}
+.ccTip .tipIco{flex:0 0 16px;width:16px;height:16px;margin-top:2px}
+.ccTip .tipIco svg{width:16px;height:16px}
+.ccTip b{font-weight:900;margin-right:2px}
+
+.ccWarnWrap{background:var(--warnBg);border-radius:13px;padding:3px 10px 8px;margin-top:8px}
+.ccWarnWrap .ccH4{color:var(--warnInk);margin:7px 0 3px}
+.warnList li{position:relative;padding-left:13px;font-size:12px;line-height:1.52;color:var(--warnInk);margin-bottom:2px;word-break:keep-all}
+.warnList li:before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+
+.ccComp{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.compChip{display:inline-flex;align-items:center;font-size:11.3px;font-weight:800;padding:4px 9px;border-radius:99px;line-height:1.35}
+.compChip.good{background:var(--okBg);color:var(--ok)}
+.compChip.bad{background:var(--warnBg);color:var(--warnInk)}
+
+.resultFine{font-size:11.3px;color:var(--ink3);line-height:1.6;text-align:center;margin:16px 6px 0}
+
+/* ── 작물 도감 ──────────────────────────────────────── */
+.libHead{display:flex;align-items:baseline;gap:8px;padding:16px 16px 0;max-width:760px;margin:0 auto}
+.secTitle{font-family:var(--fontD);font-size:23px;margin:0;font-weight:800;letter-spacing:-.2px}
+.secSub{font-size:12px;font-weight:800;color:var(--ink2);margin:0}
+.searchBox{position:relative;max-width:728px;margin:10px auto 0;padding:0 16px}
+.searchIcon{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--ink3);pointer-events:none}
+.searchInput{
+  width:100%;min-height:50px;border-radius:16px;border:1.6px solid var(--line2);background:var(--paper);
+  color:var(--ink);font-family:var(--fontB);font-size:15px;padding:0 46px 0 42px;outline:none;
+  box-shadow:0 3px 10px rgba(30,60,40,.06);
+}
+.searchInput:focus{border-color:var(--leaf);box-shadow:0 0 0 3px color-mix(in srgb, var(--leaf) 28%, transparent)}
+.searchInput::placeholder{color:var(--ink3);font-size:13px}
+.searchClear{
+  position:absolute;right:20px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;color:var(--ink2);
+}
+.searchClear svg{width:18px;height:18px}
+.filters{max-width:728px;margin:10px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:6px}
+.filterRow{display:flex;align-items:flex-start;gap:6px}
+.fLabel{flex:0 0 34px;font-size:11px;font-weight:900;color:var(--ink3);padding-top:14px;letter-spacing:.1px}
+.fChips{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:5px}
+.fChip{
+  min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line2);background:var(--paper);
+  font-size:12.3px;font-weight:800;color:var(--ink2);transition:all .14s;white-space:nowrap;
+}
+.fChip:active{transform:scale(.96)}
+.fChip[aria-pressed="true"]{background:var(--leafL);border-color:var(--leaf);color:var(--ink);box-shadow:0 0 0 1px var(--leaf) inset}
+@media (hover:hover){ .fChip:hover{border-color:var(--leaf)} }
+.libNote{max-width:728px;margin:8px auto 0;padding:0 18px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.libGrid{max-width:760px;margin:10px auto 0;padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.libCard{
+  min-height:168px;border-radius:20px;padding:10px 10px 8px;background:var(--paper);border:1px solid var(--line);
+  box-shadow:0 5px 14px rgba(28,56,38,.08);display:flex;flex-direction:column;align-items:stretch;text-align:left;
+  transition:transform .14s, box-shadow .16s, border-color .16s;
+}
+.libCard:active{transform:scale(.98)}
+@media (hover:hover){ .libCard:hover{border-color:color-mix(in srgb, var(--tc,#6FB86B) 60%, var(--line));box-shadow:0 8px 20px rgba(28,56,38,.14)} }
+.libArt{
+  height:58px;display:grid;place-items:center;border-radius:14px;margin-bottom:6px;
+  background:color-mix(in srgb, var(--tc,#6FB86B) 18%, var(--paper));border:1px solid color-mix(in srgb, var(--tc,#6FB86B) 32%, var(--line));
+}
+.libArt svg{width:48px;height:48px}
+.libNameRow{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.libName{font-family:var(--fontD);font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.25}
+.libFamily{font-size:10px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.libTags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.libTag{font-size:10px;font-weight:800;color:var(--ink2);background:var(--paper2);border-radius:99px;padding:2px 6px;line-height:1.35}
+.libSeasons{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.sBadge{font-size:9.8px;font-weight:800;border-radius:99px;padding:2px 6px;line-height:1.35}
+.sBadge.ss{background:var(--leafL);color:var(--leafD)}
+.sBadge.aw{background:var(--labelBg);color:var(--labelInk)}
+.libMore{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--stampD);margin-top:auto;padding-top:6px}
+.libMore svg{width:12px;height:12px}
+.libEmpty{grid-column:1/-1;text-align:center;padding:34px 16px;color:var(--ink2);font-size:13px;line-height:1.6}
+.libEmptyIco{width:44px;height:44px;margin:0 auto 8px;color:var(--ink3)}
+.libEmptyIco svg{width:44px;height:44px}
+
+/* ── 작물 상세 시트 ─────────────────────────────────── */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheetBack{position:absolute;inset:0;background:rgba(8,24,18,.52)}
+.sheetCard{
+  position:relative;width:min(100%,560px);max-height:88vh;max-height:88dvh;background:var(--paper);
+  border-radius:24px 24px 0 0;box-shadow:var(--shadow2);display:flex;flex-direction:column;overflow:hidden;
+  animation:sheetIn .26s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes sheetIn{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheetClose{
+  position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--paper2);
+  border:1px solid var(--line2);display:grid;place-items:center;z-index:3;color:var(--ink2);
+}
+.sheetClose svg{width:20px;height:20px}
+.sheetScroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 15px calc(22px + env(safe-area-inset-bottom))}
+@media (min-width:700px){
+  .sheet{align-items:center;padding:20px}
+  .sheetCard{border-radius:24px;max-height:86vh}
+}
+.shHead{display:flex;align-items:center;gap:11px;padding-right:44px}
+.shArt{
+  flex:0 0 72px;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;
+  background:color-mix(in srgb, var(--tc,#6FB86B) 20%, var(--paper));border:1px solid color-mix(in srgb, var(--tc,#6FB86B) 35%, var(--line));
+}
+.shArt svg{width:58px;height:58px}
+.shHeadTxt{flex:1;min-width:0}
+.shName{font-family:var(--fontD);font-size:22px;margin:0;font-weight:800;line-height:1.2}
+.shName span{font-family:var(--fontB);font-size:11px;font-weight:700;color:var(--ink3);margin-left:3px}
+.shMeta{font-size:11.5px;font-weight:700;color:var(--ink2);margin:3px 0 0}
+.shTags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.shSection{margin-top:12px}
+.shH3{font-size:12.5px;font-weight:900;color:var(--ink2);margin:0 0 5px;letter-spacing:.1px}
+.qtyGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.qtyCell{background:var(--paper2);border-radius:12px;padding:7px 3px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.qtyCell span{font-size:9.8px;font-weight:800;color:var(--ink3);line-height:1.25}
+.qtyCell b{font-family:var(--fontD);font-size:14px;font-weight:800;color:var(--stampD);line-height:1.2}
+.qtyCell i{font-style:normal;font-size:9px;font-weight:700;color:var(--ink3);line-height:1.2}
+.shSeason{background:var(--paper2);border-radius:13px;padding:8px 10px;margin-top:6px}
+.shSTitle{font-size:12.3px;font-weight:900;margin-bottom:3px}
+.shTime{display:flex;gap:8px;font-size:12px;line-height:1.5}
+.shTime span{flex:0 0 62px;font-weight:800;color:var(--ink3)}
+.shTime b{font-weight:700}
+.shSeason.off{opacity:.72}
+.shOff{font-size:11.5px;color:var(--ink3);margin:0;line-height:1.5}
+.shP{font-size:12.5px;line-height:1.6;margin:0;color:var(--ink);background:var(--paper2);border-radius:13px;padding:8px 10px}
+.shP + .shP{margin-top:5px}
+.warnP{background:var(--warnBg);color:var(--warnInk)}
+.goodP{background:var(--okBg);color:var(--ok)}
+.shFine{font-size:10.8px;color:var(--ink3);line-height:1.55;margin:12px 0 0}
+
+/* ── 토스트 · 푸터 ─────────────────────────────────── */
+.toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:var(--deep);color:#FFF8E6;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:800;
+  box-shadow:var(--shadow2);opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;z-index:60;
+  max-width:calc(100vw - 32px);text-align:center;line-height:1.4;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;padding:26px 16px calc(28px + env(safe-area-inset-bottom));font-size:11.3px;color:var(--ink3);line-height:1.65}
+.foot p{margin:0 auto 4px;max-width:620px;word-break:keep-all}
+.footBrand{font-family:var(--fontD);font-size:15px;font-weight:800;color:var(--ink2);letter-spacing:-.1px}
+.footFine{font-size:10.8px;opacity:.9}
+
+/* ── 아주 좁은 화면 보정 (360px) ───────────────────── */
+@media (max-width:380px){
+  .result{padding-left:12px;padding-right:12px}
+  .plotCard{padding:11px 6px 11px}
+  .plotStage{grid-template-columns:18px minmax(0,1fr) 18px;grid-template-rows:26px auto 26px;gap:3px}
+  .plotGrid{gap:2px}
+  .edge-top,.edge-bottom{gap:3px;padding:2px 4px}
+  .edge-top .eHintLong,.edge-bottom .eHintLong{display:none}
+  .edge-top .eName,.edge-bottom .eName{font-size:10.8px}
+  .tileNum{font-size:9.5px;top:2px;left:2px;padding:1px 3px}
+  .tileArt{width:70%}
+  .rxTitle{font-size:22px}
+  .stamp{flex-basis:70px;width:70px;height:70px}
+  .stamp svg{width:70px;height:70px}
+  .wizard{padding-left:12px;padding-right:12px}
+  .stepCard{padding:16px 12px 14px}
+  .stepTitle{font-size:20px}
+  .favGrid{gap:5px}
+  .ccTiming{grid-template-columns:1fr}
+  .qtyGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .libHead,.searchBox,.filters,.libNote,.libGrid{padding-left:12px;padding-right:12px}
+  .searchIcon{left:24px}
+  .searchClear{right:16px}
+  .seasonTab{gap:4px;padding:4px 3px}
+  .stTxt b{font-size:14px}
+}
+@media (max-width:520px){
+  .mastSprig{display:none}
+  .mastTitle{font-size:18.5px;letter-spacing:-.5px}
+  .mastSub{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="masthead">
+    <div class="mastTop">
+      <div class="brandMark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="23" width="32" height="11" rx="4" fill="#C9A06B"/>
+          <path d="M8 29h24M14 23v11M20 23v11M26 23v11" stroke="#9C7446" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="31" cy="9" r="4.5" fill="#F3C64B"/>
+          <path d="M31 2.3v2M37 9h-2M35.2 4.8l-1.4 1.4" stroke="#E5A92E" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M17 23V12" stroke="#3E7F4E" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M17 16.5c-4.2 0-6.4-2.7-6.4-6.6 4.2 0 6.4 2.7 6.4 6.6ZM17 14.4c4.2 0 6.4-2.7 6.4-6.6-4.2 0-6.4 2.7-6.4 6.6Z" fill="#5BA563"/>
+        </svg>
+      </div>
+      <div class="mastText">
+        <h1 class="mastTitle">1년 텃밭 작물 처방 &amp; 배치도</h1>
+        <p class="mastSub">꼬마농부네 하우스 · 텃밭 처방소</p>
+      </div>
+      <svg class="mastSprig" viewBox="0 0 60 48" fill="none" aria-hidden="true">
+        <path d="M4 42C18 34 30 24 52 8" stroke="#9AD0B1" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <g fill="#9AD0B1" opacity=".78">
+          <ellipse cx="18" cy="34" rx="8" ry="4" transform="rotate(-38 18 34)"/>
+          <ellipse cx="30" cy="30" rx="8" ry="4" transform="rotate(28 30 30)"/>
+          <ellipse cx="34" cy="20" rx="8" ry="4" transform="rotate(-34 34 20)"/>
+          <ellipse cx="46" cy="17" rx="7" ry="3.6" transform="rotate(34 46 17)"/>
+          <ellipse cx="52" cy="8" rx="6" ry="3.4" transform="rotate(-30 52 8)"/>
+        </g>
+      </svg>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab" id="tabDiagnose" type="button" role="tab" aria-selected="true" aria-controls="viewDiagnose">🌱 텃밭 처방</button>
+      <button class="tab" id="tabLibrary" type="button" role="tab" aria-selected="false" aria-controls="viewLibrary">📖 작물 도감 <span class="tabCount" id="tabLibCount">30</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="viewDiagnose" class="view" role="tabpanel" aria-labelledby="tabDiagnose">
+      <div id="wizard" class="wizard" hidden>
+        <div class="progWrap">
+          <div class="progTop">
+            <span id="progLabel" class="progLabel">Q1 · 같이하는 사람</span>
+            <span id="progCount" class="progCount">1 / 7</span>
+          </div>
+          <div id="progBar" class="progBar" aria-hidden="true"></div>
+        </div>
+        <article id="stepCard" class="stepCard" aria-live="polite"></article>
+        <div class="navRow">
+          <button id="prevBtn" class="btn btnGhost" type="button">← 이전</button>
+          <button id="nextBtn" class="btn btnPrimary" type="button" disabled>다음 →</button>
+        </div>
+        <p class="wizardNote">고른 조건은 이 기기의 브라우저에만 저장돼요 · 개인정보 수집·외부 전송 없음</p>
+      </div>
+
+      <div id="result" class="result" hidden></div>
+    </section>
+
+    <section id="viewLibrary" class="view" role="tabpanel" aria-labelledby="tabLibrary" hidden>
+      <div class="libHead">
+        <h2 class="secTitle">텃밭 작물 도감</h2>
+        <p class="secSub" id="libCount">30종</p>
+      </div>
+      <div class="searchBox">
+        <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        <input id="libSearch" class="searchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="이름·특징 검색 (예: 김장, 키 큰, 허브)" aria-label="작물 도감 검색">
+        <button type="button" id="libClear" class="searchClear" hidden aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="filters" id="filters"></div>
+      <p class="libNote">작물을 누르면 키·햇빛·물·토질·파종 시기·동반작물까지 자세히 볼 수 있어요.</p>
+      <div id="libGrid" class="libGrid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="footBrand">꼬마농부네 하우스</p>
+    <p>재배 정보는 농촌진흥청 농사로 자료를 바탕으로 한 주말농장·가정 텃밭 기준이에요. 품종·지역·그해 날씨에 따라 파종·수확 시기가 1~2주 달라질 수 있어요.</p>
+    <p class="footFine">반려동물 안전 표시는 ASPCA 독성 정보를 참고한 일반 안내예요. 파·마늘·양파·부추·쪽파(백합과)는 강아지·고양이에게 독성이 있으니 울타리 안쪽에 심고, 반려동물이 먹고 이상이 있으면 수의사와 상담하세요. 이 앱은 인터넷 연결 없이도 작동하며 어떤 개인정보도 수집·전송하지 않아요.</p>
+  </footer>
+</div>
+
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheetBack" id="sheetBack"></div>
+  <div class="sheetCard" id="sheetCard" role="document">
+    <button type="button" class="sheetClose" id="sheetClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="sheetScroll" id="sheetScroll"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   1년 텃밭 작물 처방 & 배치도 — 데이터
+   · 작물 30종 (상추·깻잎·청경채·시금치·고추·방울토마토·오이·가지·
+     애호박·대파·쪽파·부추·배추·무·당근·감자·고구마·옥수수·강낭콩·
+     완두콩·딸기·마늘·양파·루꼴라 + 바질·케일·비트·열무·브로콜리·파프리카)
+   · 정보 기준: 농촌진흥청 농사로(텃밭 작물 재배 정보)를 바탕으로
+     주말농장·가정 텃밭 기준으로 정리. 품종·지역에 따라 1~2주 차이가 있어요.
+   ============================================================ */
+
+var SEASONS = [
+  { id: 'ss', label: '봄·여름 (1기작)', short: '봄·여름', kicker: '1기작', icon: '🌱' },
+  { id: 'aw', label: '가을·겨울 (2기작·김장)', short: '가을·겨울', kicker: '2기작·김장·월동', icon: '🍂' }
+];
+
+var COMPANIES = [
+  { id: 'alone', label: '혼자', desc: '손이 덜 가고 혼자서도 부담 없는 작물', icon: 'cAlone' },
+  { id: 'kids', label: '유아·어린이 (5~10세)', desc: '수확·관찰의 재미가 있는 작물', icon: 'cKids' },
+  { id: 'senior', label: '부모님·어르신', desc: '익숙한 김장·쌈·양념 채소', icon: 'cSenior' },
+  { id: 'pets', label: '반려동물', desc: '안전한 작물 + 울타리 주의 팁', icon: 'cPets' },
+  { id: 'friends', label: '친구·이웃', desc: '수확이 넉넉해 나눔하기 좋은 작물', icon: 'cFriends' }
+];
+
+var SUN_OPTS = [
+  { id: 'full', label: '하루 6시간+ (전일조)', desc: '남쪽에 가림 없이 해가 오래 드는 밭', icon: 'sunFull' },
+  { id: 'half', label: '반나절 3~5시간 (반양지)', desc: '건물·나무 그늘이 하루의 절반쯤 드는 밭', icon: 'sunHalf' },
+  { id: 'shade', label: '그늘 많은 편 (반음지)', desc: '해가 3시간 미만 — 잎채소 위주로', icon: 'sunShade' }
+];
+
+var VISIT_OPTS = [
+  { id: 'frequent', label: '주 3회 이상 (자주 방문)', desc: '물 주기·웃거름을 자주 챙길 수 있어요', icon: 'vFrequent' },
+  { id: 'weekly', label: '주 1~2회 (주말농장 기본)', desc: '주말에 몰아서 물 주고 관리해요', icon: 'vWeekly' },
+  { id: 'rare', label: '격주·가끔 (가뭄에 강한 작물)', desc: '물을 자주 못 줘도 견디는 작물 위주로', icon: 'vRare' }
+];
+
+var SOIL_OPTS = [
+  { id: 'sandy', label: '배수 좋은 사질토 (모래 섞인 흙)', desc: '물이 잘 빠져 뿌리채소가 잘 자라요', icon: 'soilSandy' },
+  { id: 'loam', label: '일반 텃밭 흙 (양토)', desc: '대부분 작물이 무난하게 자라는 흙', icon: 'soilLoam' },
+  { id: 'clay', label: '물 빠짐 느린 진흙 (점토)', desc: '물이 고이기 쉬워 퇴비 보강·두둑이 중요', icon: 'soilClay' },
+  { id: 'unknown', label: '잘 모르겠어요', desc: '모래 같으면 사질토, 찰흙처럼 뭉치면 점토예요', icon: 'soilUnknown' }
+];
+
+var AREA_OPTS = [
+  { id: 'small', label: '1~2평 (소형)', desc: '핵심 4~5종 · 소량', icon: 'areaSmall', crops: 5, cols: 3, rows: 3 },
+  { id: 'medium', label: '3~5평 (주말농장 표준)', desc: '6~8종 · 표준 수량', icon: 'areaMedium', crops: 7, cols: 4, rows: 4 },
+  { id: 'large', label: '6~10평 (가족 넉넉)', desc: '8~10종 · 가족용 넉넉 수량', icon: 'areaLarge', crops: 9, cols: 5, rows: 5 },
+  { id: 'xlarge', label: '10평 이상 (대형)', desc: '10~12종 · 다품종 대량', icon: 'areaXLarge', crops: 12, cols: 6, rows: 5 }
+];
+
+var SOUTH_OPTS = [
+  { id: 'up', label: '위쪽(↑)이 남쪽', short: '위쪽', arrow: '↑' },
+  { id: 'down', label: '아래쪽(↓)이 남쪽', short: '아래쪽', arrow: '↓' },
+  { id: 'left', label: '왼쪽(←)이 남쪽', short: '왼쪽', arrow: '←' },
+  { id: 'right', label: '오른쪽(→)이 남쪽', short: '오른쪽', arrow: '→' }
+];
+
+var DIR_NAMES = { N: '북쪽', S: '남쪽', E: '동쪽', W: '서쪽' };
+var DIR_EN = { N: 'N', S: 'S', E: 'E', W: 'W' };
+
+/* 남쪽 방향별 화면 배치(지도를 실제로 돌린 것과 같아요)
+   top/right/bottom/left = 화면 각 변에 오는 실제 방향
+   deg = 나침반 바늘(남쪽을 가리킴)의 회전 각도 */
+var ORIENT = {
+  down:  { top: 'N', right: 'E', bottom: 'S', left: 'W', deg: 180,  sunSide: 'bottom', name: '아래쪽' },
+  up:    { top: 'S', right: 'W', bottom: 'N', left: 'E', deg: 0,    sunSide: 'top',    name: '위쪽' },
+  left:  { top: 'W', right: 'N', bottom: 'E', left: 'S', deg: 270,  sunSide: 'left',   name: '왼쪽' },
+  right: { top: 'E', right: 'S', bottom: 'W', left: 'N', deg: 90,   sunSide: 'right',  name: '오른쪽' }
+};
+
+var SUN_LABEL = { full: '해 6시간 이상', half: '반나절 3~5시간', shade: '반음지(그늘) OK' };
+var WATER_LABEL = { 3: '물을 좋아해요', 2: '물 보통', 1: '가뭄에 강해요' };
+var TIER_LABEL = { tall: '키 큰 작물', mid: '키 중간 작물', short: '키 작은 작물' };
+var TIER_SHORT = { tall: '키 큼', mid: '키 중간', short: '키 작음' };
+var SEASON_NAME = { ss: '봄·여름', aw: '가을·겨울' };
+
+var CROPS = [
+  {
+    id: 'lettuce', name: '상추', en: 'Lettuce', family: '국화과', color: '#6FB86B',
+    heightCm: 22, sun: 'shade', water: 2, soilLike: ['loam', 'clay'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 8, medium: 15, large: 25, xlarge: 40 }, unit: '포기', days: 45,
+    kid: 2, senior: 3, share: 2, easy: 3, petSafe: true,
+    companions: ['chives', 'strawberry', 'carrot', 'radish'], enemies: [],
+    sow: { ss: '3월 하순~5월 파종 · 4~5월 모종', aw: '8월 하순~9월 파종' },
+    harvest: { ss: '4~6월 (40~50일)', aw: '10~11월 · 월동 시 이듬해 3~4월' },
+    tip: '겉잎부터 뜯어 먹으면 속잎이 계속 자라 한 번 심어 여러 번 수확해요. 물은 아침에 주면 잎이 싱싱해요.',
+    caution: '한여름 더위에는 꽃대가 빨리 올라와 쓴맛이 나요. 8월 하순 파종으로 가을 상추를 노려 보세요.',
+    search: '상추 쌈채소 lettuce 로메인'
+  },
+  {
+    id: 'perilla', name: '깻잎', en: 'Perilla', family: '꿀풀과', color: '#5E9F5E',
+    heightCm: 60, sun: 'half', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 2, medium: 4, large: 7, xlarge: 10 }, unit: '포기', days: 60,
+    kid: 1, senior: 3, share: 2, easy: 2, petSafe: true,
+    companions: ['pepper', 'cabbage', 'chives'], enemies: [],
+    sow: { ss: '4월 하순~5월 모종 (씨앗은 3~4월)', aw: '' },
+    harvest: { ss: '6~9월 잎 수확', aw: '' },
+    tip: '잎만 계속 따면 줄기가 곧게 자라 9월까지 수확해요. 꽃대가 보이면 바로 잘라 주세요.',
+    caution: '물이 부족하면 잎이 작고 향이 약해져요. 더위엔 해 질 무렵에 물 주세요.',
+    search: '깻잎 들깨 perilla 잎'
+  },
+  {
+    id: 'bokchoy', name: '청경채', en: 'Bok choy', family: '배추과', color: '#7CC47A',
+    heightCm: 25, sun: 'shade', water: 3, soilLike: ['loam', 'clay'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 6, medium: 12, large: 20, xlarge: 32 }, unit: '포기', days: 40,
+    kid: 2, senior: 3, share: 1, easy: 3, petSafe: true,
+    companions: ['lettuce', 'carrot', 'scallion'], enemies: [],
+    sow: { ss: '3~4월 파종 · 4월 모종', aw: '8~9월 파종' },
+    harvest: { ss: '5~6월 (30~45일)', aw: '10~11월 (월동 가능)' },
+    tip: '아주 빨리 자라 30~40일이면 수확해요. 겉잎을 하나씩 뜯거나 포기째 베어도 좋아요.',
+    caution: '벌레가 좋아해요. 잎 뒷면을 자주 살피고 가을엔 한랭사로 덮으면 예방에 좋아요.',
+    search: '청경채 bokchoy 아시아 채소'
+  },
+  {
+    id: 'spinach', name: '시금치', en: 'Spinach', family: '마디풀과', color: '#4E9A63',
+    heightCm: 25, sun: 'shade', water: 3, soilLike: ['loam', 'clay', 'sandy'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 10, medium: 20, large: 35, xlarge: 55 }, unit: '포기', days: 40,
+    kid: 2, senior: 3, share: 1, easy: 3, petSafe: true,
+    companions: ['strawberry', 'cabbage', 'radish', 'kidneybean'], enemies: [],
+    sow: { ss: '3~4월 파종 (씨앗 3~4일 불리기)', aw: '9~10월 파종' },
+    harvest: { ss: '4~6월 (30~50일)', aw: '10~11월 · 월동 시 이듬해 3월' },
+    tip: '씨앗을 하루 물에 불렸다가 심으면 싹이 고르게 나요. 겉잎을 뜯어 먹으면 계속 자라요.',
+    caution: '기온이 25℃를 넘으면 꽃대가 올라와요. 봄·가을 서늘한 때에 심는 게 핵심이에요.',
+    search: '시금치 spinach'
+  },
+  {
+    id: 'pepper', name: '고추', en: 'Chili pepper', family: '가지과', color: '#D9483B',
+    heightCm: 90, sun: 'full', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 3, medium: 6, large: 10, xlarge: 15 }, unit: '주', days: 90,
+    kid: 1, senior: 3, share: 2, easy: 2, petSafe: true,
+    companions: ['greenonion', 'chives', 'basil', 'spinach', 'lettuce', 'onion'], enemies: [],
+    sow: { ss: '4월 하순~5월 모종 (꽃이 핀 모종이 좋아요)', aw: '' },
+    harvest: { ss: '6~9월', aw: '' },
+    tip: '첫 꽃(첫 고추)은 일찍 따 주면 그 뒤 고추가 굵고 많이 열려요. 지주대에 8자로 묶어 주세요.',
+    caution: '물이 잎에 튀면 탄저병·흰가루병이 생겨요. 흙에 대고 물 주고, 가지과 연작은 피하세요.',
+    search: '고추 chili pepper 매운'
+  },
+  {
+    id: 'cherrytomato', name: '방울토마토', en: 'Cherry tomato', family: '가지과', color: '#E0523F',
+    heightCm: 160, sun: 'full', water: 3, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 2, medium: 4, large: 6, xlarge: 9 }, unit: '주', days: 100,
+    kid: 3, senior: 2, share: 3, easy: 2, petSafe: true,
+    companions: ['basil', 'chives', 'carrot', 'lettuce', 'onion'], enemies: ['cabbage'],
+    sow: { ss: '4월 하순~5월 모종', aw: '' },
+    harvest: { ss: '6~10월 (서리 전까지)', aw: '' },
+    tip: '키 큰 지주대를 세우고 잎 사이 곁순을 계속 꺾어 주세요. 빨갛게 익은 것부터 따요.',
+    caution: '물이 모자라거나 갑자기 많으면 열매가 갈라져요. 아침에 일정하게 주고, 가지과 연작을 피하세요.',
+    search: '방울토마토 토마토 cherry tomato'
+  },
+  {
+    id: 'cucumber', name: '오이', en: 'Cucumber', family: '박과', color: '#4F9B5E',
+    heightCm: 160, sun: 'full', water: 3, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 1, medium: 3, large: 4, xlarge: 6 }, unit: '주', days: 60,
+    kid: 3, senior: 2, share: 3, easy: 2, petSafe: true,
+    companions: ['greenonion', 'chives', 'lettuce', 'kidneybean', 'radish'], enemies: ['potato'],
+    sow: { ss: '4월 하순~5월 모종 · 5월 파종', aw: '' },
+    harvest: { ss: '6~8월 (50~60일)', aw: '' },
+    tip: '오이망(지주)을 세워 위로 오르게 해 주세요. 아침에 딴 오이가 가장 아삭해요.',
+    caution: '물이 마르면 오이에 쓴맛이 나요. 잎에 물이 닿으면 노균병이 생기니 뿌리 쪽에 주고 감자 옆은 피하세요.',
+    search: '오이 cucumber'
+  },
+  {
+    id: 'eggplant', name: '가지', en: 'Eggplant', family: '가지과', color: '#7A4E9B',
+    heightCm: 100, sun: 'full', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 2, medium: 3, large: 5, xlarge: 8 }, unit: '주', days: 90,
+    kid: 1, senior: 3, share: 2, easy: 2, petSafe: true,
+    companions: ['greenonion', 'chives', 'basil'], enemies: ['potato'],
+    sow: { ss: '5월 모종', aw: '' },
+    harvest: { ss: '6~9월', aw: '' },
+    tip: '꽃이 핀 뒤 첫 열매는 일찍 따 주면 나중 열매가 커요. 지주대에 줄기를 가볍게 묶어 주세요.',
+    caution: '진딧물·응애가 붙기 쉬워요. 잎 뒷면을 자주 살피고 가지과 연작을 피하세요.',
+    search: '가지 eggplant'
+  },
+  {
+    id: 'zucchini', name: '애호박', en: 'Zucchini', family: '박과', color: '#5C9E4A',
+    heightCm: 70, sun: 'full', water: 3, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 1, medium: 2, large: 3, xlarge: 4 }, unit: '주', days: 55,
+    kid: 2, senior: 3, share: 3, easy: 2, petSafe: true,
+    companions: ['corn', 'kidneybean', 'radish'], enemies: ['potato'],
+    sow: { ss: '5월 모종 · 5월 파종', aw: '' },
+    harvest: { ss: '6~9월 (50~55일)', aw: '' },
+    tip: '잎이 크게 퍼져 한 포기당 1㎡ 이상 자리를 줘요. 암꽃에 수꽃을 대어 주면 열매가 잘 맺혀요.',
+    caution: '흰가루병이 생기기 쉬워요. 아침에 물 주고 잎이 겹치면 아래 오래된 잎을 정리하세요.',
+    search: '애호박 호박 zucchini 쥬키니'
+  },
+  {
+    id: 'greenonion', name: '대파', en: 'Green onion', family: '백합과', color: '#78B46B',
+    heightCm: 65, sun: 'half', water: 1, soilLike: ['loam', 'sandy', 'clay'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 15, medium: 30, large: 50, xlarge: 80 }, unit: '포기', qtyNote: '1줄≈30포기', days: 80,
+    kid: 1, senior: 3, share: 2, easy: 3, petSafe: false,
+    companions: ['carrot', 'cherrytomato', 'pepper', 'cabbage', 'lettuce', 'beet'], enemies: ['kidneybean', 'pea'],
+    sow: { ss: '3~4월 파종 · 5월 모종', aw: '8~9월 파종' },
+    harvest: { ss: '6~10월 (연중 수확)', aw: '10~11월 · 월동해 이듬해 3~5월' },
+    tip: '흙을 북돋아 주면 흰 대가 길어져요. 겉대부터 하나씩 뽑아 먹으면 오래 먹어요.',
+    caution: '반려동물(개·고양이)에게는 독성이 있어요. 콩과 옆은 피하고, 겉흙이 마르면 한 번에 듬뿍 주세요.',
+    search: '대파 파 green onion 풀파'
+  },
+  {
+    id: 'scallion', name: '쪽파', en: 'Scallion', family: '백합과', color: '#6FAE76',
+    heightCm: 30, sun: 'shade', water: 2, soilLike: ['loam', 'sandy', 'clay'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 20, medium: 40, large: 70, xlarge: 110 }, unit: '포기', days: 60,
+    kid: 2, senior: 3, share: 2, easy: 3, petSafe: false,
+    companions: ['carrot', 'lettuce', 'strawberry', 'cabbage'], enemies: ['kidneybean', 'pea'],
+    sow: { ss: '3~4월 파종 (봄 쪽파)', aw: '8월 하순~9월 파종 (주로 가을)' },
+    harvest: { ss: '5~7월', aw: '10~11월 · 월동해 이듬해 4~5월' },
+    tip: '8월 하순에 심으면 겨울을 나고 이듬해 봄에 쪽파·실파 모두 수확해요. 베어 먹어도 다시 자라요.',
+    caution: '반려동물에게 독성이 있어요. 웃자라 쓰러지면 흙을 조금 북돋아 주세요.',
+    search: '쪽파 실파 scallion'
+  },
+  {
+    id: 'chives', name: '부추', en: 'Chives', family: '백합과', color: '#4C9B56',
+    heightCm: 30, sun: 'shade', water: 2, soilLike: ['loam', 'sandy', 'clay'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 15, medium: 30, large: 50, xlarge: 80 }, unit: '포기', days: 50,
+    kid: 2, senior: 3, share: 2, easy: 3, petSafe: false,
+    companions: ['cherrytomato', 'pepper', 'strawberry', 'carrot'], enemies: ['kidneybean', 'pea'],
+    sow: { ss: '3~4월 파종 · 4~5월 모종', aw: '9월 분주·모종' },
+    harvest: { ss: '5~9월 (여러 해 수확)', aw: '이듬해 봄~가을 (한 번 심어 3~4년)' },
+    tip: '한 번 심으면 3~4년 계속 베어 먹어요. 밑동 3cm를 남기고 베면 다시 자라요.',
+    caution: '반려동물에게 독성이 있어요. 포기가 빽빽해지면 봄·가을에 나눠 심어 주세요.',
+    search: '부추 chives 정구지'
+  },
+  {
+    id: 'cabbage', name: '배추', en: 'Napa cabbage', family: '배추과', color: '#8BC26F',
+    heightCm: 35, sun: 'half', water: 3, soilLike: ['loam', 'clay'], soilAvoid: ['sandy'],
+    seasons: ['ss', 'aw'], qty: { small: 4, medium: 8, large: 14, xlarge: 22 }, unit: '포기', days: 70,
+    kid: 1, senior: 3, share: 2, easy: 2, petSafe: true,
+    companions: ['greenonion', 'chives', 'onion', 'strawberry', 'spinach'], enemies: ['cherrytomato'],
+    sow: { ss: '3월 하순~4월 봄배추 파종', aw: '8월 하순~9월 파종 · 9월 모종 (김장배추)' },
+    harvest: { ss: '6월 (봄배추)', aw: '10~11월 (70일 전후)' },
+    tip: '김장배추는 8월 하순~9월 초가 황금 파종기예요. 11월 초 첫 서리 전에 거둬요.',
+    caution: '배추흰나비 애벌레가 잎을 갉아먹어요. 잎 뒤 주황색 알을 보면 바로 떼어 주세요. 봄배추는 추대가 빨라요.',
+    search: '배추 김장 napa cabbage 알배기'
+  },
+  {
+    id: 'radish', name: '무', en: 'Radish', family: '배추과', color: '#D9D3BE',
+    heightCm: 40, sun: 'half', water: 2, soilLike: ['sandy', 'loam'], soilAvoid: ['clay'],
+    seasons: ['ss', 'aw'], qty: { small: 4, medium: 8, large: 14, xlarge: 22 }, unit: '포기', days: 60,
+    kid: 2, senior: 3, share: 2, easy: 3, petSafe: true,
+    companions: ['lettuce', 'spinach', 'cucumber', 'pea'], enemies: [],
+    sow: { ss: '3~5월 파종 (봄무는 4월)', aw: '8월 하순~9월 파종 (김장무)' },
+    harvest: { ss: '5~6월 (봄무)', aw: '10~11월 (60일 전후)' },
+    tip: '30cm 간격으로 2~3알 심고 한 포기만 남겨요. 뿌리 윗부분이 살짝 올라오면 수확 적기예요.',
+    caution: '흙이 단단하거나 돌이 있으면 뿌리가 갈라져요. 점토는 두둑을 높이고 물이 부족하면 무가 단단해져요.',
+    search: '무 김장 radish 총각무'
+  },
+  {
+    id: 'carrot', name: '당근', en: 'Carrot', family: '미나리과', color: '#E8862E',
+    heightCm: 30, sun: 'full', water: 2, soilLike: ['sandy', 'loam'], soilAvoid: ['clay'],
+    seasons: ['ss', 'aw'], qty: { small: 10, medium: 20, large: 35, xlarge: 55 }, unit: '포기', days: 80,
+    kid: 2, senior: 3, share: 2, easy: 2, petSafe: true,
+    companions: ['greenonion', 'scallion', 'chives', 'lettuce', 'onion', 'cherrytomato', 'pea'], enemies: [],
+    sow: { ss: '4~5월 파종', aw: '8월 파종' },
+    harvest: { ss: '7~8월 (70~90일)', aw: '10~11월 (월동 가능)' },
+    tip: '솎아주기가 핵심! 2~3cm 간격으로 솎아 주면 굵고 곧게 자라요. 씨앗은 흙을 1cm만 덮어요.',
+    caution: '자갈이 있는 흙이면 뿌리가 울퉁불퉁해져요. 싹이 날 때까지 흙이 마르지 않게 물을 주세요.',
+    search: '당근 carrot'
+  },
+  {
+    id: 'potato', name: '감자', en: 'Potato', family: '가지과', color: '#C9A06B',
+    heightCm: 50, sun: 'full', water: 2, soilLike: ['sandy', 'loam'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 5, medium: 10, large: 18, xlarge: 28 }, unit: '주', days: 90,
+    kid: 3, senior: 2, share: 2, easy: 2, petSafe: true,
+    companions: ['kidneybean', 'corn', 'cabbage', 'onion'], enemies: ['cucumber', 'cherrytomato', 'eggplant', 'zucchini', 'paprika'],
+    sow: { ss: '2월 하순~3월(남부) · 3~4월(중부) 파종', aw: '' },
+    harvest: { ss: '6~7월 (90~100일)', aw: '' },
+    tip: '싹이 2~3cm 자란 씨감자를 심고, 싹이 15cm 자라면 흙을 북돋아요. 잎이 누래지면 캐요.',
+    caution: '서늘한 기후를 좋아해 5월 이후 더위엔 씨감자가 썩을 수 있어요. 점토는 두둑을 높이세요. 가지과 연작 주의.',
+    search: '감자 potato'
+  },
+  {
+    id: 'sweetpotato', name: '고구마', en: 'Sweet potato', family: '메꽃과', color: '#9C5A7A',
+    heightCm: 35, sun: 'full', water: 1, soilLike: ['sandy', 'loam'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 5, medium: 10, large: 18, xlarge: 28 }, unit: '주', days: 120,
+    kid: 3, senior: 2, share: 2, easy: 3, petSafe: true,
+    companions: ['kidneybean', 'corn'], enemies: [],
+    sow: { ss: '5~6월 모종 (순을 비스듬히)', aw: '' },
+    harvest: { ss: '9~10월 (서리 전)', aw: '' },
+    tip: '모종을 45도로 눕혀 심고 흙을 덮으면 마디에서 고구마가 많이 달려요. 덩굴이 밭을 덮어 잡초도 적어요.',
+    caution: '물이 많으면 덩굴만 무성하고 고구마가 작아져요. 물 빠짐 좋은 모래 흙이 제격이에요.',
+    search: '고구마 sweet potato'
+  },
+  {
+    id: 'corn', name: '옥수수', en: 'Corn', family: '벼과', color: '#E9B93C',
+    heightCm: 200, sun: 'full', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 6, medium: 12, large: 20, xlarge: 30 }, unit: '주', days: 100,
+    kid: 3, senior: 2, share: 3, easy: 2, petSafe: true,
+    companions: ['kidneybean', 'pea', 'zucchini', 'potato', 'cucumber', 'sweetpotato'], enemies: [],
+    sow: { ss: '4~5월 파종 (10~14일 간격 나눠 심기)', aw: '' },
+    harvest: { ss: '7~9월 (수염이 갈색이 되면)', aw: '' },
+    tip: '옥수수는 바람으로 수분해요. 2줄 이상 나란히 심어야 알맹이가 꽉 차요. 수염이 갈색이 되면 수확!',
+    caution: '키가 2m까지 커서 바람에 넘어질 수 있어요. 북쪽(그늘지는 쪽)에 심고 웃자라면 흙을 북돋아요.',
+    search: '옥수수 corn'
+  },
+  {
+    id: 'kidneybean', name: '강낭콩', en: 'Kidney bean', family: '콩과', color: '#C86B5E',
+    heightCm: 120, sun: 'full', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 4, medium: 8, large: 14, xlarge: 20 }, unit: '주', days: 75,
+    kid: 3, senior: 2, share: 2, easy: 2, petSafe: true,
+    companions: ['corn', 'zucchini', 'sweetpotato', 'cucumber', 'potato', 'spinach'], enemies: ['garlic', 'onion', 'greenonion', 'scallion', 'chives'],
+    sow: { ss: '5월 파종 (덩굴콩은 지주대 세우기)', aw: '' },
+    harvest: { ss: '7~8월 (꼬투리가 통통해지면)', aw: '' },
+    tip: '2~3cm 깊이로 25~30cm 간격에 2알씩 심어요. 뿌리혹박테리아가 질소를 만들어 흙을 좋게 해요.',
+    caution: '물이 너무 많으면 웃자라 꼬투리가 적어요. 파·마늘 같은 백합과 옆은 피하세요.',
+    search: '강낭콩 콩 kidney bean'
+  },
+  {
+    id: 'pea', name: '완두콩', en: 'Pea', family: '콩과', color: '#7CB85E',
+    heightCm: 100, sun: 'half', water: 2, soilLike: ['loam', 'sandy', 'clay'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 8, medium: 15, large: 25, xlarge: 40 }, unit: '주', days: 110,
+    kid: 3, senior: 2, share: 2, easy: 2, petSafe: true,
+    companions: ['carrot', 'radish', 'lettuce', 'corn', 'cucumber'], enemies: ['garlic', 'onion', 'greenonion', 'scallion', 'chives'],
+    sow: { ss: '3월 파종 (봄 완두)', aw: '10~11월 파종 (월동 완두)' },
+    harvest: { ss: '5~6월 (꼬투리가 부풀면)', aw: '이듬해 5월 (월동 완두)' },
+    tip: '10~11월에 심는 월동 완두는 겨울을 나고 이듬해 봄 일찍 수확해요. 키가 1m 자라면 지주대를 세워요.',
+    caution: '더위를 싫어해 6월 이후엔 끝물이에요. 콩과와 백합과(파·마늘)는 궁합이 좋지 않아요.',
+    search: '완두콩 완두 pea'
+  },
+  {
+    id: 'strawberry', name: '딸기', en: 'Strawberry', family: '장미과', color: '#E0445A',
+    heightCm: 20, sun: 'half', water: 3, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss', 'aw'], qty: { small: 8, medium: 15, large: 25, xlarge: 40 }, unit: '포기', days: 170,
+    kid: 3, senior: 3, share: 2, easy: 2, petSafe: true,
+    companions: ['spinach', 'lettuce', 'onion', 'chives', 'carrot', 'radish'], enemies: ['cabbage'],
+    sow: { ss: '봄 수확 (가을 정식한 모종)', aw: '9~10월 모종 심기 (가을 정식)' },
+    harvest: { ss: '4~6월', aw: '이듬해 4~6월 수확 · 겨울엔 짚·비닐 멀칭' },
+    tip: '가을에 심어 겨울을 나면 이듬해 봄에 달고 큰 딸기가 열려요. 꽃이 핀 뒤 풀짚을 깔면 열매가 흙에 닿지 않아요.',
+    caution: '물을 좋아하지만 잎에 물이 닿으면 곰팡이가 생겨요. 열매가 달린 뒤엔 물 주기를 조금 줄여요.',
+    search: '딸기 strawberry'
+  },
+  {
+    id: 'garlic', name: '마늘', en: 'Garlic', family: '백합과', color: '#D9CFC0',
+    heightCm: 50, sun: 'full', water: 1, soilLike: ['sandy', 'loam'], soilAvoid: ['clay'],
+    seasons: ['aw'], qty: { small: 15, medium: 30, large: 50, xlarge: 80 }, unit: '포기', qtyNote: '1줄≈30쪽', days: 240,
+    kid: 1, senior: 3, share: 2, easy: 2, petSafe: false,
+    companions: ['cherrytomato', 'strawberry', 'carrot', 'cabbage'], enemies: ['kidneybean', 'pea'],
+    sow: { ss: '', aw: '10~11월 파종 (한지형은 10월 중)' },
+    harvest: { ss: '', aw: '이듬해 5~6월 수확 (잎이 누러지면)' },
+    tip: '씨마늘의 뾰족한 끝을 위로 향하게 심어요. 11월 초까지 심으면 겨울을 나고 이듬해 6월에 수확해요.',
+    caution: '반려동물에게 독성이 있어요. 물이 고이는 흙은 썩기 쉬워 두둑 위에 심고, 비닐 멀칭을 하면 잡초·월동에 좋아요.',
+    search: '마늘 garlic'
+  },
+  {
+    id: 'onion', name: '양파', en: 'Onion', family: '백합과', color: '#D9A24E',
+    heightCm: 50, sun: 'full', water: 2, soilLike: ['sandy', 'loam'], soilAvoid: ['clay'],
+    seasons: ['aw'], qty: { small: 15, medium: 30, large: 50, xlarge: 80 }, unit: '포기', qtyNote: '1줄≈30포기', days: 230,
+    kid: 1, senior: 3, share: 2, easy: 2, petSafe: false,
+    companions: ['cabbage', 'carrot', 'lettuce', 'strawberry', 'cherrytomato'], enemies: ['kidneybean', 'pea'],
+    sow: { ss: '', aw: '10~11월 모종 심기 (중·남부)' },
+    harvest: { ss: '', aw: '이듬해 5~6월 (잎이 쓰러지면)' },
+    tip: '모종은 15~20cm 간격으로 밤·뿌리를 다듬지 말고 그대로 심어요. 잎이 70% 쓰러지면 캐서 말려요.',
+    caution: '반려동물에게 독성이 있어요. 물 빠짐이 좋아야 뿌리가 썩지 않아요. 봄 웃거름이 많으면 잎만 자라요.',
+    search: '양파 onion'
+  },
+  {
+    id: 'arugula', name: '루꼴라', en: 'Arugula', family: '배추과', color: '#5FA35A',
+    heightCm: 25, sun: 'shade', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss', 'aw'], qty: { small: 10, medium: 20, large: 35, xlarge: 55 }, unit: '포기', days: 30,
+    kid: 1, senior: 2, share: 1, easy: 3, petSafe: true,
+    companions: ['lettuce', 'spinach', 'carrot'], enemies: [],
+    sow: { ss: '3~5월 파종', aw: '8~9월 파종' },
+    harvest: { ss: '4~6월 (25~35일)', aw: '9~11월 (―5℃까지 견뎌요)' },
+    tip: '아주 빨라 파종 3~4주면 어린잎을 수확해요. 겉잎을 베어 먹으면 계속 돋아나요.',
+    caution: '더위에선 매운맛이 강해지고 꽃대가 올라요. 드물게 뿌리 쪽에 물을 주세요.',
+    search: '루꼴라 arugula 로켓 허브'
+  },
+  {
+    id: 'basil', name: '바질', en: 'Basil', family: '꿀풀과', color: '#5CAE63',
+    heightCm: 45, sun: 'full', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 2, medium: 4, large: 7, xlarge: 10 }, unit: '주', days: 50,
+    kid: 2, senior: 2, share: 1, easy: 2, petSafe: true,
+    companions: ['cherrytomato', 'pepper', 'eggplant', 'zucchini'], enemies: [],
+    sow: { ss: '4~5월 파종 · 5월 모종 (밤 15℃ 이상)', aw: '' },
+    harvest: { ss: '6~9월 (잎·끝순 수확)', aw: '' },
+    tip: '꽃대가 올라오기 전에 끝순을 잘라 주면 잎이 더 풍성해져요. 방울토마토 옆에 두면 해충을 줄여 줘요.',
+    caution: '서늘한 날씨에 약해요. 5월 중순 이후에 심고, 물이 잎에 닿지 않게 흙에 대고 주세요.',
+    search: '바질 basil 허브'
+  },
+  {
+    id: 'kale', name: '케일', en: 'Kale', family: '배추과', color: '#4B7F6B',
+    heightCm: 55, sun: 'half', water: 2, soilLike: ['loam', 'clay'], soilAvoid: [],
+    seasons: ['ss', 'aw'], qty: { small: 4, medium: 8, large: 14, xlarge: 22 }, unit: '포기', days: 60,
+    kid: 1, senior: 2, share: 1, easy: 2, petSafe: true,
+    companions: ['onion', 'spinach', 'beet', 'cabbage'], enemies: ['cherrytomato', 'strawberry'],
+    sow: { ss: '3~4월 파종 (봄)', aw: '8~9월 파종 · 모종' },
+    harvest: { ss: '5~6월', aw: '10~12월 · 월동해 이듬해 봄' },
+    tip: '서리를 맞으면 단맛이 더해져요. 아래 잎부터 하나씩 떼어 먹으면 계속 자라요.',
+    caution: '벌레가 좋아하니 잎 뒤를 살피고, 여름엔 까다로워 가을 재배가 쉬워요.',
+    search: '케일 kale 녹즙'
+  },
+  {
+    id: 'beet', name: '비트', en: 'Beet', family: '마디풀과', color: '#A5335F',
+    heightCm: 30, sun: 'full', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss', 'aw'], qty: { small: 6, medium: 12, large: 20, xlarge: 32 }, unit: '포기', days: 55,
+    kid: 2, senior: 2, share: 1, easy: 2, petSafe: true,
+    companions: ['cabbage', 'lettuce', 'onion', 'kale'], enemies: [],
+    sow: { ss: '4~5월 파종', aw: '8~9월 파종' },
+    harvest: { ss: '6~7월 (50~60일)', aw: '10~11월' },
+    tip: '씨앗 하나에서 3~4개 싹이 나와요. 10~12cm 간격으로 솎고 어린잎은 샐러드로 먹어요.',
+    caution: '흙이 단단하면 뿌리가 둥글지 못해요. 뿌리가 손바닥만해지면 수확해요.',
+    search: '비트 beet 붉은무'
+  },
+  {
+    id: 'yeolmu', name: '열무', en: 'Young radish', family: '배추과', color: '#7BB15C',
+    heightCm: 30, sun: 'half', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss', 'aw'], qty: { small: 15, medium: 30, large: 50, xlarge: 80 }, unit: '포기', days: 30,
+    kid: 2, senior: 3, share: 2, easy: 3, petSafe: true,
+    companions: ['lettuce', 'spinach', 'carrot', 'cucumber'], enemies: [],
+    sow: { ss: '4~8월 파종 (25~30일이면 수확)', aw: '8월 하순~9월 파종' },
+    harvest: { ss: '5~9월', aw: '10월 (가을 열무)' },
+    tip: '파종 25~30일이면 잎 열무로 수확해요. 2~3번 나눠 파종하면 여름 내내 열무김치를 담가요.',
+    caution: '여름엔 벼룩잎벌레가 좋아해요. 한랭사를 덮으면 안심이에요. 물이 부족하면 잎이 억세져요.',
+    search: '열무 열무김치 yeolmu'
+  },
+  {
+    id: 'broccoli', name: '브로콜리', en: 'Broccoli', family: '배추과', color: '#3E8C5A',
+    heightCm: 60, sun: 'half', water: 2, soilLike: ['loam', 'clay'], soilAvoid: ['sandy'],
+    seasons: ['ss', 'aw'], qty: { small: 4, medium: 8, large: 14, xlarge: 20 }, unit: '포기', days: 90,
+    kid: 1, senior: 2, share: 2, easy: 2, petSafe: true,
+    companions: ['onion', 'beet', 'chives'], enemies: ['cherrytomato', 'strawberry'],
+    sow: { ss: '3~4월 파종 (봄 브로콜리)', aw: '8월 하순~9월 모종 (가을 주력)' },
+    harvest: { ss: '6~7월', aw: '10~11월 (60~80일)' },
+    tip: '꽃봉오리가 12~15cm로 단단해지면 수확해요. 너무 놔두면 노란 꽃이 피어요.',
+    caution: '가을에 심는 게 훨씬 쉬워요. 벌레가 많으니 잎 뒤 알을 자주 없애고, 따뜻하면 추대가 빨라요.',
+    search: '브로콜리 broccoli'
+  },
+  {
+    id: 'paprika', name: '파프리카', en: 'Paprika', family: '가지과', color: '#E0532E',
+    heightCm: 110, sun: 'full', water: 2, soilLike: ['loam', 'sandy'], soilAvoid: ['clay'],
+    seasons: ['ss'], qty: { small: 2, medium: 4, large: 6, xlarge: 9 }, unit: '주', days: 110,
+    kid: 3, senior: 2, share: 2, easy: 1, petSafe: true,
+    companions: ['basil', 'greenonion', 'chives', 'onion'], enemies: ['potato'],
+    sow: { ss: '4월 하순~5월 모종 (꽃이 핀 모종 · 비닐 멀칭)', aw: '' },
+    harvest: { ss: '6~10월 (꽃 피고 60일 뒤)', aw: '' },
+    tip: '첫 열매(첫 꽃)는 일찍 따 주면 뒤 열매가 커요. 지주대를 세우고 2~3줄기만 남겨요.',
+    caution: '서늘·고온에 모두 민감해요. 5월 이후 심고 물을 일정하게 주며 가지과 연작을 피하세요.',
+    search: '파프리카 피망 paprika'
+  }
+];
+
+</script>
+<script>
+/* ============================================================
+   1년 텃밭 작물 처방 & 배치도 — 자체 제작 인라인 SVG 그림
+   · 외부 이미지·아이콘 폰트 0% (모두 이 파일 안에서 그림)
+   ============================================================ */
+
+var CROP_ART = {
+  lettuce: '<svg viewBox="0 0 64 64"><path d="M32 55c-13 0-24-9-24-21 0-8 5-13 11-11 0-8 7-13 13-10 6-3 13 2 13 10 6-2 11 3 11 11 0 12-11 21-24 21Z" fill="#79BF72"/><path d="M32 55c-9 0-17-6-17-15 0-4 3-7 7-7 2-5 8-7 12-4 4-3 10-1 12 4 4 0 7 3 7 7 0 9-8 15-17 15Z" fill="#A9DC8E"/><path d="M32 54V28M32 37c-5-1-9-5-10-10 5 0 9 3 10 6 1-3 5-6 10-6-1 5-5 9-10 10Z" fill="none" stroke="#4C8C4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  perilla: '<svg viewBox="0 0 64 64"><path d="M32 57V30" stroke="#4E8B4E" stroke-width="2.6" stroke-linecap="round"/><path d="M33 37C24 38 13 32 9 19c11-2 22 4 25 13 1-12 9-19 21-20 2 12-6 22-18 24Z" fill="#8A5A8A"/><path d="M31 45C18 46 7 38 5 23c13-1 23 6 26 16 2-11 10-18 22-17-1 13-8 21-22 23Z" fill="#66AA60"/><path d="M31 45C21 42 13 35 9 27M31 45c9-3 16-9 20-17" fill="none" stroke="#3F7F45" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  bokchoy: '<svg viewBox="0 0 64 64"><path d="M20 55C16 40 17 27 24 19c5 6 8 18 6 36Z" fill="#DDEBC8"/><path d="M24 24c-3-8 0-16 6-19 4 6 4 15 0 21-2-3-4-3-6-2Z" fill="#6BB05E"/><path d="M44 55c4-15 3-28-4-36-5 6-8 18-6 36Z" fill="#DDEBC8"/><path d="M40 24c3-8 0-16-6-19-4 6-4 15 0 21 2-3 4-3 6-2Z" fill="#6BB05E"/><path d="M26 56c0-16 1-30 6-38 5 8 6 22 6 38Z" fill="#EAF1D6"/><path d="M32 22c-4-8-2-16 0-19 3 4 4 12 0 19Z" fill="#79BF6A"/><path d="M32 56V30" stroke="#B7CFA2" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  spinach: '<svg viewBox="0 0 64 64"><path d="M32 57V38" stroke="#B7564B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 42C20 42 11 34 9 21c12 0 22 7 23 18Z" fill="#3F8C55"/><path d="M32 38c12 0 21-8 23-20-12 0-22 7-23 17Z" fill="#4E9F63"/><path d="M32 34c-3-10 1-21 8-27 4 10 1 21-8 27Z" fill="#5BAE70"/><path d="M32 42C22 38 15 31 12 24M32 38c9-4 15-10 19-17M32 32c3-8 5-14 6-20" fill="none" stroke="#2F6E44" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  pepper: '<svg viewBox="0 0 64 64"><path d="M30 17c1 9 1 17-2 23-2 4-5 5-8 7-1-6 1-11 4-14 3-4 4-9 6-16Z" fill="#58A95E"/><path d="M31 12c-2-2-5-3-8-2" stroke="#7A5A3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M26 20c10-2 18 4 18 16 0 12-8 20-18 20-8 0-11-4-8-8 2-3 5-3 7-6 3-4 3-12 1-22Z" fill="#D9483B"/><path d="M42 26c5 3 7 9 5 15" stroke="#F08C7C" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M23 20c-2-4 0-8 4-10 3 1 5 5 4 9-2 2-5 2-8 1Z" fill="#4E9B56"/></svg>',
+  cherrytomato: '<svg viewBox="0 0 64 64"><path d="M32 8v44" stroke="#4E8B4E" stroke-width="3" stroke-linecap="round"/><path d="M32 22c-6-2-10-7-10-13 6 0 11 4 12 9Z" fill="#5CA85C"/><path d="M32 32c6-2 11-6 12-12-6 0-11 4-12 9Z" fill="#6FBA6B"/><circle cx="22" cy="34" r="10" fill="#E0523F"/><circle cx="43" cy="42" r="11" fill="#EA6149"/><circle cx="28" cy="51" r="9.5" fill="#D9483B"/><path d="M22 24l-4-2M22 24l4-3M22 24l-1 4M43 31l-4-2M43 31l4-2M43 31l0 4" stroke="#3F7F45" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="18" cy="31" r="2.4" fill="#F7A697"/><circle cx="39" cy="38" r="2.6" fill="#F7A697"/><circle cx="25" cy="48" r="2" fill="#F7A697"/></svg>',
+  cucumber: '<svg viewBox="0 0 64 64"><g transform="rotate(-28 32 34)"><rect x="10" y="22" width="44" height="20" rx="10" fill="#4F9B5E"/><path d="M14 30c10-3 26-3 36 0M14 36c10 3 26 3 36 0" stroke="#7FC38A" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="27" r="1.4" fill="#9ED9A8"/><circle cx="28" cy="38" r="1.4" fill="#9ED9A8"/><circle cx="37" cy="26" r="1.4" fill="#9ED9A8"/><circle cx="45" cy="37" r="1.4" fill="#9ED9A8"/><path d="M10 32c-3-3-3-7 0-10" stroke="#3F7F45" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path d="M50 10c4 1 6 4 6 8-4 0-7-3-7-8Z" fill="#F3C64B"/><circle cx="53" cy="14" r="2" fill="#E8A92E"/></svg>',
+  eggplant: '<svg viewBox="0 0 64 64"><path d="M38 12c0-4 4-6 7-4" stroke="#4E8B4E" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M41 14c4-2 8 1 8 5-2 5-6 8-9 10" fill="#4E9B56"/><path d="M37 20c10 2 16 12 14 24-2 10-11 15-21 13-9-2-13-9-11-16 2-6 8-8 12-12 3-3 4-6 6-9Z" fill="#7A4E9B"/><path d="M27 53c6 1 13-2 17-9" stroke="#B58BD1" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M33 22c-1-3 0-6 3-8 3 2 4 5 3 8Z" fill="#3F7F45"/></svg>',
+  zucchini: '<svg viewBox="0 0 64 64"><g transform="rotate(-22 32 36)"><rect x="8" y="26" width="46" height="20" rx="10" fill="#5C9E4A"/><path d="M12 34c12-3 30-3 40 0M12 40c12 3 30 3 40 0" stroke="#93C97D" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M8 34c-3-2-4-6-2-9 3 1 5 4 5 8" fill="#3F7F45"/></g><path d="M13 13c4-3 9-2 12 2-3 4-8 5-12 3Z" fill="#F3C64B"/><circle cx="18" cy="15" r="2.2" fill="#E5A92E"/></svg>',
+  greenonion: '<svg viewBox="0 0 64 64"><path d="M26 57V30c0-8 2-16 6-24 3 8 4 16 2 24v27Z" fill="#F2EFE2"/><path d="M30 30c1-8 4-16 8-22 2 8 1 17-3 24Z" fill="#5BA563"/><path d="M23 57V34c0-6 1-12 4-18 2 6 2 13 1 19v22Z" fill="#E6E2D2"/><path d="M25 34c0-6 1-12 3-17 2 6 2 12 1 18Z" fill="#6FB474"/><path d="M36 57V33c1-6 3-11 6-16 1 6 0 12-3 18v22Z" fill="#EEE9DA"/><path d="M39 34c1-5 3-10 5-14 1 5 0 10-3 15Z" fill="#4F9B5C"/><rect x="22" y="54" width="19" height="4" rx="2" fill="#C9A06B"/></svg>',
+  scallion: '<svg viewBox="0 0 64 64"><g stroke-linecap="round" fill="none"><path d="M22 52c1-8 2-16 5-24" stroke="#6FB474" stroke-width="3.4"/><path d="M28 55V25" stroke="#5BA563" stroke-width="3.4"/><path d="M34 55V23" stroke="#4F9B5C" stroke-width="3.4"/><path d="M40 52c-1-8-2-16-5-24" stroke="#6FB474" stroke-width="3.4"/></g><path d="M22 46c4 2 16 2 21 0l-2 9c-5 2-12 2-17 0Z" fill="#F3F0E4"/><path d="M26 55v-9M36 55v-9" stroke="#D4CEBB" stroke-width="1.6"/></svg>',
+  chives: '<svg viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-width="3"><path d="M32 56V18" stroke="#4C9B56"/><path d="M28 56c-2-12-6-22-12-30" stroke="#5CAE63"/><path d="M36 56c2-12 6-22 12-30" stroke="#5CAE63"/><path d="M25 56c-4-10-9-17-16-22" stroke="#6FBA70"/><path d="M39 56c4-10 9-17 16-22" stroke="#6FBA70"/></g><path d="M22 56h20l-2 4H24Z" fill="#8A5A32" opacity=".55"/></svg>',
+  cabbage: '<svg viewBox="0 0 64 64"><path d="M32 58c-14 0-25-10-25-24 0-9 6-14 13-12 2-8 9-13 12-13s10 5 12 13c7-2 13 3 13 12 0 14-11 24-25 24Z" fill="#7FB964"/><path d="M32 58c-12 0-21-8-21-19 0-5 3-9 8-9 2-7 8-10 13-10s11 3 13 10c5 0 8 4 8 9 0 11-9 19-21 19Z" fill="#DCECC4"/><path d="M32 58c-8 0-14-5-14-12 0-4 2-7 6-8 2-5 5-8 8-10 3 2 6 5 8 10 4 1 6 4 6 8 0 7-6 12-14 12Z" fill="#F1F5E1"/><path d="M32 56V30M32 40c-3-3-4-7-4-11 3 1 4 5 4 8 0-3 1-7 4-8 0 4-1 8-4 11Z" fill="none" stroke="#A8C68D" stroke-width="2" stroke-linecap="round"/></svg>',
+  radish: '<svg viewBox="0 0 64 64"><path d="M32 30c-2-9-8-15-15-19 1 7 4 13 9 17-5-2-10-2-14 0 4 4 9 6 14 6" fill="#5BA563"/><path d="M32 30c2-9 8-15 15-19-1 7-4 13-9 17 5-2 10-2 14 0-4 4-9 6-14 6" fill="#6FBA6B"/><path d="M32 34c5-4 10-4 13-2-2 5-7 7-11 7" fill="#4F9B5C"/><path d="M20 34c0-4 5-6 12-6s12 2 12 6c1 10-6 18-12 25-6-7-13-15-12-25Z" fill="#F4F1E6"/><path d="M24 36c3-3 5-4 8-4s5 1 8 4" fill="none" stroke="#D3CCB7" stroke-width="2" stroke-linecap="round"/><path d="M27 48c2 2 8 2 10 0" stroke="#D3CCB7" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  carrot: '<svg viewBox="0 0 64 64"><path d="M32 6c-6 5-8 12-6 19 2-6 5-9 6-11 1 2 4 5 6 11 2-7 0-14-6-19Z" fill="#4E9B56"/><path d="M21 12c-3 3-4 8-3 13 2-4 4-6 5-8M43 12c3 3 4 8 3 13-2-4-4-6-5-8" fill="#6FB474"/><path d="M19 28c8-4 18-4 26 0 1 1 1 3 0 5-3 10-7 18-13 26-6-8-10-16-13-26-1-2-1-4 0-5Z" fill="#E8862E"/><path d="M23 36h18M26 44h12M29 52h6" stroke="#C96E1E" stroke-width="2" stroke-linecap="round"/></svg>',
+  potato: '<svg viewBox="0 0 64 64"><ellipse cx="25" cy="30" rx="15" ry="11" fill="#C9A06B" transform="rotate(-12 25 30)"/><ellipse cx="42" cy="39" rx="14" ry="11" fill="#B98E58" transform="rotate(14 42 39)"/><ellipse cx="27" cy="47" rx="13" ry="9.5" fill="#D6B27C" transform="rotate(6 27 47)"/><g fill="#8A6A42"><circle cx="21" cy="28" r="1.5"/><circle cx="29" cy="33" r="1.4"/><circle cx="43" cy="39" r="1.5"/><circle cx="37" cy="43" r="1.3"/><circle cx="27" cy="48" r="1.4"/><circle cx="33" cy="45" r="1.2"/></g></svg>',
+  sweetpotato: '<svg viewBox="0 0 64 64"><path d="M8 38c4-8 16-14 30-13 10 1 18 6 18 11 0 6-9 10-20 10-12 0-25-1-28-8Z" fill="#8E4B6C"/><path d="M12 37c6-4 15-6 24-6" stroke="#B87798" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="47" cy="47" rx="11" ry="7" fill="#E8A33C" transform="rotate(-18 47 47)"/><ellipse cx="47" cy="47" rx="6" ry="3.4" fill="#F3C96A" transform="rotate(-18 47 47)"/><path d="M14 32c-4-2-7-5-8-9 4 0 7 2 9 5" fill="#5BA563"/></svg>',
+  corn: '<svg viewBox="0 0 64 64"><path d="M24 14c-8 8-10 24-4 36 2 4 5 6 8 7l4-8c-5-10-6-22-2-33Z" fill="#5BA563"/><path d="M40 14c8 8 10 24 4 36-2 4-5 6-8 7l-4-8c5-10 6-22 2-33Z" fill="#4F9B5C"/><ellipse cx="32" cy="33" rx="11" ry="21" fill="#E9B93C"/><path d="M24 22h16M22 30h20M22 38h20M24 46h16M28 13v39M36 13v39" stroke="#C9941F" stroke-width="1.5" fill="none"/><path d="M32 12c-2-3-5-5-8-5 1 4 3 6 6 7" fill="#6FBA6B"/></svg>',
+  kidneybean: '<svg viewBox="0 0 64 64"><path d="M10 44c4-14 16-24 32-26 8-1 12 5 8 11-6 10-22 18-36 18-4 0-5-1-4-3Z" fill="#6FB474"/><circle cx="26" cy="36" r="4.6" fill="#C86B5E"/><circle cx="35" cy="31" r="4.6" fill="#C86B5E"/><circle cx="43" cy="26" r="4.2" fill="#C86B5E"/><path d="M10 44c8-2 16-6 24-12" stroke="#3F7F45" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M46 14c4-3 8-2 10 2-3 3-7 3-10-2Z" fill="#F2B8C6"/></svg>',
+  pea: '<svg viewBox="0 0 64 64"><path d="M8 40c6-10 20-18 40-20 6-1 8 4 4 8-10 10-28 16-42 16-4 0-4-2-2-4Z" fill="#6FB474"/><circle cx="22" cy="40" r="5.4" fill="#9ED47F"/><circle cx="32" cy="36" r="5.4" fill="#9ED47F"/><circle cx="41" cy="31" r="5.2" fill="#9ED47F"/><circle cx="20.5" cy="38.5" r="1.6" fill="#D5F0C0"/><circle cx="30.5" cy="34.5" r="1.6" fill="#D5F0C0"/><path d="M50 16c4 0 7 3 7 7-4 0-7-3-7-7Z" fill="#8CCB6B"/></svg>',
+  strawberry: '<svg viewBox="0 0 64 64"><path d="M32 56C20 48 12 40 12 30c0-7 6-11 12-9 3 1 5 3 8 6 3-3 5-5 8-6 6-2 12 2 12 9 0 10-8 18-20 26Z" fill="#E0445A"/><path d="M32 22c-5-7-11-8-15-7 1 5 6 8 11 8M32 22c5-7 11-8 15-7-1 5-6 8-11 8M32 22c0-6 2-10 5-13-4 0-5 6-5 13Z" fill="#5BA563"/><g fill="#FADD8B"><circle cx="24" cy="33" r="1.3"/><circle cx="32" cy="31" r="1.3"/><circle cx="40" cy="33" r="1.3"/><circle cx="28" cy="40" r="1.3"/><circle cx="36" cy="40" r="1.3"/><circle cx="32" cy="47" r="1.3"/><circle cx="20" cy="38" r="1.2"/><circle cx="44" cy="38" r="1.2"/></g><circle cx="24" cy="27" r="2" fill="#F4909D" opacity=".8"/></svg>',
+  garlic: '<svg viewBox="0 0 64 64"><path d="M32 10c3 4 4 8 3 12" stroke="#5BA563" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 20c-3-4-7-6-11-6 1 4 4 7 8 8-6 1-10 6-10 13 0 8 6 14 13 14s13-6 13-14c0-7-4-12-10-13 4-1 7-4 8-8-4 0-8 2-11 6Z" fill="#F7F4EA"/><path d="M32 22v27M32 22c-6 6-9 14-8 27M32 22c6 6 9 14 8 27" fill="none" stroke="#D2C9B5" stroke-width="2" stroke-linecap="round"/><ellipse cx="26" cy="40" rx="2" ry="5" fill="#E1D8C5" opacity=".7"/></svg>',
+  onion: '<svg viewBox="0 0 64 64"><path d="M32 12c0 4 1 7 3 10" stroke="#5BA563" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M36 18c3-4 8-5 12-4-1 4-4 7-8 8" fill="#6FB474"/><path d="M32 20c-8 0-17 8-17 19 0 10 7 17 17 17s17-7 17-17c0-11-9-19-17-19Z" fill="#D9A24E"/><path d="M32 20c-4 6-7 14-7 25M32 20c4 6 7 14 7 25M32 20v36" fill="none" stroke="#B77F35" stroke-width="1.8" stroke-linecap="round"/><path d="M22 34c1-4 3-7 6-9" stroke="#F0C67E" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+  arugula: '<svg viewBox="0 0 64 64"><path d="M32 57V28" stroke="#4E8B4E" stroke-width="2.6" stroke-linecap="round"/><path d="M32 40c-10 2-18-3-23-14 6 0 8 0 10-3-2-4-1-8 1-11 3 4 4 7 9 7 1-3 2-6 3-8 1 2 2 5 3 8 5 0 6-3 9-7 2 3 3 7 1 11 2 3 4 3 10 3-5 11-13 16-23 14Z" fill="#5FA35A"/><path d="M32 46c-8 0-14-5-16-13 5 2 9 2 12 0" fill="#6FB474"/><path d="M32 42c6 0 10-3 13-9" fill="none" stroke="#3F7F45" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  basil: '<svg viewBox="0 0 64 64"><path d="M32 58V16" stroke="#4E8B4E" stroke-width="2.8" stroke-linecap="round"/><path d="M32 26c-8-6-15-6-21-3 3 7 11 10 19 9Z" fill="#5CAE63"/><path d="M32 26c8-6 15-6 21-3-3 7-11 10-19 9Z" fill="#6FBE72"/><path d="M32 40c-9-5-16-4-21 0 5 6 12 8 19 6Z" fill="#6FBE72"/><path d="M32 40c9-5 16-4 21 0-5 6-12 8-19 6Z" fill="#5CAE63"/><path d="M32 14c0-5 2-8 5-10-1 4-2 7-1 10Z" fill="#6FBE72"/><path d="M32 26c-7-2-12-4-18-4M32 26c7-2 12-4 18-4M32 40c-7-2-12-3-18-1M32 40c7-2 12-3 18-1" fill="none" stroke="#3F7F45" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  kale: '<svg viewBox="0 0 64 64"><path d="M32 58V14" stroke="#9CC7B4" stroke-width="3" stroke-linecap="round"/><path d="M32 48c-8 2-15-1-19-8 4-1 3-5 2-8-3-3-4-8-2-12 4 2 7 0 9-4 4-1 8 1 10 5 2-4 6-6 10-5 2 4 5 6 9 4 2 4 1 9-2 12-1 3-2 7 2 8-4 7-11 10-19 8Z" fill="#4B7F6B"/><path d="M32 14c-2 8-3 22 0 34M22 22c2 3 5 5 10 6M42 22c-2 3-5 5-10 6M20 36c4 2 8 3 12 3M44 36c-4 2-8 3-12 3" fill="none" stroke="#8FC0AA" stroke-width="2" stroke-linecap="round"/></svg>',
+  beet: '<svg viewBox="0 0 64 64"><path d="M32 12c-2-4-5-6-8-7 1 4 3 7 6 9M32 12c2-4 5-6 8-7-1 4-3 7-6 9" fill="#5BA563"/><path d="M24 22c-2-5 0-9 3-11 1 4 2 7 5 10M40 22c2-5 0-9-3-11-1 4-2 7-5 10" fill="#6FBA6B"/><path d="M32 16v16" stroke="#B74074" stroke-width="3" stroke-linecap="round"/><path d="M32 32c-10 0-17 7-17 15 0 5 5 9 9 7 2 2 6 2 8 0 2 2 6 2 8 0 4 2 9-2 9-7 0-8-7-15-17-15Z" fill="#A5335F"/><path d="M23 40c2-3 5-5 9-5" stroke="#D479A3" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M32 54V32" stroke="#7C2147" stroke-width="2" stroke-linecap="round"/></svg>',
+  yeolmu: '<svg viewBox="0 0 64 64"><path d="M32 10c-4 4-5 9-3 14 2-3 3-6 3-9 1 3 3 6 5 9 1-5 0-10-5-14Z" fill="#5BA563"/><path d="M22 18c-2 5 0 10 4 13 0-4 0-8 2-12-3-3-4-4-6-1ZM42 18c2 5 0 10-4 13 0-4 0-8-2-12 3-3 4-4 6-1Z" fill="#6FBA6B"/><path d="M32 24v14" stroke="#B7CFA2" stroke-width="3.2" stroke-linecap="round"/><path d="M25 38c0-4 4-6 7-6s7 2 7 6c0 7-3 13-7 19-4-6-7-12-7-19Z" fill="#F4F1E6"/><path d="M28 42c3 1 5 1 8 0" stroke="#D3CCB7" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+  broccoli: '<svg viewBox="0 0 64 64"><path d="M28 44h8l3 15H25Z" fill="#A9CF8A"/><path d="M26 36c-7 0-12-5-12-11 0-4 3-7 7-7 1-6 7-10 12-8 5-3 12 1 12 8 5-1 9 3 9 8 0 6-5 10-11 10-2 4-5 6-9 6s-6-2-8-6Z" fill="#3E8C5A"/><circle cx="21" cy="24" r="4" fill="#5FAE70"/><circle cx="31" cy="19" r="4.6" fill="#5FAE70"/><circle cx="42" cy="23" r="4.2" fill="#5FAE70"/><circle cx="28" cy="31" r="3.6" fill="#5FAE70"/><circle cx="38" cy="32" r="3.6" fill="#5FAE70"/><path d="M28 44c0 5-1 10-3 15M36 44c0 5 1 10 3 15" stroke="#7FB064" stroke-width="2" fill="none"/></svg>',
+  paprika: '<svg viewBox="0 0 64 64"><path d="M32 14c0-4 1-7 4-9" stroke="#4E8B4E" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 16c-4-3-9-2-11 2 3 3 7 4 11 3Z" fill="#4E9B56"/><path d="M32 20c-12 0-20 8-20 19 0 10 7 16 20 16s20-6 20-16c0-11-8-19-20-19Z" fill="#E0532E"/><path d="M32 22c-4 4-6 12-6 31M32 22c4 4 6 12 6 31" fill="none" stroke="#B93A1C" stroke-width="2.2" stroke-linecap="round"/><path d="M21 34c1-4 3-7 7-9" stroke="#F58E6E" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M32 14c2-3 6-4 9-3-1 3-4 5-8 5Z" fill="#5BA563"/></svg>'
+};
+
+function cropArt(id, cls) {
+  var raw = CROP_ART[id] || '';
+  if (!raw) return '';
+  return raw.replace('<svg ', '<svg class="cArt' + (cls ? ' ' + cls : '') + '" aria-hidden="true" focusable="false" ');
+}
+
+/* ── 질문 선택지 아이콘 (36px, 선 아이콘) ───────────────── */
+var I36 = (function () {
+  var A = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  return function (inner) { return '<svg viewBox="0 0 36 36" ' + A + ' aria-hidden="true" focusable="false">' + inner + '</svg>'; };
+})();
+
+var OPT_ART = {
+  cAlone: I36('<circle cx="18" cy="11" r="4.8"/><path d="M7.5 30c0-6 4.5-10.5 10.5-10.5S28.5 24 28.5 30"/><path d="M18 24v-3"/>'),
+  cKids: I36('<circle cx="14.5" cy="13" r="4.4"/><path d="M6 30c0-5.5 3.8-9.5 8.5-9.5S23 24.5 23 30"/><path d="M26 9v4.5M23.7 11.2h4.5"/><path d="M29.5 18.5c-1.5 2-2.2 3.2-2.2 4.6a2.2 2.2 0 0 0 4.4 0c0-1.4-.7-2.6-2.2-4.6Z" fill="currentColor" stroke="none"/>'),
+  cSenior: I36('<circle cx="17" cy="14" r="4.4"/><path d="M5 30c0-6 4.5-10 10-10 2.5 0 4.6.8 6.2 2.2"/><path d="M9 9.5h15M13 9.5c0-3 2-4.5 4.5-4.5S22 6.5 22 9.5"/><path d="M27 20v10M27 20c0-2.2 3-2.2 3 0"/>'),
+  cPets: I36('<circle cx="18" cy="23.5" r="6.6" fill="currentColor" stroke="none"/><circle cx="8.6" cy="15.6" r="2.9" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.6" r="2.9" fill="currentColor" stroke="none"/><circle cx="22.2" cy="9.6" r="2.9" fill="currentColor" stroke="none"/><circle cx="28" cy="15.6" r="2.9" fill="currentColor" stroke="none"/>'),
+  cFriends: I36('<circle cx="12" cy="12" r="4"/><circle cx="24.5" cy="14" r="3.6"/><path d="M4 30c0-5 3.6-9 8-9s8 4 8 9M20 30c0-4 2.8-7 6.5-7 2.2 0 4 1 5.3 2.6"/>'),
+
+  sunFull: I36('<circle cx="18" cy="18" r="5.6"/><path d="M18 3.5v4.2M18 28.3v4.2M3.5 18h4.2M28.3 18h4.2M7.7 7.7l3 3M25.3 25.3l3 3M28.3 7.7l-3 3M10.7 25.3l-3 3"/>'),
+  sunHalf: I36('<circle cx="12.5" cy="11.5" r="4.3"/><path d="M12.5 3.5v2.2M5 11.5h2.2M7.2 6.2l1.6 1.6M17.8 6.2l-1.6 1.6"/><path d="M4 24h28M8 24v8M28 24v8M12 32h12"/><path d="M12.5 24l7.5-7 7.5 7"/>'),
+  sunShade: I36('<path d="M10 27h15a5 5 0 0 0 .8-9.9 7.5 7.5 0 0 0-14.2 1.5A4.6 4.6 0 0 0 10 27Z"/><circle cx="27" cy="9" r="3"/><path d="M27 3.5v1.4M32.5 9h-1.4M31 5l-1 1"/>'),
+
+  vFrequent: I36('<path d="M7 15h13v10a3.5 3.5 0 0 1-3.5 3.5h-6A3.5 3.5 0 0 1 7 25Z"/><path d="M20 19l7-4.5v11l-7-3.2"/><path d="M23 28v2.5M27 28v4.5M31 28v2.5" stroke-width="1.7"/>'),
+  vWeekly: I36('<rect x="5" y="8.5" width="26" height="22.5" rx="4"/><path d="M5 15h26M12 5v6M24 5v6"/><path d="M18 18.5c2.2 2.6 3.3 4.2 3.3 5.7a3.3 3.3 0 0 1-6.6 0c0-1.5 1.1-3.1 3.3-5.7Z" fill="currentColor" stroke="none"/>'),
+  vRare: I36('<path d="M14 31V15a4 4 0 0 1 8 0v16M14 23h-3.5a2.5 2.5 0 0 1-2.5-2.5V17M22 20h2.5a2.5 2.5 0 0 0 2.5-2.5V14"/><path d="M9 31h18"/><circle cx="28.5" cy="7.5" r="2.4"/><path d="M28.5 3v1.2M33 7.5h-1.2M31.7 4.3l-.8.8"/>'),
+
+  soilSandy: I36('<path d="M4 28h28"/><path d="M7 28c2-5 5-7 8-7 2 0 4 2 6 2 2 0 3-4 6-4s6 3 7 9"/><circle cx="11" cy="23" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="21" r="1.1" fill="currentColor" stroke="none"/><circle cx="21" cy="24" r="1.1" fill="currentColor" stroke="none"/><circle cx="26" cy="20" r="1.1" fill="currentColor" stroke="none"/><circle cx="29" cy="25" r="1.1" fill="currentColor" stroke="none"/>'),
+  soilLoam: I36('<path d="M5 20h26v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M5 24h26"/><path d="M18 20v-6"/><path d="M18 16c-3 0-5-2-5-5 3 0 5 2 5 5ZM18 14c3 0 5-2 5-5-3 0-5 2-5 5Z" fill="currentColor" stroke="none"/>'),
+  soilClay: I36('<path d="M8 28c-3-5-2-10 2-12 2-4 7-6 11-4 5-2 9 1 10 5 3 2 3 7 0 11Z"/><path d="M25 8c2 2.6 3 4.2 3 5.7a3 3 0 0 1-6 0c0-1.5 1-3.1 3-5.7Z" fill="currentColor" stroke="none"/>'),
+  soilUnknown: I36('<circle cx="18" cy="14" r="7.5"/><path d="M15.2 11.6a3 3 0 1 1 4.5 2.5c-.9.6-1.5 1.1-1.5 2M18 18.2v.2"/><path d="M5 28h26M9 24.5l1 3.5M18 24.5v3.5M27 24.5l-1 3.5"/>'),
+
+  areaSmall: I36('<rect x="12" y="19" width="12" height="9" rx="2"/><path d="M18 19v-5"/><path d="M18 15c-2.4 0-4-1.6-4-4 2.4 0 4 1.6 4 4ZM18 13.4c2.4 0 4-1.6 4-4-2.4 0-4 1.6-4 4Z" fill="currentColor" stroke="none"/><path d="M9 31h18"/>'),
+  areaMedium: I36('<rect x="7" y="14" width="22" height="15" rx="2.5"/><path d="M18 14v15M7 21.5h22"/><g fill="currentColor" stroke="none"><circle cx="12.5" cy="18" r="1.6"/><circle cx="23.5" cy="18" r="1.6"/><circle cx="12.5" cy="25" r="1.6"/><circle cx="23.5" cy="25" r="1.6"/></g>'),
+  areaLarge: I36('<rect x="5" y="12" width="26" height="18" rx="2.5"/><path d="M13.5 12v18M22.5 12v18M5 21h26"/><g fill="currentColor" stroke="none"><circle cx="9.2" cy="16.5" r="1.4"/><circle cx="18" cy="16.5" r="1.4"/><circle cx="26.8" cy="16.5" r="1.4"/><circle cx="9.2" cy="25.5" r="1.4"/><circle cx="18" cy="25.5" r="1.4"/><circle cx="26.8" cy="25.5" r="1.4"/></g>'),
+  areaXLarge: I36('<rect x="4" y="10" width="28" height="21" rx="2.5"/><path d="M11 10v21M18 10v21M25 10v21M4 17h28M4 24h28"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="13.5" r="1.1"/><circle cx="14.5" cy="13.5" r="1.1"/><circle cx="21.5" cy="13.5" r="1.1"/><circle cx="28.5" cy="13.5" r="1.1"/><circle cx="7.5" cy="20.5" r="1.1"/><circle cx="14.5" cy="20.5" r="1.1"/><circle cx="21.5" cy="20.5" r="1.1"/><circle cx="28.5" cy="20.5" r="1.1"/><circle cx="7.5" cy="27.5" r="1.1"/><circle cx="14.5" cy="27.5" r="1.1"/><circle cx="21.5" cy="27.5" r="1.1"/><circle cx="28.5" cy="27.5" r="1.1"/></g>'),
+
+  compassN: I36('<circle cx="18" cy="18" r="12"/><path d="M18 7l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>')
+};
+
+function optArt(key) { return OPT_ART[key] || ''; }
+
+</script>
+<script>
+/* ============================================================
+   1년 텃밭 작물 처방 & 배치도 — 앱 로직
+   · 7스텝 진단 (Q1 함께하는 사람 ~ Q7 남쪽 방향)
+   · 1년 2기작(봄·여름 / 가을·겨울) 추천 + 평수별 수량 + 동서남북 배치도
+   · 작물 도감 30종 검색·필터·상세 시트
+   · localStorage에만 저장 (개인정보 수집·외부 전송 없음)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var LS_KEY = 'kkomaFarmYear.v1';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var CROP_BY_ID = {};
+  var CROP_ORDER = {};
+  CROPS.forEach(function (c, i) { CROP_BY_ID[c.id] = c; CROP_ORDER[c.id] = i; });
+  var AREA_BY_ID = {};
+  AREA_OPTS.forEach(function (a) { AREA_BY_ID[a.id] = a; });
+  var SOUTH_BY_ID = {};
+  SOUTH_OPTS.forEach(function (s) { SOUTH_BY_ID[s.id] = s; });
+  var COMPANY_BY_ID = {};
+  COMPANIES.forEach(function (c) { COMPANY_BY_ID[c.id] = c; });
+  var SUN_BY_ID = {}, VISIT_BY_ID = {}, SOIL_BY_ID = {};
+  SUN_OPTS.forEach(function (x) { SUN_BY_ID[x.id] = x; });
+  VISIT_OPTS.forEach(function (x) { VISIT_BY_ID[x.id] = x; });
+  SOIL_OPTS.forEach(function (x) { SOIL_BY_ID[x.id] = x; });
+
+  function tierOf(c) {
+    if (!c) return 'short';
+    return c.heightCm >= 80 ? 'tall' : c.heightCm >= 40 ? 'mid' : 'short';
+  }
+  function cropById(id) { return CROP_BY_ID[id] || null; }
+  function namesOfIds(ids) {
+    return (ids || []).map(function (id) { var c = CROP_BY_ID[id]; return c ? c.name : id; });
+  }
+  function areaShort(areaId) { return AREA_BY_ID[areaId].label.split(' (')[0]; }
+  function hasBatchim(word) {
+    var w = String(word || '').replace(/[^\uAC00-\uD7A3]$/, '');
+    var ch = w.charCodeAt(w.length - 1);
+    if (ch < 0xAC00 || ch > 0xD7A3) return false;
+    return ((ch - 0xAC00) % 28) !== 0;
+  }
+  function josaEunNeun(word) { return hasBatchim(word) ? '은' : '는'; }
+  function josaGwaWa(word) { return hasBatchim(word) ? '과' : '와'; }
+  function josaIga(word) { return hasBatchim(word) ? '이' : '가'; }
+  function qtyText(c, areaId) {
+    return c.qty[areaId] + c.unit + (c.qtyNote ? ' (' + c.qtyNote + ')' : '');
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function storeGet(store, key) {
+    try { var raw = store.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function storeSet(store, key, val) {
+    try { store.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+  }
+  function storeDel(store, key) { try { store.removeItem(key); } catch (e) {} }
+
+  /* ── 아이콘 ─────────────────────────────────────────── */
+  var IC = {
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+    again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.6 5.7L4 15.5M4 20v-4.5h4.5"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg>',
+    shade: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a3.6 3.6 0 0 0 .5-7.2 5.2 5.2 0 0 0-9.9 1A3.2 3.2 0 0 0 7 18Z"/></svg>',
+    tip: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 14.2a5.5 5.5 0 1 1 6.4 0v1.3H6.8Z"/><path d="M8 18h4"/></svg>',
+    warn: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8l7.6 13.4H2.4Z"/><path d="M10 8v4M10 14.4v.2"/></svg>',
+    info: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.1v.2"/></svg>',
+    heart: '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 17.5S2 12.4 2 6.9A4 4 0 0 1 10 4.8 4 4 0 0 1 18 6.9c0 5.5-8 10.6-8 10.6Z"/></svg>',
+    leaf: '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17 2.5C9 2.5 3.8 6.6 3.8 12.3c0 1.4.4 2.6 1 3.6L3.6 18l2.3-1.4c1 .5 2.2.8 3.5.8 5.8 0 8.1-5.6 8.1-14.9V4.5L17 2.5Z"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>'
+  };
+
+  var SUN_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M18.7 5.3l-2 2M7.3 16.7l-2 2"/></svg>';
+  var SHADE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 18h11a3.7 3.7 0 0 0 .5-7.4 5.3 5.3 0 0 0-10.1 1A3.3 3.3 0 0 0 6.5 18Z"/></svg>';
+
+  /* ── 7스텝 정의 ─────────────────────────────────────── */
+  var STEPS = [
+    { key: 'company', label: 'Q1 · 같이하는 사람', tag: '함께하는 사람', multi: true, min: 1,
+      title: '누구와 함께 텃밭을 가꾸나요?', sub: '여러 개 고를 수 있어요. 고른 조합에 맞춰 작물을 추천해 드려요.' },
+    { key: 'sun', label: 'Q2 · 햇빛양', tag: '햇빛', title: '하루에 해가 얼마나 드나요?', sub: '남쪽이 트인 정도를 생각해 보세요. 잎채소는 반나절 햇빛도 괜찮아요.' },
+    { key: 'visit', label: 'Q3 · 물 주기·방문', tag: '물·방문', title: '얼마나 자주 밭에 가나요?', sub: '물 주기와 방문 빈도에 맞는 작물을 골라 드려요.' },
+    { key: 'soil', label: 'Q4 · 토질', tag: '토질', title: '흙은 어떤 편인가요?', sub: '손에 쥐었을 때 모래 같으면 사질토, 뭉쳐지고 찰흙 같으면 점토예요.' },
+    { key: 'favs', label: 'Q5 · 좋아하는 작물', tag: '좋아하는 작물', multi: true, max: 3,
+      title: '특별히 좋아하는 작물이 있나요?', sub: '최대 3개까지 고를 수 있어요. 안 골라도 괜찮아요(0개 가능).' },
+    { key: 'area', label: 'Q6 · 밭 평수', tag: '밭 평수', title: '밭은 몇 평 정도인가요?', sub: '1평은 약 3.3㎡예요. 평수에 맞춰 작물 수와 추천 수량을 조절해요.' },
+    { key: 'south', label: 'Q7 · 남쪽 방향', tag: '남쪽 방향', title: '밭에서 남쪽(해가 드는 쪽)은 어디인가요?', sub: '밭을 위에서 내려다본 지도예요. 남쪽 방향을 고르면 키 작은 작물은 남쪽에, 키 큰 작물은 북쪽에 배치해 드려요.' }
+  ];
+
+  var DEFAULT_ANSWERS = function () {
+    return { company: [], sun: null, visit: null, soil: null, favs: [], area: null, south: null };
+  };
+
+  var state = {
+    tab: 'diagnose',
+    mode: 'wizard',
+    step: 0,
+    answers: DEFAULT_ANSWERS(),
+    season: 'ss',
+    focusCrop: null,
+    lib: { q: '', season: 'all', tier: 'all', sun: 'all' },
+    sheetId: null
+  };
+  var autoTimer = null;
+  var toastTimer = null;
+  var lastCopyText = '';
+
+  function saveState() {
+    storeSet(window.localStorage, LS_KEY, {
+      answers: state.answers,
+      mode: state.mode,
+      step: state.step,
+      season: state.season,
+      tab: state.tab
+    });
+  }
+  function isComplete(a) {
+    return !!(a && Array.isArray(a.company) && a.company.length >= 1 && a.sun && a.visit && a.soil && a.area && a.south);
+  }
+  function sanitizeAnswers(raw) {
+    var a = DEFAULT_ANSWERS();
+    if (!raw || typeof raw !== 'object') return a;
+    if (Array.isArray(raw.company)) a.company = raw.company.filter(function (id) { return !!COMPANY_BY_ID[id]; });
+    if (SUN_BY_ID[raw.sun]) a.sun = raw.sun;
+    if (VISIT_BY_ID[raw.visit]) a.visit = raw.visit;
+    if (SOIL_BY_ID[raw.soil]) a.soil = raw.soil;
+    if (Array.isArray(raw.favs)) {
+      var seen = {};
+      a.favs = raw.favs.filter(function (id) { if (!CROP_BY_ID[id] || seen[id]) return false; seen[id] = true; return true; }).slice(0, 3);
+    }
+    if (AREA_BY_ID[raw.area]) a.area = raw.area;
+    if (SOUTH_BY_ID[raw.south]) a.south = raw.south;
+    return a;
+  }
+  function stepValid(i) {
+    var a = state.answers;
+    switch (i) {
+      case 0: return a.company.length >= 1;
+      case 1: return !!a.sun;
+      case 2: return !!a.visit;
+      case 3: return !!a.soil;
+      case 4: return a.favs.length <= 3;
+      case 5: return !!a.area;
+      case 6: return !!a.south;
+      default: return false;
+    }
+  }
+
+  /* ============================================================
+     추천 알고리즘
+     ============================================================ */
+  var BASE = 30;
+
+  function sunScore(c, sun) {
+    if (sun === 'full') return c.sun === 'full' ? 14 : c.sun === 'half' ? 9 : 4;
+    if (sun === 'half') return c.sun === 'full' ? -6 : c.sun === 'half' ? 14 : 13;
+    return c.sun === 'full' ? -34 : c.sun === 'half' ? 2 : 16; /* shade */
+  }
+  function waterScore(c, visit) {
+    if (visit === 'frequent') return c.water === 3 ? 10 : c.water === 2 ? 7 : 5;
+    if (visit === 'weekly') return c.water === 3 ? -4 : c.water === 2 ? 12 : 9;
+    return c.water === 3 ? -30 : c.water === 2 ? -4 : 18; /* rare */
+  }
+  function soilScore(c, soil) {
+    if (soil === 'unknown') return 0;
+    if (c.soilAvoid.indexOf(soil) >= 0) return -18;
+    if (c.soilLike.indexOf(soil) >= 0) return 12;
+    return 2;
+  }
+  function peopleScore(c, a) {
+    var s = 0, co = a.company;
+    if (co.indexOf('kids') >= 0) s += (c.kid - 1) * 5;
+    if (co.indexOf('senior') >= 0) s += (c.senior - 1) * 5;
+    if (co.indexOf('friends') >= 0) s += (c.share - 1) * 4;
+    if (co.indexOf('pets') >= 0) s += c.petSafe ? 9 : -22;
+    if (co.indexOf('alone') >= 0) s += (c.easy - 2) * 4;
+    return s;
+  }
+  function baseScore(c, a) {
+    var s = BASE + sunScore(c, a.sun) + waterScore(c, a.visit) + soilScore(c, a.soil) + peopleScore(c, a);
+    if (a.favs.indexOf(c.id) >= 0) s += 70;
+    return s;
+  }
+  /* 좋아하지 않는 작물에 대한 하드 필터: 반려동물 독성 / 그늘에 해 6시간 필요 / 격주 방문에 물 많이 필요 */
+  function isForcedOut(c, a) {
+    if (a.company.indexOf('pets') >= 0 && !c.petSafe) return true;
+    if (a.sun === 'shade' && c.sun === 'full') return true;
+    if (a.visit === 'rare' && c.water === 3) return true;
+    return false;
+  }
+
+  function buildReasons(c, a, chosen) {
+    var R = [];
+    var co = a.company;
+    var people = [];
+    if (a.favs.indexOf(c.id) >= 0) R.push('직접 고르신 좋아하는 작물이라 우선 넣었어요');
+    if (co.indexOf('kids') >= 0 && c.kid >= 2) people.push(c.kid === 3 ? '아이와 수확·관찰하며 놀기 좋은 작물이에요' : '아이와 함께 키우기 좋은 작물이에요');
+    if (co.indexOf('senior') >= 0 && c.senior >= 2) people.push('익숙한 김장·쌈·양념 채소라 어르신과 키우기 좋아요');
+    if (co.indexOf('friends') >= 0 && c.share >= 2) people.push('수확이 넉넉해 친구·이웃과 나누기 좋아요');
+    if (co.indexOf('pets') >= 0 && c.petSafe) people.push('반려동물이 실수로 먹어도 위험하지 않은 작물이에요');
+    if (co.indexOf('alone') >= 0 && c.easy >= 3) people.push('혼자서도 손이 덜 가는 쉬운 작물이에요');
+    R = R.concat(people);
+
+    if (a.sun === 'full') {
+      if (c.sun === 'full') R.push('하루 6시간 넘게 해가 드는 밭에 딱 맞아요');
+      else if (c.sun === 'half') R.push('햇빛이 넉넉해 잘 자라요');
+      else R.push('해가 넘치는 밭에서도 잘 자라요');
+    } else if (a.sun === 'half') {
+      if (c.sun === 'half') R.push('반나절 3~5시간 햇빛에서도 충분해요');
+      else if (c.sun === 'shade') R.push('반나절 햇빛이면 넉넉해요');
+      else R.push('해가 조금 부족할 수 있어 가장 밝은 자리에 두세요');
+    } else {
+      if (c.sun === 'shade') R.push('그늘 많은 밭에서도 잘 버텨요');
+      else if (c.sun === 'half') R.push('반음지에서도 자라는 편이에요');
+      else R.push('그늘이 많아 열매는 적을 수 있어요(잎·뿌리 위주로)');
+    }
+
+    if (a.soil === 'loam') R.push('일반 텃밭 흙(양토)에서 무난하게 잘 자라요');
+    else if (a.soil === 'sandy') {
+      if (c.soilLike.indexOf('sandy') >= 0) R.push('배수 좋은 사질토에서 뿌리가 잘 자라요');
+      else if (c.soilAvoid.indexOf('sandy') >= 0) R.push('사질토는 물이 빨리 마르니 물 주기를 더 챙겨 주세요');
+      else R.push('물 빠짐이 좋은 흙이라 뿌리 건강에 좋아요');
+    } else if (a.soil === 'clay') {
+      if (c.soilLike.indexOf('clay') >= 0) R.push('물을 머금는 점토에서 잘 자라는 편이에요');
+      else if (c.soilAvoid.indexOf('clay') >= 0) R.push('점토는 물 빠짐이 느려 두둑을 높여야 해요');
+      else R.push('점토라면 퇴비를 넉넉히 섞어 흙을 부드럽게 해 주세요');
+    }
+
+    var comp = chosen.filter(function (o) { return o.id !== c.id && c.companions.indexOf(o.id) >= 0; });
+    if (comp.length) R.push(comp.slice(0, 2).map(function (o) { return o.name; }).join('·') + ' 옆에 두면 서로 좋아요');
+
+    if (a.visit === 'frequent') {
+      if (c.water === 3) R.push('물을 자주 주는 편이라 물 좋아하는 작물과 잘 맞아요');
+      else if (c.water === 2) R.push('주 3회 물 주기면 충분해요');
+      else R.push('물을 아껴도 되는 작물이라 관리가 쉽죠');
+    } else if (a.visit === 'weekly') {
+      if (c.water === 2) R.push('주 1~2회 물 주기로 충분해요');
+      else if (c.water === 1) R.push('주 1~2회 물 주기로도 충분해요');
+      else R.push('물을 좋아해 주말에 흙에 대고 듬뿍 줘야 해요');
+    } else {
+      if (c.water === 1) R.push('가뭄을 잘 견뎌 격주 방문에도 잘 살아요');
+      else if (c.water === 2) R.push('물을 아껴 주면 격주 방문에도 버틸 수 있어요');
+      else R.push('물을 자주 줘야 해서 격주 방문이면 부담돼요');
+    }
+
+    return R.slice(0, 6);
+  }
+
+  function buildCautions(c, a, chosen) {
+    var C = [];
+    var co = a.company;
+    if (co.indexOf('pets') >= 0 && !c.petSafe) C.push('반려동물(강아지·고양이)에게 독성이 있는 작물이에요. 꼭 울타리 안쪽에 심고, 함께하는 동물이 먹지 않게 해 주세요.');
+    if (a.sun === 'shade' && c.sun === 'full') C.push('하루 6시간 이상 해가 필요한 작물이라 그늘에서는 열매가 잘 맺지 않을 수 있어요. 가장 밝은 자리에 두세요.');
+    if (a.visit === 'rare' && c.water === 3) C.push('물을 자주 줘야 해요. 격주 방문이라면 짚·비닐 멀칭과 물저장 용기를 준비하세요.');
+    if (a.soil === 'clay' && c.soilAvoid.indexOf('clay') >= 0) C.push('물 빠짐이 느린 점토가 싫은 작물이에요. 두둑을 높이고 퇴비·모래를 섞어 주세요.');
+    if (c.family === '가지과' && chosen.filter(function (o) { return o.family === '가지과'; }).length >= 2) {
+      C.push('가지과 작물이 한 밭에 2종 이상 있어요. 같은 자리에 연달아 심지 말고 2~3년 돌려심기하세요.');
+    }
+    var en = chosen.filter(function (o) { return o.id !== c.id && c.enemies.indexOf(o.id) >= 0; });
+    if (en.length) { var enNames = en.slice(0, 2).map(function (o) { return o.name; }); C.push(enNames.join('·') + josaGwaWa(enNames[enNames.length - 1]) + '는 이웃으로 떨어뜨려 심는 게 좋아요.'); }
+    C.push(c.caution);
+    return C;
+  }
+
+  function recommend(a, season) {
+    var area = AREA_BY_ID[a.area];
+    var need = area.crops;
+    var pool0 = CROPS.filter(function (c) { return c.seasons.indexOf(season) >= 0; });
+    var favIn = pool0.filter(function (c) { return a.favs.indexOf(c.id) >= 0; });
+    var favMissing = a.favs.filter(function (id) {
+      var c = CROP_BY_ID[id];
+      return c && c.seasons.indexOf(season) < 0;
+    });
+    var nonFav = pool0.filter(function (c) { return a.favs.indexOf(c.id) < 0; });
+    var pets = a.company.indexOf('pets') >= 0;
+
+    function eligible(relaxShade, relaxRare, relaxPets) {
+      return nonFav.filter(function (c) {
+        if (!relaxPets && pets && !c.petSafe) return false;
+        if (!relaxShade && a.sun === 'shade' && c.sun === 'full') return false;
+        if (!relaxRare && a.visit === 'rare' && c.water === 3) return false;
+        return true;
+      });
+    }
+    var relaxShade = false, relaxRare = false, relaxPets = false;
+    if (favIn.length + eligible(relaxShade, relaxRare, relaxPets).length < need) relaxShade = true;
+    if (favIn.length + eligible(relaxShade, relaxRare, relaxPets).length < need) relaxRare = true;
+    if (favIn.length + eligible(relaxShade, relaxRare, relaxPets).length < need) relaxPets = true; /* 최후의 수단 */
+    var pool = eligible(relaxShade, relaxRare, relaxPets);
+
+    var picked = [];
+    var scoreMap = {};
+    favIn.forEach(function (c) {
+      var sc = baseScore(c, a) + 100;
+      picked.push(c);
+      scoreMap[c.id] = sc;
+    });
+    var nightCount = picked.filter(function (c) { return c.family === '가지과'; }).length;
+    var remaining = pool.slice();
+
+    function dynScore(c) {
+      var s = baseScore(c, a);
+      picked.forEach(function (p) {
+        if (p.id === c.id) return;
+        if (c.companions.indexOf(p.id) >= 0) s += 7;
+        if (c.enemies.indexOf(p.id) >= 0) s -= 8;
+      });
+      if (c.family === '가지과') s -= nightCount * 14;
+      return s;
+    }
+
+    while (picked.length < need && remaining.length) {
+      var cands = remaining;
+      if (nightCount >= 2) {
+        var nonNight = remaining.filter(function (c) { return c.family !== '가지과'; });
+        if (nonNight.length) cands = nonNight;
+      }
+      var bestI = -1, bestS = -Infinity;
+      for (var i = 0; i < cands.length; i++) {
+        var c = cands[i];
+        var s = dynScore(c);
+        if (s > bestS + 1e-9) { bestS = s; bestI = i; }
+        else if (Math.abs(s - bestS) <= 1e-9) {
+          var cur = cands[bestI];
+          if (c.easy > cur.easy || (c.easy === cur.easy && CROP_ORDER[c.id] < CROP_ORDER[cur.id])) bestI = i;
+        }
+      }
+      var chosenC = cands[bestI];
+      picked.push(chosenC);
+      scoreMap[chosenC.id] = dynScore(chosenC);
+      if (chosenC.family === '가지과') nightCount++;
+      remaining.splice(remaining.indexOf(chosenC), 1);
+    }
+
+    var chosen = picked.slice();
+    var sorted = chosen.slice().sort(function (x, y) {
+      if (y.heightCm !== x.heightCm) return y.heightCm - x.heightCm;
+      var sx = scoreMap[x.id] || 0, sy = scoreMap[y.id] || 0;
+      if (sy !== sx) return sy - sx;
+      return CROP_ORDER[x.id] - CROP_ORDER[y.id];
+    });
+
+    var synergyPairs = [], enemyPairs = [];
+    for (var i = 0; i < chosen.length; i++) {
+      for (var j = i + 1; j < chosen.length; j++) {
+        var A = chosen[i], B = chosen[j];
+        if (A.companions.indexOf(B.id) >= 0 || B.companions.indexOf(A.id) >= 0) synergyPairs.push({ a: A, b: B });
+        if (A.enemies.indexOf(B.id) >= 0 || B.enemies.indexOf(A.id) >= 0) enemyPairs.push({ a: A, b: B });
+      }
+    }
+
+    var crops = sorted.map(function (c, idx) {
+      var tier = tierOf(c);
+      return {
+        c: c,
+        id: c.id,
+        num: idx + 1,
+        tier: tier,
+        score: Math.round(scoreMap[c.id] || 0),
+        qty: c.qty[a.area],
+        unit: c.unit,
+        qtyNote: c.qtyNote || '',
+        fav: a.favs.indexOf(c.id) >= 0,
+        reasons: buildReasons(c, a, chosen),
+        cautions: buildCautions(c, a, chosen),
+        companionsIn: chosen.filter(function (o) { return o.id !== c.id && c.companions.indexOf(o.id) >= 0; }),
+        enemiesIn: chosen.filter(function (o) { return o.id !== c.id && c.enemies.indexOf(o.id) >= 0; })
+      };
+    });
+
+    return {
+      season: season,
+      area: a.area,
+      crops: crops,
+      chosenIds: chosen.map(function (c) { return c.id; }),
+      favMissing: favMissing,
+      favMissingNames: namesOfIds(favMissing),
+      synergyPairs: synergyPairs,
+      enemyPairs: enemyPairs,
+      nightshadeCount: chosen.filter(function (c) { return c.family === '가지과'; }).length,
+      relaxed: { shade: relaxShade, rare: relaxRare, pets: relaxPets },
+      need: need
+    };
+  }
+
+  /* ============================================================
+     배치도 (동서남북 회전 + 키 순 배치 + 구획 타일)
+     ============================================================ */
+  function mapCell(r, c, rows, cols, south) {
+    if (south === 'down') return { vr: r, vc: c };
+    if (south === 'up') return { vr: rows - 1 - r, vc: cols - 1 - c };
+    if (south === 'left') return { vr: c, vc: rows - 1 - r };
+    return { vr: cols - 1 - c, vc: r }; /* right: 반시계 90도 */
+  }
+  function visualDims(rows, cols, south) {
+    return (south === 'left' || south === 'right') ? { vRows: cols, vCols: rows } : { vRows: rows, vCols: cols };
+  }
+
+  function buildLayout(a, season) {
+    var rec = recommend(a, season);
+    var area = AREA_BY_ID[a.area];
+    var rows = area.rows, cols = area.cols;
+    var cells = rows * cols;
+    var list = rec.crops; /* 이미 키 큰 순(내림차순) */
+    var n = list.length;
+    var w = list.map(function (it) {
+      return it.tier === 'tall' ? 1.35 : it.tier === 'mid' ? 1.05 : 0.95;
+    });
+    var sumW = w.reduce(function (s, v) { return s + v; }, 0);
+    var quotas = w.map(function (v) { return Math.max(1, Math.floor(cells * v / sumW)); });
+    var sumQ = quotas.reduce(function (s, v) { return s + v; }, 0);
+    while (sumQ > cells) {
+      var big = -1;
+      for (var i = 0; i < n; i++) if (quotas[i] > 1 && (big < 0 || quotas[i] > quotas[big])) big = i;
+      quotas[big]--; sumQ--;
+    }
+    while (sumQ < cells) {
+      var best = -1, bestF = -Infinity;
+      for (var k = 0; k < n; k++) {
+        var f = cells * w[k] / sumW - quotas[k];
+        if (f > bestF + 1e-9) { bestF = f; best = k; }
+      }
+      quotas[best]++; sumQ++;
+    }
+    var tiles = [];
+    var idx = 0;
+    for (var ci = 0; ci < n; ci++) {
+      for (var q = 0; q < quotas[ci]; q++) {
+        var r = Math.floor(idx / cols), c = idx % cols;
+        var v = mapCell(r, c, rows, cols, a.south);
+        tiles.push({
+          idx: idx, num: list[ci].num, cropId: list[ci].c.id,
+          r: r, c: c, vr: v.vr, vc: v.vc,
+          heightCm: list[ci].c.heightCm, tier: list[ci].tier
+        });
+        idx++;
+      }
+    }
+    var dims = visualDims(rows, cols, a.south);
+    return {
+      season: season, rec: rec, list: list, quotas: quotas, tiles: tiles,
+      rows: rows, cols: cols, vRows: dims.vRows, vCols: dims.vCols, cells: cells,
+      south: a.south, orient: ORIENT[a.south]
+    };
+  }
+
+  function buildSummaryText(a) {
+    var lines = [];
+    lines.push('🌱 꼬마농부네 하우스 — 1년 텃밭 작물 처방 & 배치도');
+    lines.push('함께: ' + a.company.map(function (id) { return COMPANY_BY_ID[id].label; }).join(', '));
+    lines.push('햇빛: ' + SUN_BY_ID[a.sun].label + ' | 물·방문: ' + VISIT_BY_ID[a.visit].label + ' | 흙: ' + SOIL_BY_ID[a.soil].label);
+    lines.push('밭: ' + AREA_BY_ID[a.area].label + ' | 남쪽: ' + SOUTH_BY_ID[a.south].label);
+    if (a.favs.length) lines.push('좋아하는 작물: ' + namesOfIds(a.favs).join(', '));
+    lines.push('');
+
+    ['ss', 'aw'].forEach(function (season) {
+      var lay = buildLayout(a, season);
+      var rec = lay.rec;
+      lines.push('■ ' + (season === 'ss' ? '봄·여름 (1기작)' : '가을·겨울 (2기작·김장·월동)') + ' · ' + rec.crops.length + '종');
+      if (rec.favMissing.length) {
+        lines.push('  · 좋아하는 ' + rec.favMissingNames.join(', ') + josaEunNeun(rec.favMissingNames[rec.favMissingNames.length - 1]) + ' ' + (season === 'ss' ? '가을·겨울' : '봄·여름') + ' 작물이라 다른 계절 탭에서 확인해요.');
+      }
+      lines.push('  배치(북쪽 그늘 → 남쪽 해): ' + rec.crops.map(function (it) {
+        return it.num + ' ' + it.c.name + '(' + it.qty + it.unit + ')';
+      }).join(' → '));
+      rec.crops.forEach(function (it) {
+        lines.push('  ' + it.num + '. ' + it.c.name + ' · ' + TIER_SHORT[it.tier] + ' ' + it.c.heightCm + 'cm · ' + it.qty + it.unit + (it.qtyNote ? ' (' + it.qtyNote + ')' : ''));
+        lines.push('     왜: ' + it.reasons.slice(0, 2).join(' / '));
+        lines.push('     파종·모종: ' + it.c.sow[season] + ' | 수확: ' + it.c.harvest[season]);
+      });
+      if (rec.synergyPairs.length) lines.push('  💚 동반: ' + rec.synergyPairs.map(function (p) { return p.a.name + '+' + p.b.name; }).join(', '));
+      if (rec.enemyPairs.length) lines.push('  ⚠️ 떨어뜨리기: ' + rec.enemyPairs.map(function (p) { return p.a.name + '×' + p.b.name; }).join(', '));
+      lines.push('');
+    });
+    lines.push('※ 품종·지역에 따라 파종·수확 시기는 1~2주 차이가 날 수 있어요.');
+    lines.push('※ 개인정보 수집·외부 전송 없음 · 꼬마농부네 하우스 무료 배포');
+    return lines.join('\n');
+  }
+
+  /* ============================================================
+     화면 렌더링 — 마법사
+     ============================================================ */
+  function optHTML(key, val, icon, title, desc, pressed) {
+    return '<button type="button" class="opt" data-key="' + key + '" data-val="' + val + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">'
+      + '<span class="optIcon" aria-hidden="true">' + optArt(icon) + '</span>'
+      + '<span class="optText"><span class="optT">' + title + '</span><span class="optD">' + desc + '</span></span>'
+      + '<span class="optCheck" aria-hidden="true">' + IC.check + '</span></button>';
+  }
+
+  function compassDialSVG(sel) {
+    var sunPos = { up: [60, 15], down: [60, 105], left: [15, 60], right: [105, 60] };
+    var arrow = '';
+    if (sel) {
+      var s = sunPos[sel];
+      var dx = 60 - s[0], dy = 60 - s[1];
+      var len = Math.sqrt(dx * dx + dy * dy);
+      var ux = dx / len, uy = dy / len;
+      var x1 = s[0] + ux * 17, y1 = s[1] + uy * 17;
+      var x2 = 60 - ux * 34, y2 = 60 - uy * 34;
+      var px = -uy, py = ux;
+      arrow = '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" stroke="#E07A1F" stroke-width="4" stroke-linecap="round"/>'
+        + '<path d="M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'l' + (-ux * 9 + px * 6).toFixed(1) + ' ' + (-uy * 9 + py * 6).toFixed(1) + 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'l' + (-ux * 9 - px * 6).toFixed(1) + ' ' + (-uy * 9 - py * 6).toFixed(1) + '" stroke="#E07A1F" stroke-width="4" stroke-linecap="round"/>';
+    }
+    var sp = sel ? sunPos[sel] : [60, 105];
+    var sunSvg = '<g transform="translate(' + sp[0] + ' ' + sp[1] + ')"' + (sel ? '' : ' opacity=".38"') + '>'
+      + '<circle r="8" fill="#F3C64B"/>'
+      + '<g stroke="#E5A92E" stroke-width="2.2" stroke-linecap="round"><path d="M0 -10v-3M0 10v3M-10 0h-3M10 0h3M-7 -7l-2 -2M7 7l2 2M7 -7l2 -2M-7 7l-2 2"/></g></g>';
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">'
+      + '<circle cx="60" cy="60" r="52" fill="var(--paper2)" stroke="var(--line2)" stroke-width="2" stroke-dasharray="4 5"/>'
+      + '<rect x="35" y="35" width="50" height="50" rx="12" fill="#C9A06B"/>'
+      + '<path d="M42 56h36M42 66h36M52 35v50M68 35v50" stroke="#A57C4E" stroke-width="1.8" opacity=".7"/>'
+      + '<path d="M60 58V44" stroke="#3E7F4E" stroke-width="3" stroke-linecap="round"/>'
+      + '<path d="M60 50c-6 0-9-4-9-9 6 0 9 4 9 9ZM60 47c6 0 9-4 9-9-6 0-9 4-9 9Z" fill="#5BA563"/>'
+      + arrow + sunSvg
+      + '</svg>';
+  }
+
+  function compassPickHTML(sel) {
+    function btn(id, pos, cls, arrow, txt) {
+      var o = SOUTH_BY_ID[id];
+      return '<button type="button" class="compassOpt ' + pos + '" data-key="south" data-val="' + id + '" aria-pressed="' + (sel === id ? 'true' : 'false') + '" aria-label="' + o.label + '">'
+        + '<span class="cArr" aria-hidden="true">' + arrow + '</span><span class="cTxt"><b>' + txt + '</b><span>이 남쪽</span></span></button>';
+    }
+    return '<div class="compassPick" id="compassPick" role="group" aria-label="남쪽 방향 고르기">'
+      + btn('up', 'cTop', '', '↑', '위쪽')
+      + btn('left', 'cLeft', '', '←', '왼쪽')
+      + '<div class="compassDial">' + compassDialSVG(sel) + '</div>'
+      + btn('right', 'cRight', '', '→', '오른쪽')
+      + btn('down', 'cBottom', '', '↓', '아래쪽')
+      + '</div>'
+      + '<p class="stepHint">' + IC.info + '<span>가운데 밭을 위에서 내려다본 그림이에요. 해(☀)가 드는 쪽을 고르면 돼요.</span></p>';
+  }
+
+  function renderWizard() {
+    var step = state.step;
+    var a = state.answers;
+    var S = STEPS[step];
+
+    $('#progLabel').textContent = S.label;
+    $('#progCount').textContent = (step + 1) + ' / ' + STEPS.length;
+    var bar = $('#progBar');
+    var seg = '';
+    for (var i = 0; i < STEPS.length; i++) {
+      seg += '<span class="progSeg' + (i < step ? ' done' : i === step ? ' now' : '') + '"></span>';
+    }
+    bar.innerHTML = seg;
+
+    var prev = $('#prevBtn'), next = $('#nextBtn');
+    prev.style.visibility = step === 0 ? 'hidden' : 'visible';
+    next.disabled = !stepValid(step);
+    next.textContent = step === STEPS.length - 1 ? '결과 보기 →' : '다음 →';
+
+    var head = '<header class="stepHead"><div class="stepTagRow"><span class="stepQ">Q' + (step + 1) + '</span><span class="stepTag">' + S.tag + '</span></div>'
+      + '<h2 id="stepTitle" class="stepTitle">' + S.title + '</h2><p class="stepSub">' + S.sub + '</p></header>';
+    var body = '';
+
+    if (step === 0) {
+      body += '<div class="opts" role="group" aria-label="같이하는 사람">';
+      COMPANIES.forEach(function (c) {
+        var pressed = a.company.indexOf(c.id) >= 0;
+        body += '<button type="button" class="opt" data-key="company" data-val="' + c.id + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">'
+          + '<span class="optIcon" aria-hidden="true">' + optArt(c.icon) + '</span>'
+          + '<span class="optText"><span class="optT">' + c.label + '</span><span class="optD">' + c.desc + '</span></span>'
+          + '<span class="optCheck" aria-hidden="true">' + IC.check + '</span></button>';
+      });
+      body += '</div><p class="stepHint">' + IC.info + '<span>여러 개 선택할 수 있어요 · 최소 1개 이상 골라 주세요</span></p>';
+    } else if (step === 1) {
+      body += '<div class="opts" role="group" aria-label="햇빛양">';
+      SUN_OPTS.forEach(function (o) { body += optHTML('sun', o.id, o.icon, o.label, o.desc, a.sun === o.id); });
+      body += '</div>';
+    } else if (step === 2) {
+      body += '<div class="opts" role="group" aria-label="물 주기와 방문 빈도">';
+      VISIT_OPTS.forEach(function (o) { body += optHTML('visit', o.id, o.icon, o.label, o.desc, a.visit === o.id); });
+      body += '</div>';
+    } else if (step === 3) {
+      body += '<div class="opts" role="group" aria-label="토질">';
+      SOIL_OPTS.forEach(function (o) { body += optHTML('soil', o.id, o.icon, o.label, o.desc, a.soil === o.id); });
+      body += '</div>';
+    } else if (step === 4) {
+      body += '<div class="favTop"><span class="favCount" id="favCount">' + a.favs.length + ' / 3 선택</span><span class="favHint">0~3개 선택 가능 · 안 골라도 괜찮아요</span></div>';
+      body += '<div class="favGrid" role="group" aria-label="좋아하는 작물 고르기">';
+      CROPS.forEach(function (c) {
+        var pressed = a.favs.indexOf(c.id) >= 0;
+        body += '<button type="button" class="favBtn" data-key="favs" data-val="' + c.id + '" aria-pressed="' + (pressed ? 'true' : 'false') + '" style="--tc:' + c.color + '">'
+          + '<span class="favArt" aria-hidden="true">' + cropArt(c.id) + '</span><span class="favName">' + c.name + '</span>'
+          + '<span class="favCheck" aria-hidden="true">' + IC.check + '</span></button>';
+      });
+      body += '</div><p class="stepHint">' + IC.heart + '<span>고른 작물은 그 계절 추천에서 가장 먼저 포함돼요.</span></p>';
+    } else if (step === 5) {
+      body += '<div class="opts" role="group" aria-label="밭 평수">';
+      AREA_OPTS.forEach(function (o) { body += optHTML('area', o.id, o.icon, o.label, o.desc, a.area === o.id); });
+      body += '</div><p class="stepHint">' + IC.grid + '<span>1~2평 5종 · 3~5평 7종 · 6~10평 9종 · 10평+ 12종으로 자동 조절돼요.</span></p>';
+    } else if (step === 6) {
+      body += compassPickHTML(a.south);
+    }
+
+    var card = $('#stepCard');
+    card.setAttribute('data-step', String(step));
+    card.innerHTML = head + body;
+  }
+
+  function clearAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  }
+
+  function scheduleNext(fromStep) {
+    clearAuto();
+    autoTimer = setTimeout(function () {
+      autoTimer = null;
+      if (state.mode === 'wizard' && state.step === fromStep) nextStep();
+    }, 340);
+  }
+
+  function updateNav() {
+    var step = state.step;
+    $('#nextBtn').disabled = !stepValid(step);
+    $('#nextBtn').textContent = step === STEPS.length - 1 ? '결과 보기 →' : '다음 →';
+  }
+
+  function nextStep() {
+    clearAuto();
+    if (state.mode !== 'wizard') return;
+    if (!stepValid(state.step)) return;
+    if (state.step < STEPS.length - 1) {
+      state.step++;
+      saveState();
+      renderWizard();
+      scrollTop();
+    } else {
+      finishDiagnosis();
+    }
+  }
+
+  function prevStep() {
+    clearAuto();
+    if (state.step <= 0) return;
+    state.step--;
+    saveState();
+    renderWizard();
+    scrollTop();
+  }
+
+  function finishDiagnosis() {
+    if (!isComplete(state.answers)) return;
+    state.mode = 'result';
+    state.focusCrop = null;
+    state.season = 'ss';
+    saveState();
+    renderAll();
+    scrollTop();
+  }
+
+  function scrollTop() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ============================================================
+     결과 화면
+     ============================================================ */
+  function orientName(south) { return SOUTH_BY_ID[south] ? SOUTH_BY_ID[south].short : ''; }
+
+  function compassSVG(south) {
+    var o = ORIENT[south];
+    var pos = { top: [32, 8.5], right: [56.5, 33], bottom: [32, 59.5], left: [7.5, 33] };
+    var labels = '';
+    ['top', 'right', 'bottom', 'left'].forEach(function (side) {
+      var d = o[side];
+      var p = pos[side];
+      if (d === 'S') labels += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="#F3C64B"/>';
+      labels += '<text x="' + p[0] + '" y="' + (p[1] + 3.4) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="' + (d === 'S' ? '#3B2A08' : 'var(--ink2)') + '">' + d + '</text>';
+    });
+    return '<svg class="compassSvg" viewBox="0 0 64 64" role="img" aria-label="나침반: 남쪽이 ' + orientName(south) + '">'
+      + '<circle cx="32" cy="32" r="25" fill="var(--paper2)" stroke="var(--line2)" stroke-width="1.6"/>'
+      + '<circle cx="32" cy="32" r="19" fill="none" stroke="var(--line2)" stroke-width="1" stroke-dasharray="2 3"/>'
+      + '<g transform="rotate(' + o.deg + ' 32 32)">'
+      + '<path d="M32 12L36.5 32L32 29.5L27.5 32Z" fill="#E0532E"/>'
+      + '<path d="M32 52L27.5 32L32 34.5L36.5 32Z" fill="#9BB7AA"/>'
+      + '<circle cx="32" cy="32" r="3" fill="var(--paper)" stroke="var(--line2)" stroke-width="1.4"/>'
+      + '</g>' + labels + '</svg>';
+  }
+
+  function edgeHTML(pos, dir) {
+    var horizontal = pos === 'top' || pos === 'bottom';
+    var arrow = pos === 'top' ? '↓' : pos === 'bottom' ? '↑' : pos === 'left' ? '→' : '←';
+    var cls = 'edge edge-' + pos + (dir === 'S' ? ' edgeSouth' : dir === 'N' ? ' edgeNorth' : ' edgeEW');
+    var inner;
+    if (dir === 'S') {
+      inner = '<span class="eIco">' + SUN_ICO + '</span>'
+        + '<span class="eTxt"><b class="eName">남쪽 <i>S</i></b><span class="eHint eHintLong">해 앞 · 키 작은 작물</span><span class="eHint eHintSide">해 앞</span></span>'
+        + '<span class="eArrow" aria-hidden="true">' + arrow + '</span>';
+    } else if (dir === 'N') {
+      inner = '<span class="eIco">' + SHADE_ICO + '</span>'
+        + '<span class="eTxt"><b class="eName">북쪽 <i>N</i></b><span class="eHint eHintLong">그늘 · 키 큰 작물</span><span class="eHint eHintSide">그늘</span></span>';
+    } else {
+      inner = '<span class="eTxt"><b class="eName">' + DIR_NAMES[dir] + ' <i>' + DIR_EN[dir] + '</i></b></span>';
+    }
+    return '<div class="' + cls + '" data-edge="' + pos + '" data-dir="' + dir + '" aria-label="배치도 ' + pos + '쪽: ' + DIR_NAMES[dir] + '">' + inner + '</div>';
+  }
+
+  function plotCardHTML(lay, a) {
+    var rec = lay.rec;
+    var south = a.south;
+    var o = lay.orient;
+    var tileByCoord = {};
+    lay.tiles.forEach(function (t) { tileByCoord[t.vr + '_' + t.vc] = t; });
+    var gridStyle = 'grid-template-columns:repeat(' + lay.vCols + ',minmax(0,1fr));';
+    var tilesHTML = '';
+    for (var vr = 0; vr < lay.vRows; vr++) {
+      for (var vc = 0; vc < lay.vCols; vc++) {
+        var t = tileByCoord[vr + '_' + vc];
+        if (!t) continue;
+        var it = rec.crops[t.num - 1];
+        var c = it.c;
+        tilesHTML += '<button type="button" class="tile tile-' + t.tier + '" data-crop="' + c.id + '" data-num="' + t.num + '" data-r="' + t.r + '" data-c="' + t.c + '" data-vr="' + t.vr + '" data-vc="' + t.vc + '" data-height="' + c.heightCm + '"'
+          + ' style="--tc:' + c.color + '"'
+          + ' aria-label="' + t.num + '번 ' + c.name + ' — ' + TIER_LABEL[t.tier] + ' ' + c.heightCm + 'cm, 추천 ' + it.qty + it.unit + ' · 작물 카드로 이동">'
+          + '<span class="tileNum">' + t.num + '</span>'
+          + '<span class="tileArt" aria-hidden="true">' + cropArt(c.id) + '</span>'
+          + '</button>';
+      }
+    }
+
+    var synHTML = '';
+    if (rec.synergyPairs.length) {
+      synHTML += '<div class="legRow good"><span class="legK">💚 동반작물</span><span class="legV">'
+        + rec.synergyPairs.slice(0, 4).map(function (p) {
+          var aN = p.a.name, bN = p.b.name;
+          return '<span class="legPair">' + aN + ' + ' + bN + '</span>';
+        }).join('') + '</span></div>';
+    }
+    if (rec.enemyPairs.length) {
+      synHTML += '<div class="legRow bad"><span class="legK">⚠️ 떨어뜨리기</span><span class="legV">'
+        + rec.enemyPairs.slice(0, 4).map(function (p) {
+          return '<span class="legPair">' + p.a.name + ' × ' + p.b.name + '</span>';
+        }).join('') + '</span></div>';
+    }
+    if (rec.nightshadeCount >= 2) {
+      synHTML += '<div class="legRow warn"><span class="legK">🔁 돌려심기</span><span class="legV"><span class="legPair">가지과 ' + rec.nightshadeCount + '종 — 같은 자리에 연달아 심지 말고 2~3년 돌려심기</span></span></div>';
+    }
+    if (!synHTML) {
+      synHTML = '<div class="legRow neutral"><span class="legK">' + IC.leaf + ' 배치 팁</span><span class="legV"><span class="legPair">키 큰 작물은 북쪽(그늘)에 세워 남쪽 작물이 해를 가리지 않게 했어요</span></span></div>';
+    }
+
+    var legendHTML = rec.crops.map(function (it) {
+      return '<button type="button" class="legChip" data-crop="' + it.c.id + '" data-num="' + it.num + '" aria-label="' + it.num + '번 ' + it.c.name + ' 카드로 이동">'
+        + '<span class="legNum" style="--tc:' + it.c.color + '">' + it.num + '</span>'
+        + '<span class="legName">' + it.c.name + '</span>'
+        + '<span class="legQty">' + it.qty + it.unit + '</span></button>';
+    }).join('');
+
+    return '<section class="plotCard" aria-labelledby="plotTitle">'
+      + '<div class="plotHead">'
+      + '<div class="plotHeadTxt"><p class="plotKicker">동서남북 추천 배치도</p>'
+      + '<h3 id="plotTitle" class="plotTitle">남쪽은 <span class="hl">' + orientName(south) + '</span> — 키 작은 작물을 남쪽에!</h3></div>'
+      + compassSVG(south)
+      + '</div>'
+      + '<div class="plotStage" data-south="' + south + '" data-sunside="' + o.sunSide + '">'
+      + edgeHTML('top', o.top)
+      + edgeHTML('left', o.left)
+      + '<div class="plotCenter"><div class="plotGrid" role="group" aria-label="추천 배치 타일 그리드" style="' + gridStyle + '">' + tilesHTML + '</div></div>'
+      + edgeHTML('right', o.right)
+      + edgeHTML('bottom', o.bottom)
+      + '</div>'
+      + '<p class="plotExplain"><span class="exS">☀ 남쪽(' + orientName(south) + ') = 해 앞</span>엔 키 작은 작물, <span class="exN">⛅ 북쪽 = 그늘</span>엔 키 큰 작물(옥수수·토마토·오이 지주 등)을 놓았어요. 타일을 누르면 아래 카드로 이동해요.</p>'
+      + '<div class="plotLegend">' + synHTML + '</div>'
+      + '<div class="plotChips" role="group" aria-label="배치 작물 목록">' + legendHTML + '</div>'
+      + '</section>';
+  }
+
+  function cropCardHTML(it, season, areaId) {
+    var c = it.c;
+    var t = it.tier;
+    var why = it.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('');
+    var warn = it.cautions.map(function (r) { return '<li>' + r + '</li>'; }).join('');
+    var comp = '';
+    if (it.companionsIn.length) comp += '<span class="compChip good">💚 함께 심기 좋아요: ' + it.companionsIn.map(function (o) { return o.name; }).join(', ') + '</span>';
+    if (it.enemiesIn.length) comp += '<span class="compChip bad">⚠️ 떨어뜨려 심기: ' + it.enemiesIn.map(function (o) { return o.name; }).join(', ') + '</span>';
+    return '<article class="cropCard" id="crop-' + c.id + '" data-id="' + c.id + '" data-num="' + it.num + '" tabindex="-1" style="--tc:' + c.color + '">'
+      + '<div class="ccTop">'
+      + '<span class="ccNum" aria-hidden="true">' + it.num + '</span>'
+      + '<span class="ccArt" aria-hidden="true">' + cropArt(c.id) + '</span>'
+      + '<div class="ccTitleWrap">'
+      + '<h3 class="ccName">' + c.name + ' <span class="ccFamily">' + c.family + '</span></h3>'
+      + '<div class="ccTags">'
+      + '<span class="tag tagTier tier-' + t + '">' + TIER_LABEL[t] + ' · ' + c.heightCm + 'cm</span>'
+      + '<span class="tag">☀ ' + SUN_LABEL[c.sun] + '</span>'
+      + '<span class="tag">💧 ' + WATER_LABEL[c.water] + '</span>'
+      + (it.fav ? '<span class="tag tagFav">❤ 좋아하는 작물</span>' : '')
+      + '</div></div></div>'
+      + '<div class="ccQtyRow">'
+      + '<div class="ccQty"><span class="qtyK">추천 수량</span><b class="qtyV">' + it.qty + it.unit + '</b>' + (it.qtyNote ? '<span class="qtyNote">' + it.qtyNote + '</span>' : '') + '</div>'
+      + '<span class="qtyArea">' + areaShort(areaId) + ' 기준</span>'
+      + '</div>'
+      + '<div class="ccWhyWrap"><h4 class="ccH4">왜 추천했나요?</h4><ul class="whyList">' + why + '</ul></div>'
+      + '<div class="ccTiming">'
+      + '<div class="tm"><span>파종·모종</span><b>' + (c.sow[season] || '-') + '</b></div>'
+      + '<div class="tm"><span>수확</span><b>' + (c.harvest[season] || '-') + '</b></div>'
+      + '</div>'
+      + '<p class="ccTip"><span class="tipIco" aria-hidden="true">' + IC.tip + '</span><span><b>꿀팁</b> ' + c.tip + '</span></p>'
+      + '<div class="ccWarnWrap"><h4 class="ccH4">주의할 점</h4><ul class="warnList">' + warn + '</ul></div>'
+      + (comp ? '<div class="ccComp">' + comp + '</div>' : '')
+      + '</article>';
+  }
+
+  function seasonLeadText(season) {
+    if (season === 'ss') return '봄에 심어 여름까지 키우는 1기작 중심이에요. 8월 하순에는 상추·열무를 이어 심고, 김장배추·무 파종(8월 하순~9월 초)도 준비해요.';
+    return '가을·겨울 탭은 김장배추·무(8월 하순~9월 파종), 마늘·양파·딸기(10~11월 정식), 월동 시금치·쪽파를 담았어요. 봄·여름에 심은 가지과 자리에는 배추·무를 돌려심으세요.';
+  }
+
+  function seasonBodyHTML(lay, a) {
+    var season = lay.season;
+    var rec = lay.rec;
+    var area = AREA_BY_ID[a.area];
+    var note = '';
+    if (rec.favMissing.length) {
+      note = '<div class="seasonNote">' + IC.heart + '<span>좋아하는 <b>' + rec.favMissingNames.join(', ') + '</b>' + josaEunNeun(rec.favMissingNames[rec.favMissingNames.length - 1]) + ' ' + (season === 'ss' ? '가을·겨울' : '봄·여름') + ' 작물이에요. ' + (season === 'ss' ? '🍂 가을·겨울' : '🌱 봄·여름') + ' 탭에서 확인해 보세요.</span></div>';
+    }
+    var alert = '';
+    if (rec.relaxed.shade) alert = '<div class="seasonNote">' + IC.info + '<span>고른 조건(그늘·반려동물 등)에 딱 맞는 작물이 부족해 몇 종은 햇빛 조건을 조금 풀었어요. 카드의 “주의할 점”을 꼭 확인해 주세요.</span></div>';
+    else if (rec.relaxed.rare) alert = '<div class="seasonNote">' + IC.info + '<span>격주 방문에 맞는 작물이 부족해 물을 좋아하는 작물을 일부 넣었어요. 멀칭·물저장 용기를 준비하면 좋아요.</span></div>';
+
+    var summary = '<section class="seasonSummary">'
+      + '<div class="ssTop"><span class="ssBadge">' + (season === 'ss' ? '🌱 1기작' : '🍂 2기작·김장·월동') + '</span>'
+      + '<h3 class="ssTitle">' + (season === 'ss' ? '봄·여름 추천 작물' : '가을·겨울 추천 작물') + ' <span class="ssCount">' + rec.crops.length + '종</span></h3></div>'
+      + '<p class="ssLead">' + seasonLeadText(season) + '</p>'
+      + '<div class="ssMeta"><span>' + IC.grid + area.label + ' · ' + area.desc + '</span><span>' + IC.leaf + ' 추천 수량은 ' + areaShort(a.area) + ' 기준</span></div>'
+      + '</section>';
+
+    var cards = '<div class="cropList">' + rec.crops.map(function (it) { return cropCardHTML(it, season, a.area); }).join('') + '</div>';
+
+    return note + alert + summary + plotCardHTML(lay, a)
+      + '<div class="cardsHead"><h3 class="cardsTitle">추천 작물 카드 <span>' + rec.crops.length + '종 · 번호는 배치도 타일과 같아요</span></h3></div>'
+      + cards;
+  }
+
+  function renderResult() {
+    var a = state.answers;
+    if (!isComplete(a)) return;
+    var season = state.season === 'aw' ? 'aw' : 'ss';
+    state.season = season;
+    var lay = buildLayout(a, season);
+    var rec = lay.rec;
+    var otherCount = buildLayout(a, season === 'ss' ? 'aw' : 'ss').rec.crops.length;
+    var dateStr = '';
+    try {
+      dateStr = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch (e) { dateStr = ''; }
+    var chips = ''
+      + '<span class="chip"><b>함께</b><span>' + a.company.map(function (id) { return COMPANY_BY_ID[id].label; }).join(' · ') + '</span></span>'
+      + '<span class="chip"><b>햇빛</b><span>' + SUN_BY_ID[a.sun].label + '</span></span>'
+      + '<span class="chip"><b>물</b><span>' + VISIT_BY_ID[a.visit].label + '</span></span>'
+      + '<span class="chip"><b>흙</b><span>' + SOIL_BY_ID[a.soil].label + '</span></span>'
+      + '<span class="chip"><b>밭</b><span>' + AREA_BY_ID[a.area].label + '</span></span>'
+      + '<span class="chip"><b>남쪽</b><span>' + SOUTH_BY_ID[a.south].label + '</span></span>'
+      + (a.favs.length ? '<span class="chip chipFav"><b>좋아하는 작물</b><span>' + namesOfIds(a.favs).join(' · ') + '</span></span>' : '');
+
+    var tabs = SEASONS.map(function (s) {
+      var cnt = s.id === season ? rec.crops.length : otherCount;
+      return '<button type="button" class="seasonTab" role="tab" data-season="' + s.id + '" aria-selected="' + (s.id === season ? 'true' : 'false') + '">'
+        + '<span class="stIco" aria-hidden="true">' + s.icon + '</span><span class="stTxt"><b>' + s.short + '</b><span>' + (s.id === 'ss' ? '1기작' : '2기작·김장') + ' · ' + cnt + '종</span></span></button>';
+    }).join('');
+
+    var html = ''
+      + '<div class="rxHead">'
+      + '<div class="rxHeadTxt"><p class="rxKicker">꼬마농부네 하우스 · 1년 텃밭 처방전</p>'
+      + '<h2 class="rxTitle">우리 밭 1년 텃밭 처방</h2>'
+      + '<p class="rxDate">' + (dateStr ? dateStr + ' 기준 · ' : '') + areaShort(a.area) + ' · 남쪽 ' + SOUTH_BY_ID[a.south].short + '</p></div>'
+      + '<div class="stamp" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="43" stroke="currentColor" stroke-width="3.2" stroke-dasharray="5 4"/><circle cx="48" cy="48" r="35" stroke="currentColor" stroke-width="1.8"/><path d="M48 26v47" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M48 43c-9 0-14-6-14-14 9 0 14 6 14 14ZM48 38c9 0 14-6 14-14-9 0-14 6-14 14Z" fill="currentColor"/><path d="M31 44h34M33 63l5-6 4 5 4-8 5 9 4-6 7 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="82" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor">텃밭 처방</text></svg></div>'
+      + '</div>'
+      + '<div class="chips">' + chips + '</div>'
+      + '<div class="rxActions">'
+      + '<button type="button" id="copyBtn" class="btn btnPrimary">' + IC.copy + '<span>결과 복사</span></button>'
+      + '<button type="button" id="summaryBtn" class="btn btnGhost" aria-expanded="false">요약 펼치기</button>'
+      + '<button type="button" id="againBtn" class="btn btnGhost">' + IC.again + '<span>다시 진단</span></button>'
+      + '</div>'
+      + '<div id="summaryPanel" class="summaryPanel" hidden>'
+      + '<label class="sumLabel" for="summaryText">진단 결과 요약 — 복사 버튼이 안 되면 여기서 길게 눌러 복사해요</label>'
+      + '<textarea id="summaryText" class="summaryText" readonly rows="10" spellcheck="false"></textarea>'
+      + '</div>'
+      + '<div class="seasonTabs" role="tablist" aria-label="계절 선택">' + tabs + '</div>'
+      + '<div id="seasonBody" class="seasonBody" role="tabpanel" aria-label="' + (season === 'ss' ? '봄·여름' : '가을·겨울') + ' 추천 결과">' + seasonBodyHTML(lay, a) + '</div>'
+      + '<p class="resultFine">재배 정보는 농촌진흥청 농사로 자료를 바탕으로 한 주말농장·가정 텃밭 기준이에요. 품종·지역·날씨에 따라 파종·수확 시기가 1~2주 달라질 수 있어요.</p>';
+
+    $('#result').innerHTML = html;
+    var ta = $('#summaryText');
+    if (ta) ta.value = buildSummaryText(a);
+  }
+
+  function focusCrop(id) {
+    var c = cropById(id);
+    if (!c) return;
+    state.focusCrop = id;
+    $$('#result .tile').forEach(function (el) { el.classList.toggle('isOn', el.getAttribute('data-crop') === id); });
+    $$('#result .legChip').forEach(function (el) { el.classList.toggle('isOn', el.getAttribute('data-crop') === id); });
+    var card = document.getElementById('crop-' + id);
+    if (card) {
+      $$('#result .cropCard').forEach(function (el) { el.classList.toggle('isFocus', el === card); });
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+      try { card.focus({ preventScroll: true }); } catch (e3) {}
+    }
+  }
+
+  /* ============================================================
+     복사 · 요약
+     ============================================================ */
+  function showToast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); toastTimer = null; }, 2800);
+  }
+
+  function openSummary() {
+    var panel = $('#summaryPanel');
+    var btn = $('#summaryBtn');
+    if (!panel) return;
+    panel.hidden = false;
+    var ta = $('#summaryText');
+    if (ta) {
+      ta.value = buildSummaryText(state.answers);
+      try { ta.focus(); ta.setSelectionRange(0, 0); ta.scrollTop = 0; } catch (e) {}
+    }
+    if (btn) { btn.setAttribute('aria-expanded', 'true'); btn.textContent = '요약 접기'; }
+  }
+  function toggleSummary() {
+    var panel = $('#summaryPanel');
+    var btn = $('#summaryBtn');
+    if (!panel) return;
+    if (panel.hidden) openSummary();
+    else {
+      panel.hidden = true;
+      if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.textContent = '요약 펼치기'; }
+    }
+  }
+
+  function copyFinish(ok) {
+    if (ok) showToast('진단 결과를 복사했어요! 원하는 곳에 붙여넣어 보세요.');
+    else {
+      openSummary();
+      showToast('복사가 안 되면 펼쳐진 요약을 길게 눌러 복사해 주세요.');
+    }
+  }
+  function copyToClipboard(text) {
+    lastCopyText = text;
+    var ta = $('#summaryText');
+    if (ta) ta.value = text;
+    var fallback = function () {
+      var ok = false;
+      try {
+        var tmp = document.createElement('textarea');
+        tmp.value = text;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed'; tmp.style.top = '-1000px'; tmp.style.left = '0'; tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.focus(); tmp.select();
+        try { tmp.setSelectionRange(0, text.length); } catch (e) {}
+        ok = document.execCommand('copy');
+        document.body.removeChild(tmp);
+      } catch (e) { ok = false; }
+      copyFinish(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { copyFinish(true); }, fallback);
+    } else fallback();
+  }
+
+  /* ============================================================
+     작물 도감
+     ============================================================ */
+  var LIB_FILTERS = [
+    { key: 'season', label: '작기', opts: [{ v: 'all', t: '전체' }, { v: 'ss', t: '봄·여름' }, { v: 'aw', t: '가을·겨울' }] },
+    { key: 'tier', label: '키', opts: [{ v: 'all', t: '전체' }, { v: 'tall', t: '키 큰' }, { v: 'mid', t: '키 중간' }, { v: 'short', t: '키 작은' }] },
+    { key: 'sun', label: '햇빛', opts: [{ v: 'all', t: '전체' }, { v: 'full', t: '해 6시간+' }, { v: 'half', t: '반나절 3~5시간' }, { v: 'shade', t: '그늘 OK' }] }
+  ];
+
+  function libHaystack(c) {
+    var t = tierOf(c);
+    return [c.name, c.en, c.family, c.search, c.tip, c.caution, TIER_LABEL[t], SUN_LABEL[c.sun], WATER_LABEL[c.water],
+      c.seasons.map(function (s) { return SEASON_NAME[s]; }).join(' ')
+    ].join(' ').toLowerCase();
+  }
+  function libFiltered() {
+    var q = state.lib.q.trim().toLowerCase();
+    return CROPS.filter(function (c) {
+      if (state.lib.season !== 'all' && c.seasons.indexOf(state.lib.season) < 0) return false;
+      if (state.lib.tier !== 'all' && tierOf(c) !== state.lib.tier) return false;
+      if (state.lib.sun !== 'all' && c.sun !== state.lib.sun) return false;
+      if (q && libHaystack(c).indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  function renderLibFilters() {
+    var h = '';
+    LIB_FILTERS.forEach(function (f) {
+      h += '<div class="filterRow"><span class="fLabel">' + f.label + '</span><div class="fChips" role="group" aria-label="' + f.label + ' 필터">';
+      f.opts.forEach(function (o) {
+        h += '<button type="button" class="fChip" data-fkey="' + f.key + '" data-fval="' + o.v + '" aria-pressed="' + (state.lib[f.key] === o.v ? 'true' : 'false') + '">' + o.t + '</button>';
+      });
+      h += '</div></div>';
+    });
+    $('#filters').innerHTML = h;
+  }
+
+  function renderLibGrid() {
+    var list = libFiltered();
+    $('#libCount').textContent = list.length + '종 / 전체 ' + CROPS.length + '종';
+    if (!list.length) {
+      $('#libGrid').innerHTML = '<div class="libEmpty"><div class="libEmptyIco">' + IC.info + '</div><p>검색 결과가 없어요.<br>다른 단어로 찾거나 필터를 풀어 보세요.</p></div>';
+      return;
+    }
+    $('#libGrid').innerHTML = list.map(function (c) {
+      var t = tierOf(c);
+      var ss = c.seasons.map(function (s) { return '<span class="sBadge ' + s + '">' + (s === 'ss' ? '🌱 봄·여름' : '🍂 가을·겨울') + '</span>'; }).join('');
+      return '<button type="button" class="libCard" data-id="' + c.id + '" style="--tc:' + c.color + '" aria-label="' + c.name + ' 자세히 보기">'
+        + '<span class="libArt" aria-hidden="true">' + cropArt(c.id) + '</span>'
+        + '<span class="libNameRow"><b class="libName">' + c.name + '</b><span class="libFamily">' + c.family + '</span></span>'
+        + '<span class="libTags"><span class="libTag">' + TIER_SHORT[t] + ' · ' + c.heightCm + 'cm</span><span class="libTag">☀ ' + SUN_LABEL[c.sun] + '</span></span>'
+        + '<span class="libSeasons">' + ss + '</span>'
+        + '<span class="libMore">자세히 보기 ' + IC.chev + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function renderLibrary() {
+    var inp = $('#libSearch');
+    if (inp && inp.value !== state.lib.q) inp.value = state.lib.q;
+    if ($('#libClear')) $('#libClear').hidden = !state.lib.q;
+    renderLibFilters();
+    renderLibGrid();
+  }
+
+  function openSheet(id) {
+    var c = cropById(id);
+    if (!c) return;
+    state.sheetId = id;
+    var t = tierOf(c);
+    var compNames = c.companions.map(function (id2) { return CROP_BY_ID[id2] ? CROP_BY_ID[id2].name : id2; });
+    var enemyNames = c.enemies.map(function (id2) { return CROP_BY_ID[id2] ? CROP_BY_ID[id2].name : id2; });
+    var qtyRows = AREA_OPTS.map(function (ar) {
+      return '<div class="qtyCell"><span>' + ar.label.split(' (')[0] + '</span><b>' + c.qty[ar.id] + c.unit + '</b>' + (c.qtyNote ? '<i>' + c.qtyNote + '</i>' : '') + '</div>';
+    }).join('');
+    var seasonRows = SEASONS.map(function (s) {
+      var has = c.seasons.indexOf(s.id) >= 0;
+      if (!has) return '<div class="shSeason off"><div class="shSTitle">' + s.icon + ' ' + s.label + '</div><p class="shOff">이 작물의 주 재배 계절이 아니에요. 다른 계절 작물과 돌려심어 보세요.</p></div>';
+      return '<div class="shSeason"><div class="shSTitle">' + s.icon + ' ' + s.label + '</div>'
+        + '<div class="shTime"><span>파종·모종</span><b>' + (c.sow[s.id] || '-') + '</b></div>'
+        + '<div class="shTime"><span>수확</span><b>' + (c.harvest[s.id] || '-') + '</b></div></div>';
+    }).join('');
+    var html = ''
+      + '<div class="shHead" style="--tc:' + c.color + '"><div class="shArt" aria-hidden="true">' + cropArt(c.id) + '</div>'
+      + '<div class="shHeadTxt"><h2 id="sheetName" class="shName">' + c.name + ' <span>' + c.en + '</span></h2>'
+      + '<p class="shMeta">' + c.family + ' · ' + TIER_LABEL[t] + ' ' + c.heightCm + 'cm · ' + (c.petSafe ? '반려동물 안전한 편' : '반려동물에게 독성 있음') + '</p>'
+      + '<div class="shTags"><span class="tag">☀ ' + SUN_LABEL[c.sun] + '</span><span class="tag">💧 ' + WATER_LABEL[c.water] + '</span>'
+      + c.seasons.map(function (s) { return '<span class="tag">' + (s === 'ss' ? '🌱 봄·여름' : '🍂 가을·겨울') + '</span>'; }).join('')
+      + '</div></div></div>'
+      + '<div class="shSection"><h3 class="shH3">평수별 추천 수량</h3><div class="qtyGrid">' + qtyRows + '</div></div>'
+      + '<div class="shSection"><h3 class="shH3">파종·수확 시기</h3>' + seasonRows + '</div>'
+      + '<div class="shSection"><h3 class="shH3">키우는 꿀팁</h3><p class="shP">' + c.tip + '</p></div>'
+      + '<div class="shSection"><h3 class="shH3">주의할 점</h3><p class="shP warnP">' + c.caution + '</p>'
+      + (c.petSafe ? '' : '<p class="shP warnP">반려동물(강아지·고양이)에게 독성이 있는 백합과 작물이에요. 울타리 안쪽에 심고 먹지 않게 해 주세요.</p>')
+      + '</div>'
+      + '<div class="shSection"><h3 class="shH3">함께 심기 좋은 작물 · 떨어뜨릴 작물</h3>'
+      + (compNames.length ? '<p class="shP goodP">💚 함께: ' + compNames.join(', ') + '</p>' : '')
+      + (enemyNames.length ? '<p class="shP warnP">⚠️ 떨어뜨리기: ' + enemyNames.join(', ') + '</p>' : '<p class="shP">따로 떨어뜨려야 할 작물은 없어요.</p>')
+      + '</div>'
+      + '<p class="shFine">토질: ' + (c.soilLike.length ? '잘 맞는 흙 ' + c.soilLike.map(function (s) { return ({ sandy: '사질토', loam: '양토', clay: '점토' })[s]; }).join('·') : '-') + (c.soilAvoid.length ? ' / 피할 흙 ' + c.soilAvoid.map(function (s) { return ({ sandy: '사질토', loam: '양토', clay: '점토' })[s]; }).join('·') : '') + ' · 농사로 자료 기준, 품종·지역에 따라 1~2주 차이가 날 수 있어요.</p>';
+    $('#sheetScroll').innerHTML = html;
+    $('#sheet').hidden = false;
+    $('#sheetClose').focus();
+  }
+  function closeSheet() {
+    $('#sheet').hidden = true;
+    state.sheetId = null;
+  }
+
+  /* ============================================================
+     탭 · 전체 렌더 · 초기화
+     ============================================================ */
+  function renderTabs() {
+    $('#tabDiagnose').setAttribute('aria-selected', state.tab === 'diagnose' ? 'true' : 'false');
+    $('#tabLibrary').setAttribute('aria-selected', state.tab === 'library' ? 'true' : 'false');
+    $('#viewDiagnose').hidden = state.tab !== 'diagnose';
+    $('#viewLibrary').hidden = state.tab !== 'library';
+    $('#tabLibCount').textContent = String(CROPS.length);
+  }
+
+  function renderAll() {
+    renderTabs();
+    if (state.tab === 'library') {
+      renderLibrary();
+      return;
+    }
+    if (state.mode === 'result' && isComplete(state.answers)) {
+      $('#wizard').hidden = true;
+      $('#result').hidden = false;
+      renderResult();
+    } else {
+      state.mode = 'wizard';
+      $('#result').hidden = true;
+      $('#wizard').hidden = false;
+      renderWizard();
+    }
+  }
+
+  function switchTab(tab) {
+    clearAuto();
+    state.tab = tab === 'library' ? 'library' : 'diagnose';
+    saveState();
+    renderAll();
+    scrollTop();
+  }
+
+  function resetDiagnosis() {
+    clearAuto();
+    state.answers = DEFAULT_ANSWERS();
+    state.mode = 'wizard';
+    state.step = 0;
+    state.season = 'ss';
+    state.focusCrop = null;
+    state.tab = 'diagnose';
+    storeDel(window.localStorage, LS_KEY);
+    renderAll();
+    scrollTop();
+  }
+
+  /* ── 이벤트 ─────────────────────────────────────────── */
+  function onStepCardClick(ev) {
+    var btn = ev.target.closest ? ev.target.closest('button[data-key]') : null;
+    if (!btn || !$('#stepCard').contains(btn)) return;
+    var key = btn.getAttribute('data-key');
+    var val = btn.getAttribute('data-val');
+    var a = state.answers;
+    var step = state.step;
+    clearAuto();
+
+    if (key === 'company') {
+      var i = a.company.indexOf(val);
+      if (i >= 0) a.company.splice(i, 1);
+      else a.company.push(val);
+      btn.setAttribute('aria-pressed', a.company.indexOf(val) >= 0 ? 'true' : 'false');
+      saveState();
+      updateNav();
+      return;
+    }
+    if (key === 'favs') {
+      var j = a.favs.indexOf(val);
+      if (j >= 0) a.favs.splice(j, 1);
+      else {
+        if (a.favs.length >= 3) { showToast('좋아하는 작물은 최대 3개까지 고를 수 있어요'); return; }
+        a.favs.push(val);
+      }
+      btn.setAttribute('aria-pressed', a.favs.indexOf(val) >= 0 ? 'true' : 'false');
+      var fc = $('#favCount');
+      if (fc) fc.textContent = a.favs.length + ' / 3 선택';
+      saveState();
+      updateNav();
+      return;
+    }
+    if (key === 'south') {
+      a.south = val;
+      $$('#stepCard .compassOpt').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-val') === val ? 'true' : 'false'); });
+      var dial = $('#stepCard .compassDial');
+      if (dial) dial.innerHTML = compassDialSVG(val);
+      saveState();
+      updateNav();
+      scheduleNext(step);
+      return;
+    }
+    /* 단일 선택 (sun, visit, soil, area) */
+    a[key] = val;
+    $$('#stepCard .opt').forEach(function (b) {
+      if (b.getAttribute('data-key') === key) b.setAttribute('aria-pressed', b.getAttribute('data-val') === val ? 'true' : 'false');
+    });
+    saveState();
+    updateNav();
+    scheduleNext(step);
+  }
+
+  function onResultClick(ev) {
+    var el = ev.target;
+    var tile = el.closest ? el.closest('.tile') : null;
+    if (tile) { focusCrop(tile.getAttribute('data-crop')); return; }
+    var leg = el.closest ? el.closest('.legChip') : null;
+    if (leg) { focusCrop(leg.getAttribute('data-crop')); return; }
+    var stab = el.closest ? el.closest('.seasonTab') : null;
+    if (stab) {
+      var s = stab.getAttribute('data-season');
+      if (s && s !== state.season) {
+        state.season = s;
+        state.focusCrop = null;
+        saveState();
+        renderResult();
+        scrollTop();
+      }
+      return;
+    }
+    if (el.closest && el.closest('#copyBtn')) { copyToClipboard(buildSummaryText(state.answers)); return; }
+    if (el.closest && el.closest('#summaryBtn')) { toggleSummary(); return; }
+    if (el.closest && el.closest('#againBtn')) { resetDiagnosis(); showToast('처음부터 다시 진단해요'); return; }
+  }
+
+  function bind() {
+    $('#tabDiagnose').addEventListener('click', function () { switchTab('diagnose'); });
+    $('#tabLibrary').addEventListener('click', function () { switchTab('library'); });
+    $('#prevBtn').addEventListener('click', prevStep);
+    $('#nextBtn').addEventListener('click', nextStep);
+    $('#stepCard').addEventListener('click', onStepCardClick);
+    $('#result').addEventListener('click', onResultClick);
+
+    $('#libSearch').addEventListener('input', function (e) {
+      state.lib.q = e.target.value;
+      $('#libClear').hidden = !state.lib.q;
+      renderLibGrid();
+    });
+    $('#libClear').addEventListener('click', function () {
+      state.lib.q = '';
+      $('#libSearch').value = '';
+      $('#libClear').hidden = true;
+      renderLibGrid();
+      try { $('#libSearch').focus(); } catch (e) {}
+    });
+    $('#filters').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.fChip') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-fkey'), v = b.getAttribute('data-fval');
+      state.lib[k] = v;
+      $$('#filters .fChip').forEach(function (x) {
+        if (x.getAttribute('data-fkey') === k) x.setAttribute('aria-pressed', x.getAttribute('data-fval') === v ? 'true' : 'false');
+      });
+      renderLibGrid();
+    });
+    $('#libGrid').addEventListener('click', function (ev) {
+      var card = ev.target.closest ? ev.target.closest('.libCard') : null;
+      if (card) openSheet(card.getAttribute('data-id'));
+    });
+    $('#sheetBack').addEventListener('click', closeSheet);
+    $('#sheetClose').addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !$('#sheet').hidden) closeSheet();
+    });
+  }
+
+  function restore() {
+    var saved = storeGet(window.localStorage, LS_KEY);
+    if (!saved || typeof saved !== 'object') return;
+    state.answers = sanitizeAnswers(saved.answers);
+    if (saved.tab === 'library') state.tab = 'library';
+    state.season = saved.season === 'aw' ? 'aw' : 'ss';
+    if (saved.mode === 'result' && isComplete(state.answers)) {
+      state.mode = 'result';
+    } else {
+      state.mode = 'wizard';
+      var st = Number(saved.step);
+      state.step = (isFinite(st) && st >= 0 && st < STEPS.length) ? Math.floor(st) : 0;
+      if (!stepValid(0) && state.step > 0) {
+        /* Q1을 비운 채 중간 스텝은 저장돼 있지 않지만 방어 */
+        state.step = 0;
+      }
+    }
+  }
+
+  function init() {
+    bind();
+    restore();
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.__FARM_APP__ = {
+    CROPS: CROPS,
+    SEASONS: SEASONS,
+    COMPANIES: COMPANIES,
+    SUN_OPTS: SUN_OPTS,
+    VISIT_OPTS: VISIT_OPTS,
+    SOIL_OPTS: SOIL_OPTS,
+    AREA_OPTS: AREA_OPTS,
+    SOUTH_OPTS: SOUTH_OPTS,
+    ORIENT: ORIENT,
+    STEPS: STEPS,
+    tierOf: tierOf,
+    cropById: cropById,
+    qtyText: qtyText,
+    scoreCrop: baseScore,
+    isForcedOut: isForcedOut,
+    recommend: recommend,
+    buildLayout: buildLayout,
+    buildSummaryText: buildSummaryText,
+    mapCell: mapCell,
+    libHaystack: libHaystack,
+    state: state,
+    copyToClipboard: copyToClipboard,
+    get lastCopyText() { return lastCopyText; }
+  };
+})();
+
+</script>
+</body>
+</html>

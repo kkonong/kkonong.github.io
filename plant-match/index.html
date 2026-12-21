@@ -5602,7 +5602,7 @@ function moodDefs() {
 function moodPlant(plantId, cx, baseY, sc) {
   var fn = ART[plantId];
   if (!fn) return '';
-  return '<g class="moodPlant" data-plant="' + plantId + '" transform="translate(' + r1(cx - 60 * sc) + ' ' + r1(baseY - 115 * sc) + ') scale(' + sc + ')">' + fn() + '</g>';
+  return '<g class="moodPlant" data-mood-plant="' + plantId + '" transform="translate(' + r1(cx - 60 * sc) + ' ' + r1(baseY - 115 * sc) + ') scale(' + sc + ')">' + fn() + '</g>';
 }
 
 /* ── 거실 : 창가 · 패브릭 소파 · 우드 사이드테이블 · 러그 ── */

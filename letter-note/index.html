@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말하는 편지 노트 · 꼬마농부네 하우스</title>
+<meta name="description" content="말로 쓰고, 큼직한 한글 보며 따라 쓰는 유아 편지 노트 · 꼬마농부네 하우스">
+<meta name="theme-color" content="#FFF6DC">
+<style>
+/*
+  A look of its own (3 candidates considered):
+  1. Green classroom wooden chalkboard with pastel chalk (slate green ground, dusty chalk)
+  2. Red neighborhood postbox desk (postbox red ground, white envelopes)
+  3. Sunny butter-cream letter desk with crisp Hangul square grid paper & soft sage/coral crayons (CHOSEN)
+  Why #3: A 5-year-old copying a letter onto real paper needs bright, calm, high-contrast warmth
+  with zero visual noise—soft butter-cream (#FFF6DC), milky paper cards (#FFFDF6),
+  soft sage (#4F8A6B), warm coral (#E86F51), and friendly rounded Jua letters.
+*/
+:root {
+  --bg: #FFF6DC;
+  --bg-dot: #F2E2B6;
+  --paper: #FFFDF7;
+  --paper-alt: #FBF4DF;
+  --ink: #342A21;
+  --ink-soft: #6C5B4B;
+  --line: #E5D4AA;
+  --line-grid: #D9C48E;
+  --guide: #EFE3C4;
+  --sage: #498467;
+  --sage-soft: #E5F1EA;
+  --coral: #E06244;
+  --coral-soft: #FDEAE5;
+  --sky: #3B7EA1;
+  --sky-soft: #E6F2F8;
+  --yellow: #F2C14E;
+  --shadow: 0 6px 18px rgba(105, 79, 32, 0.10);
+  --shadow-sm: 0 3px 8px rgba(105, 79, 32, 0.08);
+  --radius: 22px;
+  --font-read: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-letter: "Jua", "Pretendard", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-read);
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 24px;
+}
+
+/* Header */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-pic {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  line-height: 1;
+  background: #FFF2D2;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+.brand h1 {
+  margin: 0;
+  font-family: "Jua", var(--font-read);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.brand p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.btn-mini {
+  appearance: none;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 999px;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease;
+}
+.btn-mini:active { transform: scale(0.95); }
+
+/* Views */
+.view { display: none; }
+.view.active { display: block; animation: pop 0.18s ease; }
+@keyframes pop {
+  from { opacity: 0.4; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+/* Mic guide banner */
+.mic-guide {
+  background: var(--sage-soft);
+  border: 2px dashed #92BFA6;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mic-guide-title {
+  font-family: "Jua", var(--font-read);
+  font-size: 18px;
+  color: #2B5E46;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mic-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2A4A3A;
+  line-height: 1.5;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Form controls */
+.row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+label.field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+input[type="text"], textarea {
+  width: 100%;
+  border: 2px solid var(--line);
+  background: #FFFDF9;
+  color: var(--ink);
+  border-radius: 16px;
+  font-family: var(--font-letter);
+  font-size: 20px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input[type="text"]:focus, textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(224, 98, 68, 0.15);
+}
+textarea {
+  min-height: 126px;
+  font-size: 26px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.input-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.char-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.btn-big {
+  appearance: none;
+  border: none;
+  border-radius: 18px;
+  font-family: "Jua", var(--font-read);
+  font-size: 21px;
+  padding: 14px 22px;
+  min-height: 54px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-big:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+.btn-primary {
+  background: var(--coral);
+  color: #fff;
+  width: 100%;
+  margin-top: 12px;
+}
+.btn-sage {
+  background: var(--sage);
+  color: #fff;
+}
+.btn-soft {
+  background: var(--paper-alt);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-size: 16px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 14px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-soft:active { transform: scale(0.96); }
+
+/* Quick phrase stickers */
+.sticker-title {
+  font-family: "Jua", var(--font-read);
+  font-size: 18px;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  appearance: none;
+  border: 2px solid var(--line);
+  background: #FFF9E8;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 14px;
+  min-height: 44px;
+  font-family: "Jua", var(--font-read);
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, background 0.12s;
+}
+.chip:active { transform: scale(0.94); background: var(--coral-soft); border-color: var(--coral); }
+
+/* View 2: Follow-along controls */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.seg {
+  display: inline-flex;
+  background: var(--paper-alt);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-read);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 999px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.seg button.active {
+  background: var(--ink);
+  color: #FFFDF7;
+}
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill-toggle {
+  appearance: none;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-read);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 12px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pill-toggle.on {
+  background: var(--sky-soft);
+  border-color: var(--sky);
+  color: #1F5570;
+}
+
+/* Jamo hint bar */
+.jamo-bar {
+  background: var(--coral-soft);
+  border: 2px solid #F2B5A5;
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 60px;
+}
+.jamo-main {
+  font-family: var(--font-letter);
+  font-size: 28px;
+  color: var(--coral);
+  line-height: 1.2;
+}
+.jamo-parts {
+  font-family: "Jua", var(--font-read);
+  font-size: 22px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.jamo-badge {
+  background: #fff;
+  border: 2px solid #F2B5A5;
+  border-radius: 12px;
+  padding: 3px 10px;
+  color: var(--ink);
+}
+
+/* Full sentence manuscript grid */
+.letter-header-preview {
+  font-family: var(--font-letter);
+  font-size: 22px;
+  color: var(--sage);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.grid-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.grid-break {
+  flex-basis: 100%;
+  height: 6px;
+}
+.cell {
+  width: var(--cell-size, 64px);
+  height: var(--cell-size, 64px);
+  border-radius: 14px;
+  border: 2px solid var(--line-grid);
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-letter);
+  font-size: calc(var(--cell-size, 64px) * 0.64);
+  line-height: 1;
+  color: var(--ink);
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s, border-color 0.12s, background 0.12s;
+}
+.cell.no-grid {
+  border-color: transparent;
+  background: transparent;
+  width: auto;
+  padding: 0 2px;
+}
+.cell.with-cross::before,
+.cell.with-cross::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.cell.with-cross::before {
+  left: 6px; right: 6px; top: 50%;
+  border-top: 1.5px dashed var(--guide);
+}
+.cell.with-cross::after {
+  top: 6px; bottom: 6px; left: 50%;
+  border-left: 1.5px dashed var(--guide);
+}
+.cell span { position: relative; z-index: 1; }
+.cell.space {
+  width: calc(var(--cell-size, 64px) * 0.45);
+  border-color: transparent;
+  background: transparent;
+  cursor: default;
+}
+.cell.space::before, .cell.space::after { display: none; }
+.cell.selected {
+  border-color: var(--coral);
+  background: var(--coral-soft);
+  transform: scale(1.06);
+  z-index: 2;
+}
+.cell.done-cell {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+.letter-footer-preview {
+  font-family: var(--font-letter);
+  font-size: 20px;
+  color: var(--ink-soft);
+  margin-top: 16px;
+  text-align: right;
+}
+
+/* Single character giant mode + tracing canvas */
+.single-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.progress-pill {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--sage);
+  background: var(--sage-soft);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.progress-track {
+  width: 100%;
+  max-width: 340px;
+  height: 12px;
+  background: var(--paper-alt);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--sage);
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+.trace-stage {
+  position: relative;
+  width: min(300px, 82vw);
+  height: min(300px, 82vw);
+  background: #FFFFFF;
+  border: 3px solid var(--line-grid);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  touch-action: none;
+}
+.trace-stage::before {
+  content: "";
+  position: absolute;
+  left: 16px; right: 16px; top: 50%;
+  border-top: 2px dashed var(--guide);
+  pointer-events: none;
+}
+.trace-stage::after {
+  content: "";
+  position: absolute;
+  top: 16px; bottom: 16px; left: 50%;
+  border-left: 2px dashed var(--guide);
+  pointer-events: none;
+}
+.trace-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-letter);
+  font-size: min(215px, 58vw);
+  line-height: 1;
+  color: rgba(52, 42, 33, 0.16);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.trace-ghost.solid {
+  color: var(--ink);
+}
+#traceCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: crosshair;
+}
+.crayon-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.crayon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+  cursor: pointer;
+}
+.crayon.active {
+  outline: 3px solid var(--ink);
+  transform: scale(1.1);
+}
+.single-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Word strip under single card */
+.mini-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 2px;
+  max-width: 100%;
+  min-width: 0;
+}
+.mini-ch {
+  flex: 0 0 auto;
+  min-width: 42px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  font-family: var(--font-letter);
+  font-size: 21px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.mini-ch.active {
+  background: var(--coral);
+  color: #fff;
+  border-color: var(--coral);
+}
+
+/* Saved letters list */
+.saved-item {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+.saved-text {
+  font-family: var(--font-letter);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.saved-meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.saved-btns {
+  display: flex;
+  gap: 8px;
+}
+.saved-btns button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  border: 2px solid var(--line);
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+.saved-btns button.open-btn {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fff;
+}
+.saved-btns button.del-btn.confirm {
+  background: #D94E4E;
+  border-color: #D94E4E;
+  color: #fff;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 30px 16px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 60;
+  max-width: calc(100vw - 28px);
+  width: max-content;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
+  border-radius: 20px;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Chat friend mode */
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.chat-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.friend-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 2px solid #D49E1E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.bubble-msg {
+  max-width: 88%;
+  padding: 12px 16px;
+  border-radius: 20px;
+  font-family: "Jua", var(--font-read);
+  font-size: 19px;
+  line-height: 1.45;
+  word-break: keep-all;
+  box-shadow: var(--shadow-sm);
+}
+.bubble-msg.bot {
+  align-self: flex-start;
+  background: #FFF9E8;
+  border: 2px solid var(--line);
+  border-bottom-left-radius: 6px;
+  color: var(--ink);
+}
+.bubble-msg.kid {
+  align-self: flex-end;
+  background: var(--coral-soft);
+  border: 2px solid #F2B5A5;
+  border-bottom-right-radius: 6px;
+  color: var(--ink);
+}
+.chat-reply-box {
+  background: var(--sage-soft);
+  border: 2px dashed #92BFA6;
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.chat-input-row input {
+  flex: 1;
+  font-size: 19px;
+  padding: 11px 14px;
+}
+.chat-send {
+  appearance: none;
+  border: none;
+  background: var(--sage);
+  color: #fff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  min-height: 48px;
+  font-family: "Jua", var(--font-read);
+  font-size: 17px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chat-send:active { transform: scale(0.95); }
+.quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.qr-btn {
+  appearance: none;
+  border: 2px solid #92BFA6;
+  background: #FFFFFF;
+  color: #244F39;
+  border-radius: 999px;
+  padding: 8px 13px;
+  min-height: 42px;
+  font-family: "Jua", var(--font-read);
+  font-size: 16px;
+  cursor: pointer;
+}
+.qr-btn:active { background: var(--sage); color: #fff; }
+.chat-done {
+  background: #FFF9E8;
+  border: 2px solid var(--yellow);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chat-letter-preview {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-family: "Jua", var(--font-read);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+/* Bottom Tab Bar */
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 253, 247, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid var(--line);
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  z-index: 50;
+}
+.tabs-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 6px;
+}
+.tab {
+  appearance: none;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  border-radius: 16px;
+  padding: 8px 6px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: "Jua", var(--font-read);
+  font-size: 15px;
+  cursor: pointer;
+}
+.tab .emoji { font-size: 20px; line-height: 1; }
+.tab.active {
+  background: var(--coral-soft);
+  border-color: #F2B5A5;
+  color: var(--coral);
+}
+
+/* Font switcher */
+.font-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.font-chip {
+  appearance: none;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  min-height: 38px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.font-chip.active {
+  background: var(--yellow);
+  border-color: #D49E1E;
+  color: var(--ink);
+}
+
+/* Direct voice input buttons (Web Speech API) */
+.tip-sub { font-weight: 600; color: #4E7563; font-size: 13px; }
+.mic-big {
+  appearance: none;
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  background: var(--coral);
+  color: #fff;
+  font-family: "Jua", var(--font-read);
+  font-size: 23px;
+  line-height: 1.25;
+  padding: 16px 18px;
+  min-height: 64px;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+.mic-big:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
+.mic-big.listening { background: var(--sage); animation: micPulse 1.2s ease-in-out infinite; }
+.mic-round {
+  appearance: none;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.mic-round:active { transform: scale(0.94); }
+.mic-round.listening { background: var(--coral); border-color: var(--coral); animation: micPulseCoral 1.2s ease-in-out infinite; }
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(73, 132, 103, 0.45), 0 4px 0 rgba(0, 0, 0, 0.12); }
+  50% { box-shadow: 0 0 0 12px rgba(73, 132, 103, 0), 0 4px 0 rgba(0, 0, 0, 0.12); }
+}
+@keyframes micPulseCoral {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 98, 68, 0.5), 0 3px 8px rgba(105, 79, 32, 0.08); }
+  50% { box-shadow: 0 0 0 10px rgba(224, 98, 68, 0), 0 3px 8px rgba(105, 79, 32, 0.08); }
+}
+
+/* Subtle footer note */
+.foot-note {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #8B7A66;
+  padding: 8px 10px 6px;
+  word-break: keep-all;
+}
+
+@media (min-width: 640px) {
+  .wrap { padding: 22px 24px 32px; }
+  .brand h1 { font-size: 28px; }
+  textarea { font-size: 28px; }
+  .cell { --cell-size: 74px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-pic brand-emoji" aria-hidden="true">💌</div>
+      <div>
+        <h1>말하는 편지 노트</h1>
+        <p>말로 쓰고, 큼직한 한글 보며 따라 써요</p>
+      </div>
+    </div>
+    <button class="btn-mini" id="btnSaveTop" type="button">저장하기</button>
+  </header>
+
+  <!-- VIEW 1: WRITE / SPEAK -->
+  <section class="view active" id="viewWrite">
+    <div class="mic-guide">
+      <div class="mic-guide-title">🎤 말로 글씨 쓰기</div>
+      <div class="mic-steps">
+        <span><b class="step-num">1</b>편지 칸 위의 <b>🎤 여기 눌러서 크게 말하기</b>를 누르고 말해요 <span class="tip-sub">(크롬·삼성 인터넷에서 돼요)</span></span>
+        <span><b class="step-num">2</b>키보드 마이크(🎤)나 문장 버튼도 쓸 수 있어요</span>
+        <span><b class="step-num">3</b><b>크게 보고 따라 쓰기 →</b>를 눌러요</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-two">
+        <div>
+          <label class="field-label" for="inputTo">누구에게 쓸까요?</label>
+          <input id="inputTo" type="text" placeholder="선생님께" value="선생님께">
+        </div>
+        <div>
+          <label class="field-label" for="inputFrom">누가 쓰나요?</label>
+          <input id="inputFrom" type="text" placeholder="꼬마 친구가" value="">
+        </div>
+      </div>
+
+      <label class="field-label" for="inputBody">하고 싶은 말을 들려줘요</label>
+      <button class="mic-big" id="btnMicWrite" type="button" aria-pressed="false" aria-label="눌러서 편지 내용을 말하기">🎤 여기 눌러서 크게 말하기</button>
+      <textarea id="inputBody" placeholder="위의 🎤 버튼을 누르고 말해 보세요! (키보드 마이크도 돼요)"></textarea>
+
+      <div class="input-actions">
+        <span class="char-count" id="charCount">0글자</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-soft" id="btnClear" type="button">다 지우기</button>
+          <button class="btn-soft" id="btnSaveLetter" type="button">편지함에 저장</button>
+        </div>
+      </div>
+
+      <button class="btn-big btn-primary" id="btnGoRead" type="button">크게 보고 따라 쓰기 →</button>
+    </div>
+
+    <div class="card">
+      <h2 class="sticker-title">💌 콕 눌러서 바로 넣는 문장</h2>
+      <div class="chips" id="phraseChips"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: BIG DISPLAY & TRACE -->
+  <section class="view" id="viewRead">
+    <div class="toolbar">
+      <div class="seg" role="tablist">
+        <button id="modeAll" class="active" type="button">전체 보기</button>
+        <button id="modeOne" type="button">한 글자씩</button>
+      </div>
+      <div class="toggles">
+        <button class="pill-toggle on" id="togGrid" type="button">네모 칸</button>
+        <button class="pill-toggle on" id="togJamo" type="button">자모 힌트</button>
+        <button class="pill-toggle" id="togSize" type="button">더 크게</button>
+      </div>
+    </div>
+
+    <div class="jamo-bar" id="jamoBar">
+      <div class="jamo-main" id="jamoChar">글</div>
+      <div class="jamo-parts" id="jamoParts">글자를 콕 눌러 보세요!</div>
+    </div>
+
+    <!-- Full sentence mode -->
+    <div class="card" id="allBox">
+      <div class="letter-header-preview" id="previewTo">선생님께</div>
+      <div class="grid-board" id="gridBoard"></div>
+      <div class="letter-footer-preview" id="previewFrom"></div>
+      <div class="font-row">
+        <span style="font-size:13px; font-weight:700; color:var(--ink-soft);">글씨체:</span>
+        <button class="font-chip active" data-font="Jua" type="button" style="font-family:Jua;">동글동글</button>
+        <button class="font-chip" data-font="Gaegu" type="button" style="font-family:Gaegu; font-size:16px;">손글씨</button>
+        <button class="font-chip" data-font="Pretendard" type="button" style="font-family:Pretendard;">교과서</button>
+      </div>
+    </div>
+
+    <!-- Single character mode -->
+    <div class="card" id="oneBox" style="display:none;">
+      <div class="single-wrap">
+        <div class="progress-pill" id="singleProgress">1 / 1 글자</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="mini-strip" id="miniStrip"></div>
+
+        <div class="trace-stage" id="traceStage">
+          <div class="trace-ghost" id="traceGhost">선</div>
+          <canvas id="traceCanvas" width="600" height="600"></canvas>
+        </div>
+
+        <div class="crayon-bar">
+          <button class="crayon active" data-color="#E06244" style="background:#E06244;" aria-label="주황 크레파스" type="button"></button>
+          <button class="crayon" data-color="#498467" style="background:#498467;" aria-label="초록 크레파스" type="button"></button>
+          <button class="crayon" data-color="#3B7EA1" style="background:#3B7EA1;" aria-label="파랑 크레파스" type="button"></button>
+          <button class="crayon" data-color="#8C5FA3" style="background:#8C5FA3;" aria-label="보라 크레파스" type="button"></button>
+          <button class="crayon" data-color="#342A21" style="background:#342A21;" aria-label="까망 크레파스" type="button"></button>
+          <button class="btn-soft" id="btnTraceMode" type="button">연하게 보기</button>
+          <button class="btn-soft" id="btnEraseCanvas" type="button">지우기</button>
+        </div>
+
+        <div class="single-nav">
+          <button class="btn-big btn-soft" id="btnPrev" type="button">← 이전</button>
+          <button class="btn-big btn-sage" id="btnNext" type="button">다음 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 0: CHAT FRIEND (질문-답변 편지 친구) -->
+  <section class="view" id="viewChat">
+    <div class="card">
+      <div class="chat-head">
+        <div class="chat-head-left">
+          <div class="friend-avatar" aria-hidden="true">🐻</div>
+          <div>
+            <div style="font-family:'Jua',sans-serif; font-size:20px;">곰돌이 편지 친구</div>
+            <div style="font-size:13px; color:var(--ink-soft);">질문에 답하면 편지가 뚝딱 완성돼요!</div>
+          </div>
+        </div>
+        <button class="btn-soft" id="btnChatReset" type="button" style="font-size:13px; padding:8px 12px;">처음부터</button>
+      </div>
+
+      <div class="chat-log" id="chatLog"></div>
+
+      <div class="chat-reply-box" id="chatReplyBox">
+        <div style="font-size:13px; font-weight:700; color:#2B5E46;">버튼을 콕 누르거나, 🎤 버튼을 눌러 말하거나, 키보드 마이크로 대답해 줘요!</div>
+        <div class="quick-replies" id="chatQuickReplies"></div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="여기 눌러서 말하거나 쓰기">
+          <button class="mic-round" id="btnMicChat" type="button" aria-pressed="false" aria-label="말해서 대답하기">🎤</button>
+          <button class="chat-send" id="btnChatSend" type="button">보내기</button>
+        </div>
+      </div>
+
+      <div class="chat-done" id="chatDone" style="display:none;">
+        <div style="font-family:'Jua',sans-serif; font-size:19px; color:#8A5E00;">🎉 와! 편지가 완성됐어요!</div>
+        <div class="chat-letter-preview" id="chatLetterPreview"></div>
+        <button class="btn-big btn-primary" id="btnUseChatLetter" type="button" style="margin-top:0;">이 편지로 크게 보고 따라 쓰기 →</button>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--sky-soft); border-color:#A8CEE0;">
+      <div style="font-family:'Jua',sans-serif; font-size:18px; color:#1F5570; margin-bottom:6px;">📞 진짜 목소리로 자유롭게 대화하려면?</div>
+      <div style="font-size:14px; line-height:1.55; color:#234657;">
+        이 화면에서는 🎤 버튼으로 짧게 말해서 답을 적을 수 있어요. (크롬·삼성 인터넷에서 마이크를 허용하면 돼요)<br>
+        자유로운 목소리 수다는 <b>피클 앱 통화</b>로 바티와 바로 얘기할 수 있어요. 통화 끝나고 편지로 적어 달라고 하면 여기에 쏙 넣어 드릴게요!
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SAVED LETTERS -->
+  <section class="view" id="viewSaved">
+    <div class="card">
+      <h2 class="sticker-title">📮 저장한 편지함</h2>
+      <div id="savedList"></div>
+    </div>
+  </section>
+
+  <footer class="foot-note">© 꼬마농부네 하우스 · 작성한 편지는 이 기기에만 저장되며 외부로 전송되지 않아요.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="tabs" aria-label="메뉴">
+  <div class="tabs-inner">
+    <button class="tab active" data-tab="viewWrite" type="button">
+      <span class="emoji">🎤</span><span>말해서 쓰기</span>
+    </button>
+    <button class="tab" data-tab="viewChat" type="button">
+      <span class="emoji">🐻</span><span>편지 친구</span>
+    </button>
+    <button class="tab" data-tab="viewRead" type="button">
+      <span class="emoji">✏️</span><span>따라 쓰기</span>
+    </button>
+    <button class="tab" data-tab="viewSaved" type="button">
+      <span class="emoji">📮</span><span>편지함</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  const PHRASES = [
+    "선생님 사랑해요",
+    "선생님 고마워요",
+    "오늘 정말 재밌었어요",
+    "선생님 보고 싶어요",
+    "내일 또 만나요",
+    "건강하세요",
+    "친구랑 잘 놀았어요",
+    "가르쳐 주셔서 감사해요",
+    "하트 뿅뿅"
+  ];
+
+  const CHOSEONG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  const JUNGSEONG = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+  const JONGSEONG = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+
+  function decomposeHangul(ch) {
+    const code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return null;
+    const offset = code - 0xAC00;
+    const cho = Math.floor(offset / 588);
+    const jung = Math.floor((offset % 588) / 28);
+    const jong = offset % 28;
+    const parts = [CHOSEONG[cho], JUNGSEONG[jung]];
+    if (jong > 0) parts.push(JONGSEONG[jong]);
+    return parts;
+  }
+
+  // Elements
+  const inputTo = document.getElementById("inputTo");
+  const inputFrom = document.getElementById("inputFrom");
+  const inputBody = document.getElementById("inputBody");
+  const charCount = document.getElementById("charCount");
+  const phraseChips = document.getElementById("phraseChips");
+  const previewTo = document.getElementById("previewTo");
+  const previewFrom = document.getElementById("previewFrom");
+  const gridBoard = document.getElementById("gridBoard");
+  const jamoBar = document.getElementById("jamoBar");
+  const jamoChar = document.getElementById("jamoChar");
+  const jamoParts = document.getElementById("jamoParts");
+  const allBox = document.getElementById("allBox");
+  const oneBox = document.getElementById("oneBox");
+  const miniStrip = document.getElementById("miniStrip");
+  const traceGhost = document.getElementById("traceGhost");
+  const traceCanvas = document.getElementById("traceCanvas");
+  const singleProgress = document.getElementById("singleProgress");
+  const progressFill = document.getElementById("progressFill");
+  const savedList = document.getElementById("savedList");
+  const toastEl = document.getElementById("toast");
+
+  // State
+  let mode = "all"; // 'all' | 'one'
+  let showGrid = true;
+  let showJamo = true;
+  let bigSize = false;
+  let traceSolid = false;
+  let currentFont = "Jua";
+  let charsList = []; // non-space, non-newline chars for single mode
+  let singleIdx = 0;
+  let selectedCellIdx = 0;
+  let crayonColor = "#E06244";
+  let confirmDeleteKey = null;
+
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    const duration = ms || Math.max(1800, 1300 + String(msg).length * 45);
+    showToast._t = setTimeout(() => toastEl.classList.remove("show"), duration);
+  }
+
+  function applyFont(fontName) {
+    currentFont = fontName;
+    document.documentElement.style.setProperty("--font-letter", `"${fontName}", "Pretendard", sans-serif`);
+    document.querySelectorAll(".font-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.font === fontName);
+    });
+  }
+
+  // Phrases
+  PHRASES.forEach(text => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = text;
+    b.addEventListener("click", () => {
+      const cur = inputBody.value.trim();
+      inputBody.value = cur ? cur + "\n" + text : text;
+      saveDraft();
+      updateCharCount();
+      showToast("문장을 쏙 넣었어요!");
+    });
+    phraseChips.appendChild(b);
+  });
+
+  function updateCharCount() {
+    const n = inputBody.value.replace(/\s/g, "").length;
+    charCount.textContent = `${n}글자`;
+  }
+
+  // LocalStorage helpers (per-key!)
+  const DRAFT_TO = "draft_to";
+  const DRAFT_FROM = "draft_from";
+  const DRAFT_BODY = "draft_body";
+  const LETTER_PREFIX = "letter_";
+
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT_TO, inputTo.value);
+      localStorage.setItem(DRAFT_FROM, inputFrom.value);
+      localStorage.setItem(DRAFT_BODY, inputBody.value);
+    } catch (e) {}
+  }
+
+  function loadInitial() {
+    let body = "";
+    try {
+      const savedTo = localStorage.getItem(DRAFT_TO);
+      const savedFrom = localStorage.getItem(DRAFT_FROM);
+      const savedBody = localStorage.getItem(DRAFT_BODY);
+      if (savedTo !== null) inputTo.value = savedTo;
+      if (savedFrom !== null) inputFrom.value = savedFrom;
+      if (savedBody !== null) body = savedBody;
+    } catch (e) {}
+    if (!body) {
+      inputBody.value = "선생님 사랑해요\n가르쳐 주셔서 고마워요";
+    } else {
+      inputBody.value = body;
+    }
+    updateCharCount();
+  }
+
+  [inputTo, inputFrom, inputBody].forEach(el => {
+    el.addEventListener("input", () => {
+      saveDraft();
+      updateCharCount();
+    });
+  });
+
+  document.getElementById("btnClear").addEventListener("click", () => {
+    inputBody.value = "";
+    saveDraft();
+    updateCharCount();
+    inputBody.focus();
+    showToast("깔끔하게 지웠어요");
+  });
+
+  function saveCurrentLetter() {
+    const body = inputBody.value.trim();
+    if (!body) {
+      showToast("먼저 편지 내용을 적어 주세요!");
+      return;
+    }
+    const id = String(Date.now());
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,"0")}.${String(now.getDate()).padStart(2,"0")}`;
+    const item = {
+      id,
+      to: inputTo.value.trim() || "선생님께",
+      from: inputFrom.value.trim(),
+      body,
+      date: dateStr
+    };
+    try {
+      localStorage.setItem(LETTER_PREFIX + id, JSON.stringify(item));
+      showToast("편지함에 저장했어요! 📮");
+      renderSaved();
+    } catch (e) {
+      showToast("저장에 실패했어요");
+    }
+  }
+
+  document.getElementById("btnSaveLetter").addEventListener("click", saveCurrentLetter);
+  document.getElementById("btnSaveTop").addEventListener("click", saveCurrentLetter);
+
+  function switchTab(tabId) {
+    if (speech) stopSpeechSilently();
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === tabId));
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabId));
+    if (tabId === "viewRead") renderReadView();
+    if (tabId === "viewSaved") renderSaved();
+    if (tabId === "viewChat") renderChat();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+  document.getElementById("btnGoRead").addEventListener("click", () => switchTab("viewRead"));
+
+  // Jamo display
+  function updateJamoDisplay(ch) {
+    jamoBar.style.display = showJamo ? "flex" : "none";
+    if (!ch) {
+      jamoChar.textContent = "글";
+      jamoParts.textContent = "글자를 콕 눌러 보세요!";
+      return;
+    }
+    jamoChar.textContent = ch;
+    const parts = decomposeHangul(ch);
+    if (!parts) {
+      jamoParts.innerHTML = `<span class="jamo-badge">${ch}</span>`;
+      return;
+    }
+    jamoParts.innerHTML = parts
+      .map(p => `<span class="jamo-badge">${p}</span>`)
+      .join(`<span style="color:var(--coral); font-weight:800;">+</span>`);
+  }
+
+  function buildChars() {
+    const raw = (inputBody.value || "").trim();
+    charsList = [];
+    for (const ch of raw) {
+      if (ch !== " " && ch !== "\n" && ch !== "\r" && ch !== "\t") {
+        charsList.push(ch);
+      }
+    }
+    if (singleIdx >= charsList.length) singleIdx = 0;
+  }
+
+  function renderReadView() {
+    const toText = inputTo.value.trim();
+    const fromText = inputFrom.value.trim();
+    const bodyText = inputBody.value.trim() || "선생님 사랑해요";
+
+    previewTo.textContent = toText || "선생님께";
+    previewFrom.textContent = fromText ? `${fromText} 올림` : "";
+
+    buildChars();
+
+    // Cell size
+    const sizePx = bigSize ? (window.innerWidth >= 640 ? 92 : 78) : (window.innerWidth >= 640 ? 74 : 62);
+    gridBoard.style.setProperty("--cell-size", `${sizePx}px`);
+
+    // Render full grid
+    gridBoard.innerHTML = "";
+    let nonSpaceCounter = 0;
+    const lines = bodyText.split("\n");
+    lines.forEach((line, lIdx) => {
+      for (const ch of line) {
+        if (ch === " ") {
+          const sp = document.createElement("div");
+          sp.className = "cell space";
+          gridBoard.appendChild(sp);
+          continue;
+        }
+        const idx = nonSpaceCounter++;
+        const cell = document.createElement("div");
+        cell.className = "cell" + (showGrid ? " with-cross" : " no-grid");
+        if (idx === selectedCellIdx) cell.classList.add("selected");
+        const span = document.createElement("span");
+        span.textContent = ch;
+        cell.appendChild(span);
+        cell.addEventListener("click", () => {
+          selectedCellIdx = idx;
+          singleIdx = idx;
+          document.querySelectorAll("#gridBoard .cell").forEach(c => c.classList.remove("selected"));
+          cell.classList.add("selected");
+          updateJamoDisplay(ch);
+        });
+        gridBoard.appendChild(cell);
+      }
+      if (lIdx < lines.length - 1) {
+        const br = document.createElement("div");
+        br.className = "grid-break";
+        gridBoard.appendChild(br);
+      }
+    });
+
+    if (mode === "all") {
+      allBox.style.display = "block";
+      oneBox.style.display = "none";
+      updateJamoDisplay(charsList[selectedCellIdx] || charsList[0]);
+    } else {
+      allBox.style.display = "none";
+      oneBox.style.display = "block";
+      renderSingleMode();
+    }
+  }
+
+  function renderSingleMode() {
+    if (!charsList.length) {
+      traceGhost.textContent = "글";
+      singleProgress.textContent = "0 / 0 글자";
+      progressFill.style.width = "0%";
+      miniStrip.innerHTML = "";
+      return;
+    }
+    const ch = charsList[singleIdx];
+    traceGhost.textContent = ch;
+    traceGhost.classList.toggle("solid", traceSolid);
+    singleProgress.textContent = `${singleIdx + 1} / ${charsList.length} 글자`;
+    progressFill.style.width = `${((singleIdx + 1) / charsList.length) * 100}%`;
+    updateJamoDisplay(ch);
+
+    miniStrip.innerHTML = "";
+    charsList.forEach((c, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mini-ch" + (idx === singleIdx ? " active" : "");
+      b.textContent = c;
+      b.addEventListener("click", () => {
+        singleIdx = idx;
+        selectedCellIdx = idx;
+        clearCanvas();
+        renderSingleMode();
+      });
+      miniStrip.appendChild(b);
+    });
+    const activeBtn = miniStrip.querySelector(".mini-ch.active");
+    if (activeBtn) activeBtn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }
+
+  document.getElementById("modeAll").addEventListener("click", () => {
+    mode = "all";
+    document.getElementById("modeAll").classList.add("active");
+    document.getElementById("modeOne").classList.remove("active");
+    renderReadView();
+  });
+  document.getElementById("modeOne").addEventListener("click", () => {
+    mode = "one";
+    document.getElementById("modeOne").classList.add("active");
+    document.getElementById("modeAll").classList.remove("active");
+    renderReadView();
+  });
+
+  document.getElementById("togGrid").addEventListener("click", (e) => {
+    showGrid = !showGrid;
+    e.currentTarget.classList.toggle("on", showGrid);
+    renderReadView();
+  });
+  document.getElementById("togJamo").addEventListener("click", (e) => {
+    showJamo = !showJamo;
+    e.currentTarget.classList.toggle("on", showJamo);
+    updateJamoDisplay(charsList[mode === "one" ? singleIdx : selectedCellIdx] || charsList[0]);
+  });
+  document.getElementById("togSize").addEventListener("click", (e) => {
+    bigSize = !bigSize;
+    e.currentTarget.classList.toggle("on", bigSize);
+    renderReadView();
+  });
+
+  document.querySelectorAll(".font-chip").forEach(btn => {
+    btn.addEventListener("click", () => applyFont(btn.dataset.font));
+  });
+
+  document.getElementById("btnPrev").addEventListener("click", () => {
+    if (!charsList.length) return;
+    singleIdx = (singleIdx - 1 + charsList.length) % charsList.length;
+    selectedCellIdx = singleIdx;
+    clearCanvas();
+    renderSingleMode();
+  });
+  document.getElementById("btnNext").addEventListener("click", () => {
+    if (!charsList.length) return;
+    singleIdx = (singleIdx + 1) % charsList.length;
+    selectedCellIdx = singleIdx;
+    clearCanvas();
+    renderSingleMode();
+  });
+
+  // Tracing canvas
+  const ctx = traceCanvas.getContext("2d");
+  let drawing = false;
+  let lastPt = null;
+
+  function getCanvasPos(ev) {
+    const rect = traceCanvas.getBoundingClientRect();
+    const scaleX = traceCanvas.width / rect.width;
+    const scaleY = traceCanvas.height / rect.height;
+    return {
+      x: (ev.clientX - rect.left) * scaleX,
+      y: (ev.clientY - rect.top) * scaleY
+    };
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, traceCanvas.width, traceCanvas.height);
+  }
+
+  traceCanvas.addEventListener("pointerdown", (ev) => {
+    ev.preventDefault();
+    traceCanvas.setPointerCapture(ev.pointerId);
+    drawing = true;
+    lastPt = getCanvasPos(ev);
+    ctx.fillStyle = crayonColor;
+    ctx.beginPath();
+    ctx.arc(lastPt.x, lastPt.y, 13, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  traceCanvas.addEventListener("pointermove", (ev) => {
+    if (!drawing) return;
+    ev.preventDefault();
+    const pt = getCanvasPos(ev);
+    ctx.strokeStyle = crayonColor;
+    ctx.lineWidth = 26;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(lastPt.x, lastPt.y);
+    ctx.lineTo(pt.x, pt.y);
+    ctx.stroke();
+    lastPt = pt;
+  });
+  ["pointerup", "pointercancel"].forEach(name => {
+    traceCanvas.addEventListener(name, () => { drawing = false; lastPt = null; });
+  });
+
+  document.querySelectorAll(".crayon").forEach(btn => {
+    btn.addEventListener("click", () => {
+      crayonColor = btn.dataset.color;
+      document.querySelectorAll(".crayon").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  document.getElementById("btnEraseCanvas").addEventListener("click", clearCanvas);
+  document.getElementById("btnTraceMode").addEventListener("click", (e) => {
+    traceSolid = !traceSolid;
+    e.currentTarget.textContent = traceSolid ? "진하게 보기" : "연하게 보기";
+    traceGhost.classList.toggle("solid", traceSolid);
+  });
+
+  // Saved letters
+  function renderSaved() {
+    const items = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(LETTER_PREFIX)) {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && parsed.body) items.push({ key: k, ...parsed });
+        }
+      }
+    } catch (e) {}
+    items.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+
+    if (!items.length) {
+      savedList.innerHTML = `<div class="empty-box">아직 저장한 편지가 없어요.<br><b>말해서 쓰기</b>에서 편지를 쓰고 저장해 보세요!</div>`;
+      return;
+    }
+
+    savedList.innerHTML = "";
+    items.forEach(item => {
+      const box = document.createElement("div");
+      box.className = "saved-item";
+      const safeBody = item.body.replace(/\n/g, "<br>");
+      box.innerHTML = `
+        <div class="saved-meta">
+          <span><b>${escapeHtml(item.to || "선생님께")}</b>${item.from ? " · " + escapeHtml(item.from) : ""}</span>
+          <span>${escapeHtml(item.date || "")}</span>
+        </div>
+        <div class="saved-text">${safeBody}</div>
+        <div class="saved-btns">
+          <button type="button" class="open-btn">크게 보기</button>
+          <button type="button" class="del-btn">${confirmDeleteKey === item.key ? "정말 지울까요?" : "지우기"}</button>
+        </div>
+      `;
+      box.querySelector(".open-btn").addEventListener("click", () => {
+        inputTo.value = item.to || "선생님께";
+        inputFrom.value = item.from || "";
+        inputBody.value = item.body;
+        saveDraft();
+        updateCharCount();
+        singleIdx = 0;
+        selectedCellIdx = 0;
+        switchTab("viewRead");
+      });
+      box.querySelector(".del-btn").addEventListener("click", () => {
+        if (confirmDeleteKey === item.key) {
+          try { localStorage.removeItem(item.key); } catch (e) {}
+          confirmDeleteKey = null;
+          showToast("편지를 지웠어요");
+          renderSaved();
+        } else {
+          confirmDeleteKey = item.key;
+          renderSaved();
+        }
+      });
+      savedList.appendChild(box);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
+  }
+
+  // Chat friend Q&A flow
+  const CHAT_STEPS = [
+    {
+      q: "안녕! 나는 곰돌이 편지 친구야.\n누구에게 편지를 써 줄까?",
+      key: "to",
+      quick: ["선생님께", "엄마에게", "아빠에게", "친구에게"]
+    },
+    {
+      q: "좋아! 오늘 유치원에서\n제일 재밌었던 일이나 하고 싶은 말은 뭐야?",
+      key: "msg1",
+      quick: ["오늘 정말 재밌었어요", "친구랑 잘 놀았어요", "노래 불러서 즐거웠어요", "그림 그려서 좋았어요"]
+    },
+    {
+      q: "우와, 멋지다!\n선생님께 고맙거나 사랑하는 말도 해 줄래?",
+      key: "msg2",
+      quick: ["선생님 사랑해요", "가르쳐 주셔서 고마워요", "안아 주셔서 감사해요", "보고 싶어요"]
+    },
+    {
+      q: "마지막으로 끝 인사를 골라 줘!",
+      key: "msg3",
+      quick: ["건강하세요", "내일 또 만나요", "하트 뿅뿅", "항상 응원해요"]
+    }
+  ];
+
+  const chatLog = document.getElementById("chatLog");
+  const chatQuickReplies = document.getElementById("chatQuickReplies");
+  const chatInput = document.getElementById("chatInput");
+  const chatReplyBox = document.getElementById("chatReplyBox");
+  const chatDone = document.getElementById("chatDone");
+  const chatLetterPreview = document.getElementById("chatLetterPreview");
+
+  let chatStep = 0;
+  let chatAnswers = { to: "", msg1: "", msg2: "", msg3: "" };
+  let chatMessages = [];
+
+  function initChat() {
+    chatStep = 0;
+    chatAnswers = { to: "", msg1: "", msg2: "", msg3: "" };
+    chatMessages = [{ from: "bot", text: CHAT_STEPS[0].q }];
+    renderChat();
+  }
+
+  function buildChatLetterText() {
+    const lines = [chatAnswers.msg1, chatAnswers.msg2, chatAnswers.msg3]
+      .map(s => (s || "").trim())
+      .filter(Boolean);
+    return lines.join("\n");
+  }
+
+  function renderChat() {
+    if (!chatMessages.length) {
+      initChat();
+      return;
+    }
+    chatLog.innerHTML = "";
+    chatMessages.forEach(m => {
+      const div = document.createElement("div");
+      div.className = "bubble-msg " + (m.from === "bot" ? "bot" : "kid");
+      div.innerHTML = escapeHtml(m.text).replace(/\n/g, "<br>");
+      chatLog.appendChild(div);
+    });
+
+    if (chatStep < CHAT_STEPS.length) {
+      chatReplyBox.style.display = "flex";
+      chatDone.style.display = "none";
+      chatQuickReplies.innerHTML = "";
+      CHAT_STEPS[chatStep].quick.forEach(label => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "qr-btn";
+        b.textContent = label;
+        b.addEventListener("click", () => handleChatAnswer(label));
+        chatQuickReplies.appendChild(b);
+      });
+    } else {
+      chatReplyBox.style.display = "none";
+      chatDone.style.display = "flex";
+      const toText = chatAnswers.to || "선생님께";
+      chatLetterPreview.textContent = `${toText}\n\n${buildChatLetterText()}`;
+    }
+  }
+
+  function handleChatAnswer(text) {
+    const clean = (text || "").trim();
+    if (!clean) {
+      showToast("대답을 먼저 적거나 눌러 줘요!");
+      return;
+    }
+    if (speech) stopSpeechSilently();
+    const stepDef = CHAT_STEPS[chatStep];
+    chatAnswers[stepDef.key] = clean;
+    chatMessages.push({ from: "kid", text: clean });
+    chatInput.value = "";
+    chatStep++;
+
+    if (chatStep < CHAT_STEPS.length) {
+      chatMessages.push({ from: "bot", text: CHAT_STEPS[chatStep].q });
+    } else {
+      chatMessages.push({ from: "bot", text: "고마워! 네가 말해 준 걸 예쁜 편지로 모았어. 아래 버튼을 눌러 크게 보고 따라 써 보자!" });
+    }
+    renderChat();
+  }
+
+  document.getElementById("btnChatSend").addEventListener("click", () => handleChatAnswer(chatInput.value));
+  chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleChatAnswer(chatInput.value);
+    }
+  });
+  document.getElementById("btnChatReset").addEventListener("click", () => {
+    initChat();
+    showToast("처음부터 다시 시작했어요!");
+  });
+  document.getElementById("btnUseChatLetter").addEventListener("click", () => {
+    inputTo.value = chatAnswers.to || "선생님께";
+    inputBody.value = buildChatLetterText();
+    saveDraft();
+    updateCharCount();
+    singleIdx = 0;
+    selectedCellIdx = 0;
+    showToast("편지를 쏙 옮겨 담았어요!");
+    switchTab("viewRead");
+  });
+
+  // ---- Direct voice input (Web Speech API): Chrome / Samsung Internet over HTTPS ----
+  const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btnMicWrite = document.getElementById("btnMicWrite");
+  const btnMicChat = document.getElementById("btnMicChat");
+  const MIC_WRITE_IDLE = "🎤 여기 눌러서 크게 말하기";
+  const MIC_WRITE_ON = "🔴 듣고 있어요... 다 말하면 누르기";
+
+  let speech = null;         // 지금 듣고 있는 인식 세션
+  let speechTarget = null;   // "write" | "chat"
+  let speechManualStop = false;
+  let speechGotResult = false;
+  let speechHadError = false;
+
+  function setMicUi() {
+    const writeOn = !!(speech && speechTarget === "write");
+    const chatOn = !!(speech && speechTarget === "chat");
+    btnMicWrite.classList.toggle("listening", writeOn);
+    btnMicWrite.setAttribute("aria-pressed", writeOn ? "true" : "false");
+    btnMicWrite.textContent = writeOn ? MIC_WRITE_ON : MIC_WRITE_IDLE;
+    btnMicChat.classList.toggle("listening", chatOn);
+    btnMicChat.setAttribute("aria-pressed", chatOn ? "true" : "false");
+    btnMicChat.textContent = chatOn ? "⏹" : "🎤";
+    btnMicChat.setAttribute("aria-label", chatOn ? "다 말하면 눌러서 멈추기" : "말해서 대답하기");
+  }
+
+  function stopSpeechSilently() {
+    if (!speech) return;
+    const old = speech;
+    speech = null;
+    speechTarget = null;
+    speechManualStop = true;
+    try { old.abort(); } catch (e) {}
+    setMicUi();
+  }
+
+  function speechErrorToast(code) {
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      showToast("마이크를 쓰려면 허용이 필요해요! 주소창의 자물쇠 🔒 에서 마이크를 '허용'으로 바꿔 주세요. 키보드 마이크(🎤)도 쓸 수 있어요.");
+    } else if (code === "no-speech") {
+      showToast("잘 안 들렸어요. 다시 누르고 조금 더 크게 말해 보세요!");
+    } else if (code === "audio-capture") {
+      showToast("마이크를 찾지 못했어요. 키보드 마이크(🎤)를 눌러서 말해 보세요.");
+    } else if (code === "network") {
+      showToast("인터넷 연결이 잠시 불안정해요. 다시 눌러 보거나 키보드 마이크(🎤)를 써 보세요.");
+    } else {
+      showToast("말하기가 잠시 멈췄어요. 다시 눌러 보거나 키보드 마이크(🎤)를 써 보세요.");
+    }
+  }
+
+  function toggleSpeech(target) {
+    // 듣고 있는 같은 버튼을 다시 누르면 멈춤 (그때까지 들은 말은 그대로 들어가요)
+    if (speech && speechTarget === target) {
+      speechManualStop = true;
+      try { speech.stop(); } catch (e) {}
+      return;
+    }
+    // 다른 버튼이 듣고 있었다면 먼저 멈춤
+    if (speech) stopSpeechSilently();
+
+    if (!SpeechRecognitionCtor) {
+      showToast("이 브라우저에서는 🎤 직접 말하기가 안 돼요. 키보드 마이크(🎤)나 문장 버튼을 눌러 주세요!");
+      return;
+    }
+
+    let rec;
+    try {
+      rec = new SpeechRecognitionCtor();
+    } catch (e) {
+      showToast("지금은 마이크를 켤 수 없어요. 키보드 마이크(🎤)나 문장 버튼을 눌러 주세요!");
+      return;
+    }
+    rec.lang = "ko-KR";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.continuous = false;
+
+    speech = rec;
+    speechTarget = target;
+    speechManualStop = false;
+    speechGotResult = false;
+    speechHadError = false;
+    setMicUi();
+
+    rec.onresult = function (ev) {
+      if (speech !== rec) return;
+      let heard = "";
+      for (let i = 0; i < ev.results.length; i++) {
+        try { heard += ev.results[i][0].transcript; } catch (e) {}
+      }
+      heard = heard.replace(/\s+/g, " ").trim();
+      if (!heard) return;
+      speechGotResult = true;
+      if (target === "write") {
+        const cur = inputBody.value.replace(/\s+$/, "");
+        inputBody.value = cur ? cur + "\n" + heard : heard;
+        saveDraft();
+        updateCharCount();
+        showToast("들었어요! 잘 적혔는지 한번 봐 주세요 ✏️");
+      } else {
+        const cur = chatInput.value.trim();
+        chatInput.value = cur ? cur + " " + heard : heard;
+        try { chatInput.focus(); } catch (e) {}
+        showToast("들었어요! 맞으면 보내기를 눌러 주세요 💌");
+      }
+    };
+
+    rec.onerror = function (ev) {
+      if (speech !== rec) return;
+      const code = (ev && ev.error) || "";
+      speechHadError = true;
+      speech = null;
+      speechTarget = null;
+      setMicUi();
+      if (code === "aborted") return; // 버튼을 눌러 직접 멈춘 경우는 조용히 끝내요
+      speechErrorToast(code);
+    };
+
+    rec.onend = function () {
+      if (speech !== rec) return;
+      const gotResult = speechGotResult;
+      const hadError = speechHadError;
+      const manual = speechManualStop;
+      speech = null;
+      speechTarget = null;
+      setMicUi();
+      if (!gotResult && !hadError && !manual) {
+        showToast("잘 안 들렸어요. 다시 누르고 조금 더 크게 말해 보세요!");
+      }
+    };
+
+    try {
+      rec.start();
+      showToast(target === "write"
+        ? "듣고 있어요! 편지에 하고 싶은 말을 해 보세요."
+        : "듣고 있어요! 곰돌이 편지 친구에게 할 말을 해 보세요.");
+    } catch (e) {
+      speech = null;
+      speechTarget = null;
+      setMicUi();
+      showToast("마이크를 켜지 못했어요. 다시 눌러 보거나 키보드 마이크(🎤)를 눌러 주세요!");
+    }
+  }
+
+  btnMicWrite.addEventListener("click", () => toggleSpeech("write"));
+  btnMicChat.addEventListener("click", () => toggleSpeech("chat"));
+  setMicUi();
+
+  // Wait for custom event safety
+  loadInitial();
+  applyFont("Jua");
+  renderSaved();
+  initChat();
+})();
+</script>
+</body>
+</html>
